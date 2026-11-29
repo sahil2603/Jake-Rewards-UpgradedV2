@@ -15,7 +15,7 @@
   <meta name="description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
   <meta property="og:title" content="Lossback | JakeRewards"/>
   <meta property="og:description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
@@ -23,14 +23,14 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Lossback | JakeRewards"/>
   <meta name="twitter:description" content="Claim up to 15% monthly lossback on your gameplay, every month. Code JAKE. Handled privately in a Discord ticket."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=17"/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=22"/>
   <link rel="stylesheet" href="motion.css?v=13"/>
   <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=7"/>
+  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
 .lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lx-hero{padding-bottom:40px}
@@ -150,29 +150,11 @@
 }
 
   
-/* ===== Safety Net: lost chips fall, the net catches up to 15% and banks them for claim day ===== */
+/* ===== Payout Receipt: a printer prints this month's lossback, then stamps it ===== */
 .lx-dial{display:none!important}
-.lx-vault{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:340/400;border-radius:26px 26px 30px 30px;overflow:hidden;cursor:pointer;
-  background:radial-gradient(120% 70% at 50% 0%,rgba(252,194,0,.10),transparent 60%),linear-gradient(180deg,#0c1426,#0a1020 60%,#0d1324);
-  box-shadow:inset 0 0 0 1.5px rgba(255,226,122,.22),inset 0 0 40px rgba(120,170,255,.06),0 20px 50px -25px rgba(0,0,0,.8)}
-.lx-vault::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
-  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.07) 38%,transparent 46%),linear-gradient(90deg,rgba(255,255,255,.05),transparent 8%,transparent 92%,rgba(255,255,255,.05))}
-.lx-vault canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.lv-lid{position:absolute;left:10%;right:10%;top:0;height:8px;border-radius:0 0 10px 10px;z-index:3;background:linear-gradient(90deg,#8a6a1c,#f3d27a 50%,#8a6a1c);box-shadow:0 2px 10px rgba(252,194,0,.35)}
-.lv-core{position:absolute;left:0;right:0;top:9%;z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.lv-upto,.lv-back{font:800 .62rem var(--font-head);letter-spacing:2.4px;text-transform:uppercase;color:var(--text2)}
-.lv-pct{font-family:var(--font-display);font-size:clamp(3.6rem,9vw,4.6rem);line-height:.95;color:var(--gold);letter-spacing:1px;text-shadow:0 0 30px rgba(252,194,0,.35),0 3px 0 rgba(0,0,0,.4)}
-.lv-gauge{position:absolute;right:12px;top:60%;bottom:7%;width:5px;border-radius:5px;background:rgba(255,255,255,.07);z-index:2}
-.lv-gauge i{position:absolute;left:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(0deg,#F5A300,#FFE27A);box-shadow:0 0 10px rgba(252,194,0,.6);height:0;transition:height 1.6s cubic-bezier(.2,.8,.2,1)}
-.lv-gauge span{position:absolute;right:-2px;bottom:calc(100% + 6px)!important;white-space:nowrap;font:700 .58rem var(--font-head);letter-spacing:1px;color:#ffe9a8}
-.lv-coin{position:absolute;left:50%;top:62%;width:42%;aspect-ratio:1;margin-left:-21%;border-radius:50%;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 35% 30%,#fff3c4,#f3b61f 45%,#8a5a00);box-shadow:0 0 0 4px rgba(255,226,122,.5),0 0 40px rgba(252,194,0,.6);color:#3a2600;animation:lvSpin 4s linear infinite}
-.lv-coin b{font:400 2.2rem/1 var(--font-display)}.lv-coin small{font:800 .6rem var(--font-head);letter-spacing:2px}
-@keyframes lvSpin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
-.lx-vault.claim .lv-coin{display:flex}
-.lx-vault.claim .lv-lid{animation:lvLid 1.6s ease-in-out infinite}
-@keyframes lvLid{50%{box-shadow:0 2px 26px rgba(252,194,0,.9);transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.lv-coin{animation:none}.lx-vault.claim .lv-lid{animation:none}}
+.lx-receipt{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:340/400;cursor:pointer}
+.lx-receipt svg{width:100%;height:100%;display:block;overflow:visible}
+.lr-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
 </head>
 <body class="pg-lossback">
@@ -226,12 +208,8 @@
 <main class="lx-wrap">
   <section class="lx-dial-card jr-rv" aria-labelledby="lxDialT">
     <h2 id="lxDialT" class="lx-sr">This month's lossback cycle</h2>
-    <div class="lx-vault" id="lxVault" role="img" aria-label="Up to 15% lossback: a safety net catches part of what you lose and banks it for the end of the month">
-      <canvas aria-hidden="true"></canvas>
-      <div class="lv-lid" aria-hidden="true"></div>
-      <div class="lv-core" aria-hidden="true"><span class="lv-upto">up to</span><span class="lv-pct"><b id="lvPct">15</b>%</span><span class="lv-back">caught &amp; given back</span></div>
-      <div class="lv-gauge" aria-hidden="true"><i id="lvLevel"></i><span id="lvDay">Day –</span></div>
-      <div class="lv-coin" aria-hidden="true"><b>15%</b><small>BACK</small></div>
+    <div class="lx-receipt" id="lxRcpt" role="img" aria-label="Example lossback receipt: $2,000 lost this month, up to 15% back, $300 paid back, claim at month end">
+      <svg viewBox="0 0 340 400" aria-hidden="true"></svg>
     </div>
     <div class="lx-dial" id="lxDial">
       <svg viewBox="0 0 320 320" aria-hidden="true">
@@ -478,84 +456,70 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
 
 </script>
 <script src="motion.js?v=11"></script>
-<script src="christmas.js?v=7"></script>
+<script src="christmas.js?v=8"></script>
 <script>
-/* Safety Net vault */
+/* Payout Receipt: prints line by line, gets stamped, tears off, repeats */
 (function(){
-  var V=document.getElementById('lxVault'); if(!V) return;
-  var cv=V.querySelector('canvas'), c=cv.getContext('2d'), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var now=new Date(), d=now.getUTCDate(), N=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,0)).getUTCDate();
-  var P=Math.min(1,Math.max(.03,((d-1)+(now.getUTCHours()/24))/N));
-  if(d>=N) V.classList.add('claim');
-  var DPR=Math.min(2,window.devicePixelRatio||1), W=0, H=0, chips=[], sparks=[], spawnAcc=0, burst=0, vis=false, last=0, netV=0, netY0=0, stackN=0, shown=0;
-  /* chip sprites */
-  function chip(col,rim,sz){ var k=document.createElement('canvas'); k.width=k.height=sz; var x=k.getContext('2d'), r=sz/2;
-    x.fillStyle=rim; x.beginPath(); x.arc(r,r,r-1,0,7); x.fill();
-    x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=sz*.09; for(var i=0;i<8;i++){ var a=i*Math.PI/4; x.beginPath(); x.arc(r,r,r*.78,a-.17,a+.17); x.stroke(); }
-    var g=x.createRadialGradient(r*.75,r*.7,1,r,r,r*.62); g.addColorStop(0,'rgba(255,255,255,.5)'); g.addColorStop(1,col); x.fillStyle=g; x.beginPath(); x.arc(r,r,r*.6,0,7); x.fill();
-    x.strokeStyle='rgba(0,0,0,.25)'; x.lineWidth=1; x.beginPath(); x.arc(r,r,r-1,0,7); x.stroke(); return k; }
-  var COINS=['btc','eth','usdt','ltc','sol','doge'].map(function(n){ var im=new Image(); im.decoding='async'; im.src='coin-'+n+'.webp?v=1'; return im; });
-  function size(){ var r=V.getBoundingClientRect(); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); c.setTransform(DPR,0,0,DPR,0,0); netY0=H*.5; }
-  /* coins appear just under the headline so they never cover it */
-  function spawn(){ var gold=Math.random()<.15; chips.push({x:W*(.14+Math.random()*.72), y:H*.345, vx:(Math.random()-.5)*8, vy:8+Math.random()*12, r:W*(.036+Math.random()*.01), rot:(Math.random()-.5)*.6, vr:(Math.random()-.5)*1.5, gold:gold, st:0, a:0, img:COINS[(Math.random()*COINS.length)|0], t:0}); }
-  function stackTop(){ return H*.94 - Math.min(stackN, Math.round(P*30))*H*.0105; }
-  function netAt(x){ var t=(x-W*.08)/(W*.84); if(t<0||t>1) return null; return netY0 + Math.sin(t*Math.PI)*(H*.06 + netV); }
-  function drawNet(t){
-    c.save(); c.strokeStyle='rgba(255,214,110,.75)'; c.lineWidth=1.4; c.shadowColor='rgba(252,194,0,.6)'; c.shadowBlur=8;
-    for(var row=0;row<3;row++){ c.beginPath(); for(var i=0;i<=40;i++){ var x=W*.08+W*.84*i/40, y=netAt(x)+row*7+Math.sin(t*2+i*.5)*.6; i?c.lineTo(x,y):c.moveTo(x,y);} c.stroke(); }
-    c.shadowBlur=0; c.strokeStyle='rgba(255,214,110,.35)'; c.lineWidth=1;
-    for(var j=0;j<=16;j++){ var x=W*.08+W*.84*j/16, y=netAt(x); c.beginPath(); c.moveTo(x-3,y); c.lineTo(x+3,y+14); c.stroke(); }
-    /* posts */
-    c.fillStyle='#c9a24a'; c.fillRect(W*.07,netY0-10,3,22); c.fillRect(W*.93-3,netY0-10,3,22); c.restore();
+  var R=document.getElementById('lxRcpt'); if(!R) return;
+  var svg=R.querySelector('svg'), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var month=new Date().toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase();
+  var NS='http://www.w3.org/2000/svg';
+  var PW=220, PX=60, TOP=72, PH=298;          /* paper width, x, slot y, full paper height */
+  var rows=[['JAKE REWARDS','', 'c',13,800,'#111'],['LOSSBACK RECEIPT','','c',10.5,600,'#666'],['dash'],
+            ['MONTH',month,'',10.5,600,'#333'],['Losses this month','$2,000','',11.5,600,'#222'],['Lossback rate','up to 15%','',11.5,600,'#222'],['dash'],
+            ['PAID BACK','$300','big',16,800,'#111'],['Example amounts','','c',9,500,'#888']];
+  var h='<defs><linearGradient id="lrP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe9da"/></linearGradient>'+
+        '<linearGradient id="lrG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient>'+
+        '<clipPath id="lrClip"><rect id="lrCR" x="'+(PX-10)+'" y="'+TOP+'" width="'+(PW+20)+'" height="0"/></clipPath></defs>';
+  /* printer */
+  h+='<rect x="36" y="30" width="268" height="50" rx="14" fill="#16213b" stroke="url(#lrG)" stroke-width="2"/>'+
+     '<rect x="52" y="66" width="236" height="9" rx="4.5" fill="#05080f"/><circle id="lrLed" cx="282" cy="46" r="4" fill="#1ed98a"/>'+
+     '<text x="52" y="52" fill="#9aa8c4" style="font:700 10px system-ui;letter-spacing:2px">LOSSBACK</text>';
+  /* paper */
+  h+='<g clip-path="url(#lrClip)"><g id="lrPaper">';
+  var zig='M'+PX+' 0H'+(PX+PW)+'V'+PH; for(var i=0;i<=22;i++){ h+=''; }
+  var z='M'+PX+' 0H'+(PX+PW)+'V'+PH; for(var k=PW;k>=0;k-=10) z+='L'+(PX+k)+' '+(PH+((PW-k)/10%2?7:0)); z+='Z';
+  h+='<path d="'+z+'" transform="translate(4 5)" fill="rgba(0,0,0,.35)"/><path d="'+z+'" fill="url(#lrP)"/>';
+  var y=34;
+  rows.forEach(function(r){
+    if(r[0]==='dash'){ h+='<line x1="'+(PX+14)+'" y1="'+(y-6)+'" x2="'+(PX+PW-14)+'" y2="'+(y-6)+'" stroke="#b9b2a2" stroke-dasharray="5 4"/>'; y+=16; return; }
+    var big=r[2]==='big';
+    if(r[2]==='c') h+='<text class="lr-mono" x="'+(PX+PW/2)+'" y="'+y+'" text-anchor="middle" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+';letter-spacing:1px">'+r[0]+'</text>';
+    else { h+='<text class="lr-mono" x="'+(PX+14)+'" y="'+y+'" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+'">'+r[0]+'</text>';
+           h+='<text class="lr-mono" x="'+(PX+PW-14)+'" y="'+y+'" text-anchor="end" fill="'+(big?'#b07a10':r[5])+'" style="font-size:'+(big?24:r[3])+'px;font-weight:800">'+r[1]+'</text>'; }
+    y+= big?34:(r[2]==='c'&&r[3]<10?22:24);
+  });
+  h+='</g></g>';
+  /* stamp */
+  h+='<g id="lrStamp" opacity="0"><g transform="rotate(-12)"><rect x="-74" y="-24" width="148" height="48" rx="9" fill="rgba(30,217,138,.08)" stroke="#1ed98a" stroke-width="3.5"/>'+
+     '<text y="-3" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">CLAIM AT</text><text y="14" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">MONTH END</text></g></g>';
+  svg.innerHTML=h;
+  var CR=svg.querySelector('#lrCR'), P=svg.querySelector('#lrPaper'), ST=svg.querySelector('#lrStamp'), LED=svg.querySelector('#lrLed');
+  function E(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2} function C(x){return Math.max(0,Math.min(1,x))}
+  var LEN=7000;
+  function draw(t){
+    var p=E(C(t/.5)), out=p*(PH+10);                       /* printing */
+    var tear=C((t-.88)/.1);                                  /* tear off and drop */
+    CR.setAttribute('height', tear>0?400:out);
+    P.setAttribute('transform','translate(0 '+(TOP+tear*tear*300)+')');
+    P.style.opacity=1-tear;
+    var s=C((t-.54)/.07);                                    /* stamp thump */
+    ST.setAttribute('opacity', s*(1-tear));
+    ST.setAttribute('transform','translate(170 '+(TOP+262+tear*tear*300)+') scale('+(1.7-.7*E(s))+')');
+    LED.setAttribute('fill', t<.5&&((t*40)|0)%2? '#7dffc4':'#1ed98a');
   }
-  var stC=document.createElement('canvas'), stX=stC.getContext('2d'), stN=-1;
-  function drawStack(){
-    var n0=Math.min(stackN,Math.round(P*30));
-    if(n0!==stN||stC.width!==cv.width){ stN=n0; stC.width=cv.width; stC.height=cv.height; stX.setTransform(DPR,0,0,DPR,0,0); var c0=c; c=stX; stackPaint(); c=c0; }
-    c.drawImage(stC,0,0,W,H);
-    var lv=document.getElementById('lvLevel'), dy=document.getElementById('lvDay');
-    if(lv && !lv.style.height){ lv.style.height=(P*100)+'%'; dy.textContent='Day '+d+' / '+N; dy.style.bottom=(P*100)+'%'; }
-  }
-  function stackPaint(){
-    var n=Math.min(stackN,Math.round(P*30)), cols=4, cw=W*.12, base=H*.94, x0=W*.5-cw*cols/2-cw*.3;
-    for(var i=0;i<n;i++){ var col=i%cols, row=Math.floor(i/cols), x=x0+col*cw*1.1+cw*.5+((row%2)?cw*.12:0), y=base-row*H*.034-H*.012;
-      c.fillStyle='#7a5208'; c.beginPath(); c.ellipse(x,y+3,cw*.5,cw*.17,0,0,7); c.fill();
-      var g=c.createLinearGradient(x-cw*.5,0,x+cw*.5,0); g.addColorStop(0,'#b07a10'); g.addColorStop(.5,'#ffe48a'); g.addColorStop(1,'#a06a08'); c.fillStyle=g;
-      c.beginPath(); c.ellipse(x,y,cw*.5,cw*.17,0,0,7); c.fill(); }
-  }
-  function frame(t){
-    requestAnimationFrame(frame);
-    if(!vis||document.hidden){ last=0; return; }
-    var dt=Math.min(.05,last?(t-last)/1000:.016); last=t;
-    var rate=(burst>t?5:1.8); spawnAcc+=dt*rate; while(spawnAcc>1){ spawnAcc--; spawn(); }
-    if(stackN<Math.round(P*30)) { shown+=dt; if(shown>.06){ shown=0; stackN++; } }
-    netV*=.9;
-    c.clearRect(0,0,W,H);
-    drawStack();
-    for(var i=chips.length-1;i>=0;i--){ var p=chips[i];
-      if(p.st===0){ p.a=Math.min(1,p.a+dt*2.5); p.vy+=70*dt; if(p.vy>95) p.vy=95; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt;
-        var ny=netAt(p.x);
-        if(ny!==null && p.y+p.r>ny){ if(p.gold){ p.st=1; p.t=0; p.y=ny-p.r; netV=Math.min(14,netV+4); }
-          else { p.st=2; for(var k=0;k<4;k++) sparks.push({x:p.x,y:ny,vx:(Math.random()-.5)*60,vy:-20+Math.random()*40,a:1}); } } }
-      else if(p.st===1){ p.t+=dt; p.x+=(W*.5-p.x)*Math.min(1,dt*1.7); p.rot+=(p.x<W*.5?1:-1)*dt*2.5;
-        p.y=netAt(p.x)-p.r-Math.abs(Math.sin(p.t*5))*H*.035*Math.exp(-p.t*2);
-        if(p.t>1.5||Math.abs(p.x-W*.5)<W*.02){ p.st=3; p.vy=20; p.x=W*.5; } }
-      else if(p.st===3){ p.vy+=180*dt; p.y+=p.vy*dt; if(p.y+p.r>stackTop()){ chips.splice(i,1); continue; } }
-      else if(p.st===2){ p.vy+=60*dt; p.y+=p.vy*dt; p.a-=dt*1.3; if(p.a<=0){ chips.splice(i,1); continue; } }
-      if(p.gold){ c.save(); c.globalAlpha=.3*Math.max(0,p.a); c.fillStyle='#ffd76a'; c.beginPath(); c.arc(p.x,p.y,p.r*1.7,0,7); c.fill(); c.restore(); }
-      if(p.img.complete && p.img.naturalWidth){ c.save(); c.globalAlpha=Math.max(0,p.a)*(p.st===2?.6:1); c.translate(p.x,p.y); c.rotate(p.rot);
-        c.drawImage(p.img,-p.r,-p.r,p.r*2,p.r*2); c.restore(); }
-    }
-    for(var s=sparks.length-1;s>=0;s--){ var q=sparks[s]; q.x+=q.vx*dt; q.y+=q.vy*dt; q.vy+=120*dt; q.a-=dt*1.6; if(q.a<=0){ sparks.splice(s,1); continue; }
-      c.globalAlpha=q.a*.7; c.fillStyle='#e6294b'; c.fillRect(q.x,q.y,2,2); }
-    c.globalAlpha=1; drawNet(t/1000);
-  }
-  size(); window.addEventListener('resize',size);
-  if(RM){ stackN=Math.round(P*30); vis=true; c.clearRect(0,0,W,H); drawStack(); drawNet(0); return; }
-  V.addEventListener('mouseenter',function(){ burst=performance.now()+1600; });
-  V.addEventListener('click',function(){ netV=-18; chips.forEach(function(p){ if(p.st===1){ p.st=0; p.vy=-120; p.vx=(Math.random()-.5)*50; } }); for(var k=0;k<3;k++){ var g=Math.random; chips.push({x:W*(.3+g()*.4),y:netY0-10,vx:(g()-.5)*120,vy:-120-g()*40,r:W*.04,rot:0,vr:(g()-.5)*4,gold:true,st:0,a:1,t:0,img:COINS[(g()*COINS.length)|0]}); } });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; },{rootMargin:'60px'}).observe(V); else vis=true;
-  requestAnimationFrame(frame);
+  if(RM){ draw(.8); return; }
+  var vis=false, start=0, off=0;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; },{threshold:.2}).observe(R); else vis=true;
+  R.addEventListener('click',function(){ start=performance.now(); off=0; });
+  var last=0;
+  (function loop(n){
+    requestAnimationFrame(loop);
+    if(!vis||document.hidden){ if(last) off+=n-last; last=n; return; }
+    last=n; if(!start) start=n;
+    var t=((n-start-off)%LEN)/LEN; draw(t);
+  })(0);
+  draw(0);
 })();
 </script>
 </body>
