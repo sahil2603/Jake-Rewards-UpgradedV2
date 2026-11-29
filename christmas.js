@@ -249,7 +249,17 @@
   }
 
   /* =================== ART LAYER (images in /xmas) =================== */
-  var ART = 'xmas/', AV = '?v=1';
+  var ART = 'xmas/', AV = '?v=3';
+  /* a layer that repeats sideways forever, so ultra-wide or zoomed-out screens never see an edge */
+  function strip(cls, file, d){ return '<div class="xm-l ' + cls + '"' + (d ? ' data-d="' + d + '"' : '') + ' style="background-image:url(' + ART + file + '.webp' + AV + ')"></div>'; }
+  /* decode every image first, then fade the whole scene in at once (no top-to-bottom loading) */
+  function reveal(sc){
+    var urls = [].slice.call(sc.querySelectorAll('[style*="url("]')).map(function(el){ return (el.style.backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1]; })
+      .concat([].slice.call(sc.querySelectorAll('img')).map(function(i){ return i.getAttribute('src'); })).filter(Boolean);
+    var done = false, show = function(){ if(!done){ done = true; requestAnimationFrame(function(){ sc.classList.add('xm-in'); }); } };
+    Promise.all(urls.map(function(u){ var i = new Image(); i.src = u; return (i.decode ? i.decode() : new Promise(function(r){ i.onload = i.onerror = r; })).catch(function(){}); })).then(show);
+    setTimeout(show, 5000);
+  }
 
   /* ---------- Santa hat on Jake's logo ---------- */
   document.querySelectorAll('.nav .logo-img, .footer .logo-img').forEach(function(img){
@@ -271,12 +281,14 @@
       '<div class="xm-aurora"></div>' +
       '<div class="xm-stars">' + Array.apply(null, Array(MOBILE ? 14 : 28)).map(function(){
         return '<i style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(2, 45).toFixed(1) + '%;--d:' + rnd(2, 5).toFixed(1) + 's;--dl:-' + rnd(0, 5).toFixed(1) + 's;--s:' + rnd(1, 2.6).toFixed(1) + 'px"></i>'; }).join('') + '</div>' +
-      '<div class="xm-l xm-far"><img src="' + ART + 'far.webp' + AV + '" alt="" decoding="async"></div>' +
+      '<i class="xm-shoot"></i><i class="xm-shoot b"></i>' +
+      strip('xm-far', 'far-t') +
       '<div class="xm-sleigh-lane"><div class="xm-sleigh"><img src="' + ART + 'sleigh.webp' + AV + '" alt=""><i class="xm-nose"></i></div></div>' +
-      '<div class="xm-l xm-near" data-d="20"><img src="' + ART + 'near.webp' + AV + '" alt="" decoding="async"></div>' +
-      '<div class="xm-l xm-village" data-d="34"><img src="' + ART + 'village.webp' + AV + '" alt="" decoding="async"></div>' +
+      strip('xm-near', 'near-t', 20) +
+      strip('xm-village', 'village-t', 34) +
       '<div class="xm-veil"></div>';
     heroBg.insertBefore(sc, heroBg.firstChild);
+    reveal(sc);
 
     /* parallax: mouse / tilt + scroll, eased */
     var layers = [].slice.call(sc.querySelectorAll('.xm-l[data-d]')).map(function(el){ return { el: el, d: +el.dataset.d }; });
@@ -392,9 +404,9 @@
     sc2.innerHTML = '<div class="xm-l xm-sky"><img src="' + ART + 'sky.webp' + AV + '" alt=""></div><div class="xm-aurora"></div>' +
       '<div class="xm-stars">' + Array.apply(null, Array(MOBILE ? 10 : 20)).map(function(){
         return '<i style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(4, 50).toFixed(1) + '%;--d:' + rnd(2, 5).toFixed(1) + 's;--dl:-' + rnd(0, 5).toFixed(1) + 's;--s:' + rnd(1, 2.4).toFixed(1) + 'px"></i>'; }).join('') + '</div>' +
-      '<div class="xm-l xm-far"><img src="' + ART + 'far.webp' + AV + '" alt="" decoding="async"></div>' +
-      '<div class="xm-l xm-near"><img src="' + ART + 'near.webp' + AV + '" alt="" decoding="async"></div><div class="xm-veil"></div>';
+      '<i class="xm-shoot"></i>' + strip('xm-far', 'far-t') + strip('xm-near', 'near-t') + '<div class="xm-veil"></div>';
     ph.insertBefore(sc2, ph.firstChild);
+    reveal(sc2);
   });
 
   /* ---------- rank tiers: a hanging Christmas ornament in each tier's colour ---------- */

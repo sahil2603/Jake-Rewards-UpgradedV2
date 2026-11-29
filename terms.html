@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="style.css?v=21"/>
   <link rel="stylesheet" href="motion.css?v=12"/>
   <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6))))document.documentElement.classList.add('xmas')}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=2"/>
+  <link rel="stylesheet" href="christmas.css?v=3"/>
   <style>
     .legal-wrap{max-width:820px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .legal-wrap h2{font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:#fff;margin:2rem 0 .6rem;letter-spacing:.3px;}
@@ -188,6 +188,6 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
 })();
 </script>
 <script src="motion.js?v=10"></script>
-<script src="christmas.js?v=2"></script>
+<script src="christmas.js?v=3"></script>
 </body>
 </html>
