@@ -27,9 +27,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=22"/>
-  <link rel="stylesheet" href="motion.css?v=12"/>
-  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6))))document.documentElement.classList.add('xmas')}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=4"/>
+  <link rel="stylesheet" href="motion.css?v=13"/>
+  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive')}}catch(e){}})();</script>
+  <link rel="stylesheet" href="christmas.css?v=5"/>
   <style>
     .tiers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:1100px;margin:0 auto;}
     .tier-card{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,0.045),rgba(255,255,255,0.01) 60%);border:1px solid var(--border);border-radius:18px;padding:1.8rem 1.2rem 1.5rem;text-align:center;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .25s;opacity:0;transform:translateY(16px);}
@@ -139,16 +139,16 @@
 .rk-ic{position:relative;display:block;height:64px;aspect-ratio:1;transition:rotate .9s cubic-bezier(.16,1,.3,1)}
 .rk-ic img{display:block;width:100%;height:100%}
 .tier-card:hover .rk-ic{rotate:y 360deg}
-.rk-shine{position:absolute;inset:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
-  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%) 0 0/300% 100% no-repeat;background-position:110% 0;animation:rkShine 5s ease-in-out infinite;pointer-events:none}
-@keyframes rkShine{0%,62%{background-position:110% 0}100%{background-position:-10% 0}}
-.tier-card:nth-child(3n+2) .rk-shine{animation-delay:-1.6s}.tier-card:nth-child(3n) .rk-shine{animation-delay:-3.2s}
+.rk-shine{position:absolute;inset:0;overflow:hidden;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;pointer-events:none}
+.rk-shine::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.75) 50%,transparent);transform:translateX(-120%);will-change:transform;animation:rkShine 5s ease-in-out infinite}
+@keyframes rkShine{0%,62%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+.tier-card:nth-child(3n+2) .rk-shine::before{animation-delay:-1.6s}.tier-card:nth-child(3n) .rk-shine::before{animation-delay:-3.2s}
 .rk-num{position:absolute;left:0;right:0;top:50%;transform:translateY(-34%);text-align:center;font:900 .86rem/1 Georgia,'Times New Roman',serif;letter-spacing:.5px;color:#fff;
   text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 6px rgba(0,40,60,.85),0 0 2px rgba(0,30,50,.9);pointer-events:none}
 .rk-diamond .rk-num{transform:translateY(-58%)}
 .tiers-grid .tier-icon{height:64px}
 @media (max-width:560px){.tiers-grid .tier-icon{height:52px!important}.rk-ic{height:52px}.rk-num{font-size:.72rem}}
-@media (prefers-reduced-motion:reduce){.rk-shine{animation:none;display:none}.tier-card:hover .rk-ic{rotate:none}}
+@media (prefers-reduced-motion:reduce){.rk-shine{display:none}.tier-card:hover .rk-ic{rotate:none}}
 /* live climb: a glowing climber runs the ladder, lighting each rank and banking its bonus */
 .jm-rail .jm-rail-head{margin-bottom:2.5rem}
 .jm-rail-head{align-items:center}
@@ -190,7 +190,8 @@
     var nodes=rail.querySelector('.jm-rail-nodes'), labels=rail.querySelector('.jm-rail-labels'), seen={}, steps=[];
     cards.forEach(function(c,i){
       var kind=['bronze','silver','gold','plat','diamond','obsidian'].filter(function(k){return c.classList.contains(k);})[0]||'gold';
-      var name=(c.querySelector('.tier-name')||{}).textContent||'', amt=(c.querySelector('.tier-reward')||{}).textContent||'';
+      var rw=c.querySelector('.tier-reward'), name=(c.querySelector('.tier-name')||{}).textContent||'', amt=rw?(rw.getAttribute('data-jm-orig')||rw.textContent):'';
+      /* the cards count up from $0 when they scroll into view, so always prefer the real amount */
       var pct=cards.length>1?i/(cards.length-1)*100:0;
       var n=document.createElement('button'); n.type='button'; n.className='jm-node'+(i===cards.length-1?' top':'');
       n.style.left=pct+'%'; n.style.setProperty('--nc',COL[kind]); n.style.setProperty('--nd',(0.25+i*0.15)+'s');
@@ -200,7 +201,7 @@
         if(window.jmLenis) jmLenis.scrollTo(c,{offset:-160,duration:1.2}); else c.scrollIntoView({behavior:'smooth',block:'center'});
         c.classList.remove('jm-flash'); void c.offsetWidth; c.classList.add('jm-flash');
       });
-      nodes.appendChild(n); steps.push({el:n,pct:pct,col:COL[kind],amt:amt,val:parseFloat(amt.replace(/[^0-9.]/g,''))||0});
+      nodes.appendChild(n); steps.push({el:n,rw:rw,pct:pct,col:COL[kind],amt:amt,val:parseFloat(amt.replace(/[^0-9.]/g,''))||0});
       if(!seen[kind]){ seen[kind]=1; var l=document.createElement('span'); l.className='k-'+kind; l.style.setProperty('--lc',COL[kind]); l.textContent={bronze:'Bronze',silver:'Silver',gold:'Gold',plat:'Platinum',diamond:'Diamond',obsidian:'Obsidian'}[kind]; labels.appendChild(l); }
     });
     grid.parentNode.insertBefore(rail,grid);
@@ -212,7 +213,9 @@
     function fmt(v){return '$'+Math.round(v).toLocaleString('en-US');}
     function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
     function hit(i){
-      var st=steps[i]; st.el.classList.add('lit'); st.el.classList.remove('hit'); void st.el.offsetWidth; st.el.classList.add('hit');
+      var st=steps[i];
+      if(st.rw){ var real=st.rw.getAttribute('data-jm-orig'); if(real && real!==st.amt){ st.amt=real; st.val=parseFloat(real.replace(/[^0-9.]/g,''))||st.val; var tb=st.el.querySelector('.jm-node-tip b'); if(tb) tb.textContent=real; } }
+      st.el.classList.add('lit'); st.el.classList.remove('hit'); void st.el.offsetWidth; st.el.classList.add('hit');
       banked+=st.val; orb.style.setProperty('--oc',st.col);
       var c=document.createElement('span'); c.className='jm-chip'; c.style.left=st.pct+'%'; c.style.setProperty('--cc',st.col); c.textContent='+'+st.amt.trim(); track.appendChild(c);
       setTimeout(function(){c.remove();},1400);
@@ -513,6 +516,6 @@ document.querySelectorAll('.tier-card').forEach(el=>clearDelay.observe(el,{attri
 })();
 </script>
 <script src="motion.js?v=10"></script>
-<script src="christmas.js?v=4"></script>
+<script src="christmas.js?v=5"></script>
 </body>
 </html>

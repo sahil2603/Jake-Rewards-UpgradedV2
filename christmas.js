@@ -402,27 +402,42 @@
           pod.appendChild(tr); card.xmTree = tr;
           card.addEventListener('mouseenter', function(){ tr.classList.remove('shake'); void tr.offsetWidth; tr.classList.add('shake'); });
         }
-        var narrow = window.innerWidth < 700;
-        var w = card.offsetWidth * (narrow ? (kind === 'gold' ? .42 : .5) : (kind === 'gold' ? .9 : .78));
-        var ratio = kind === 'gold' ? 912 / 520 : kind === 'silver' ? 776 / 458 : 724 / 446;
-        var h = w * ratio;
-        tr.style.width = w + 'px';
-        tr.style.left = (card.offsetLeft + card.offsetWidth / 2 - w / 2) + 'px';
-        tr.style.top = (card.offsetTop - h + h * (kind === 'gold' ? .025 : .05)) + 'px';
+        tr.style.zIndex = '';
       });
-      /* phones: #1 sits on its own row, so #2 and #3's trees would land behind it: tuck them in the gap */
-      if(window.innerWidth >= 700) cards.forEach(function(c){ if(c.xmPushed){ c.style.marginTop = ''; c.xmPushed = false; } });
-      if(window.innerWidth < 700){
+      var narrow = window.innerWidth < 700;
+      var RATIO = { gold: 912 / 520, silver: 776 / 458, bronze: 724 / 446 };
+      function kindOf(c){ return c.classList.contains('gold') ? 'gold' : c.classList.contains('silver') ? 'silver' : 'bronze'; }
+      /* always start from the site's own spacing */
+      cards.forEach(function(c){ if(c.xmPushed){ c.style.marginTop = ''; c.xmPushed = false; } });
+      if(!narrow){
         cards.forEach(function(card){
-          var t = card.xmTree; if(!t || card.classList.contains('gold')) return;
-          var above = [].slice.call(cards).some(function(o){ return o !== card && o.offsetTop + o.offsetHeight <= card.offsetTop + 4; });
-          if(above){
-            var tw = card.offsetWidth * .34, th = tw * (card.classList.contains('silver') ? 776 / 458 : 724 / 446);
-            var need = Math.round(th * .95);
-            if(parseFloat(card.style.marginTop || 0) !== need){ card.style.marginTop = need + 'px'; card.xmPushed = true; }
-            t.style.width = tw + 'px'; t.style.left = (card.offsetLeft + card.offsetWidth / 2 - tw / 2) + 'px';
-            t.style.top = (card.offsetTop - th * .97) + 'px'; t.style.zIndex = 3;
-          }
+          var kind = kindOf(card), tr = card.xmTree; if(!tr) return;
+          var w = card.offsetWidth * (kind === 'gold' ? .9 : .78), h = w * RATIO[kind];
+          tr.style.width = w + 'px';
+          tr.style.left = (card.offsetLeft + card.offsetWidth / 2 - w / 2) + 'px';
+          tr.style.top = (card.offsetTop - h + h * (kind === 'gold' ? .025 : .05)) + 'px';
+        });
+      } else {
+        /* phones: fixed, matched sizes (#1 a bit taller), each tree standing on top of its own card,
+           with exactly enough room made above every row, whatever order the cards stack in */
+        var vw = window.innerWidth, H = { gold: Math.min(150, vw * .36), silver: Math.min(118, vw * .29), bronze: Math.min(118, vw * .29) };
+        var rows = [];
+        cards.forEach(function(c){ var t = c.offsetTop, b = t + c.offsetHeight; var r = rows.filter(function(x){ return t < x.bottom - 4 && b > x.top + 4; })[0]; if(!r){ r = { top: t, bottom: b, cards: [] }; rows.push(r); } else { r.top = Math.min(r.top, t); r.bottom = Math.max(r.bottom, b); } r.cards.push(c); });
+        rows.sort(function(x, y){ return x.top - y.top; });
+        rows.forEach(function(r, i){
+          if(i === 0) return;
+          var need = Math.max.apply(null, r.cards.map(function(c){ return H[kindOf(c)]; })) * .96 + 8;
+          var prev = rows[i - 1], prevBottom = Math.max.apply(null, prev.cards.map(function(c){ return c.offsetTop + c.offsetHeight; }));
+          var gap = Math.min.apply(null, r.cards.map(function(c){ return c.offsetTop; })) - prevBottom;
+          if(need > gap){ r.cards.forEach(function(c){ c.style.marginTop = (parseFloat(getComputedStyle(c).marginTop) + need - gap) + 'px'; c.xmPushed = true; }); }
+        });
+        cards.forEach(function(card){
+          var kind = kindOf(card), tr = card.xmTree; if(!tr) return;
+          var h = H[kind], w = h / RATIO[kind];
+          tr.style.width = w + 'px';
+          tr.style.left = (card.offsetLeft + card.offsetWidth / 2 - w / 2) + 'px';
+          tr.style.top = (card.offsetTop - h * .96) + 'px';
+          tr.style.zIndex = 3;
         });
       }
       var minTop = Infinity; pod.querySelectorAll('.xm-tree').forEach(function(t){ minTop = Math.min(minTop, parseFloat(t.style.top)); });
@@ -512,10 +527,96 @@
     o.innerHTML = '<svg viewBox="0 0 40 70"><defs><radialGradient id="' + id + '" cx="35%" cy="58%" r="70%"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".45" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient></defs>' +
       '<line x1="20" y1="0" x2="20" y2="24" stroke="rgba(255,225,150,.7)" stroke-width="1"/>' +
       '<rect x="15.5" y="22" width="9" height="6" rx="1.2" fill="#d9b45a" stroke="#8a6a1c" stroke-width=".6"/>' +
-      '<circle cx="20" cy="45" r="16" fill="url(#' + id + ')"/>' +
+      '<ellipse cx="21" cy="50" rx="15" ry="14" fill="rgba(0,0,0,.28)"/>' + '<circle cx="20" cy="45" r="16" fill="url(#' + id + ')"/>' +
       '<path d="M5.5 41 Q20 47 34.5 41 M5 49 Q20 55 35 49" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.3"/>' +
       '<ellipse cx="14" cy="38" rx="4" ry="2.4" fill="rgba(255,255,255,.75)" transform="rotate(-30 14 38)"/></svg>';
     if(getComputedStyle(tc).position === 'static') tc.style.position = 'relative';
     tc.appendChild(o);
   });
+
+  /* =================== SNOW FLURRY PAGE TRANSITION =================== */
+  (function(){
+    var root = document.documentElement, BASE = '#0b1530';
+    var order = [].slice.call(document.querySelectorAll('.nav-links a')).map(function(a){ return (a.getAttribute('href') || '').split(/[?#]/)[0]; });
+    function idx(path){ var f = path.split('/').pop() || 'index.html'; return order.indexOf(f); }
+    var cv, cx, W, H, flakes = [], running = false;
+    function setup(){
+      cv = document.createElement('canvas'); cv.className = 'xm-flurry'; cv.setAttribute('aria-hidden', 'true');
+      W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; cx = cv.getContext('2d');
+      var hat = document.createElement('div'); hat.className = 'xm-fl-orn'; hat.innerHTML = '<img src="' + ART + 'hat.webp' + AV + '" alt="">';
+      document.body.appendChild(cv); document.body.appendChild(hat);
+      var n = (MOBILE || LITE) ? 130 : 260; flakes = [];
+      for(var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random() * H, r: rnd(.8, 3.4), s: rnd(.7, 1.5), w: rnd(0, 6.28) });
+      return hat;
+    }
+    /* cover: 0 = none, 1 = whole screen. dir 1 = snow blows right-to-left */
+    function draw(cover, dir, t){
+      cx.clearRect(0, 0, W, H);
+      var edge = 220, front = dir > 0 ? W * (1 - cover) : W * cover;
+      var g = dir > 0 ? cx.createLinearGradient(front - edge, 0, front + edge * .2, 0) : cx.createLinearGradient(front + edge, 0, front - edge * .2, 0);
+      g.addColorStop(0, 'rgba(11,21,48,0)'); g.addColorStop(.55, 'rgba(120,150,200,.55)'); g.addColorStop(1, BASE);
+      cx.fillStyle = g;
+      if(dir > 0){ cx.fillRect(front - edge, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(front + edge * .2, 0, W, H); }
+      else { cx.fillRect(front - edge * .2, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(0, 0, front - edge * .2, H); }
+      /* the gust: flakes streak across, densest at the front */
+      cx.fillStyle = '#fff';
+      for(var i = 0; i < flakes.length; i++){
+        var f = flakes[i], travel = (t * f.s * 1.6) % 1.4;
+        var x = dir > 0 ? W * (1.15 - (f.x * .3 + travel)) : W * (-.15 + f.x * .3 + travel);
+        var y = (f.y + t * 120 * f.s + Math.sin(f.w + t * 6) * 10) % H;
+        var near = 1 - Math.min(1, Math.abs(x - front) / (W * .5));
+        var a = Math.min(1, .25 + near * .9) * (cover > .02 || near > 0 ? 1 : 0);
+        if(a <= 0) continue;
+        cx.globalAlpha = a; cx.beginPath(); cx.ellipse(x, y, f.r * (1 + near * 2.2), f.r, 0, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    function ease(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function leave(url, dir){
+      if(running) return; running = true;
+      var hat = setup(), t0 = performance.now(), D = 460;
+      try{ sessionStorage.setItem('xm-go', String(Date.now())); sessionStorage.setItem('xm-dir', String(dir)); }catch(e){}
+      (function step(now){
+        var p = Math.min(1, (now - t0) / D); draw(ease(p), dir, (now - t0) / 1000);
+        hat.style.opacity = Math.max(0, (p - .55) / .45); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 200 - 200) + 'deg) scale(' + (.6 + p * .4) + ')';
+        if(p < 1) requestAnimationFrame(step); else location.href = url;
+      })(t0);
+    }
+    function arrive(){
+      var dir = 1; try{ dir = +sessionStorage.getItem('xm-dir') || 1; sessionStorage.removeItem('xm-go'); }catch(e){}
+      var hat = setup(), t0 = performance.now(), D = 560;
+      hat.style.opacity = 1; hat.style.transform = 'translate(-50%,-50%) rotate(0deg) scale(1)';
+      draw(1, dir, 0); root.classList.remove('xm-arrive');
+      (function step(now){
+        var p = Math.min(1, (now - t0) / D), t = (now - t0) / 1000 + .46;
+        draw(1 - ease(p), dir, t);
+        hat.style.opacity = Math.max(0, 1 - p * 2.2); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 160) + 'deg) scale(' + (1 + p * .3) + ')';
+        if(p < 1) return requestAnimationFrame(step);
+        cv.remove(); hat.remove(); running = false;
+        /* a few stragglers drift down onto the page */
+        if(window.xmPuff && !LITE) for(var i = 0; i < 6; i++) window.xmPuff(rnd(.1, .9) * W, rnd(.1, .4) * H, 4, 3);
+      })(t0);
+    }
+    if(root.classList.contains('xm-arrive')){
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive); else arrive();
+    }
+    /* coming back with the browser's back button restores the old page: never leave it covered */
+    window.addEventListener('pageshow', function(e){
+      if(e.persisted){ root.classList.remove('xm-arrive', 'jm-leaving'); document.querySelectorAll('.xm-flurry,.xm-fl-orn').forEach(function(n){ n.remove(); }); running = false; }
+    });
+    if(RM) return;
+    window.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if(!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var href = a.getAttribute('href');
+      if(!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+      var url; try{ url = new URL(a.href, location.href); }catch(err){ return; }
+      if(url.origin !== location.origin) return;
+      if(url.pathname === location.pathname) return;
+      e.preventDefault(); e.stopPropagation();
+      var from = idx(location.pathname), to = idx(url.pathname);
+      leave(url.href, (from > -1 && to > -1 && to < from) ? -1 : 1);
+    }, true);
+  })();
 })();
