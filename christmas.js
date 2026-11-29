@@ -286,7 +286,7 @@
   }
 
   /* =================== ART LAYER (images in /xmas) =================== */
-  var ART = 'xmas/', AV = '?v=5';
+  var ART = 'xmas/', AV = '?v=6';
   /* a layer that repeats sideways forever, so ultra-wide or zoomed-out screens never see an edge */
   function strip(cls, file, d){ return '<div class="xm-l ' + cls + '"' + (d ? ' data-d="' + d + '"' : '') + ' style="background-image:url(' + ART + file + '.webp' + AV + ')"></div>'; }
   /* decode every image first, then fade the whole scene in at once (no top-to-bottom loading) */
