@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="style.css?v=22"/>
   <link rel="stylesheet" href="motion.css?v=13"/>
   <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=6"/>
+  <link rel="stylesheet" href="christmas.css?v=7"/>
   <style>
     .lb-wrap{max-width:900px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .lb-tabs{display:flex;gap:.5rem;margin-bottom:2rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.4rem;width:fit-content;}
@@ -1396,7 +1396,7 @@ scheduleUTCMidnightRefresh();
 })();
 </script>
 <script src="motion.js?v=11"></script>
-<script src="christmas.js?v=6"></script>
+<script src="christmas.js?v=7"></script>
 <style>
 /* ═════════ Leaderboard v3 · tabs, countdown, stat cards, rules, payouts ═════════ */
 /* sliding tab pill */

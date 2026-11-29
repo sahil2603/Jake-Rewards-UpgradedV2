@@ -335,14 +335,19 @@ html.xm-lite .xm-moonx::before{animation:none}
 /* podium cards animate "all" properties; keep the tree spacing instant so trees land exactly on their cards */
 .podium.xm-pod>.podium-card{transition-property:opacity,transform,box-shadow,border-color,background-color,filter!important}
 
-/* ---------- snow flurry page transition ---------- */
-html.xm-arrive::after{content:'';position:fixed;inset:0;z-index:100000;background:#0b1530;animation:xmArrSafe .4s 2.5s forwards}
-@keyframes xmArrSafe{to{opacity:0;visibility:hidden}}
-.xm-flurry{position:fixed;inset:0;width:100vw;height:100vh;z-index:100000;pointer-events:none}
-.xm-fl-orn{position:fixed;left:50%;top:50%;z-index:100001;width:92px;height:92px;border-radius:50%;opacity:0;pointer-events:none;
-  background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b23a 45%,#8a5a00);box-shadow:0 0 40px rgba(255,200,90,.55),inset 0 -6px 14px rgba(0,0,0,.35)}
-.xm-fl-orn img{position:absolute;left:12%;top:-14%;width:76%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
-.xm-fl-orn::after{content:'';position:absolute;left:50%;top:-12px;width:14px;height:10px;margin-left:-7px;border-radius:2px;background:linear-gradient(90deg,#8a6a1c,#f0d080,#8a6a1c)}
-
+/* ---------- snow sweep page transition ---------- */
+.xm-leave{position:fixed;inset:0;z-index:100000;pointer-events:none;background:#0b1530;opacity:0;animation:xmLeave .22s ease-out forwards}
+@keyframes xmLeave{to{opacity:1}}
+.xm-fl-orn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b23a 45%,#8a5a00);box-shadow:0 0 40px rgba(255,200,90,.55),inset 0 -6px 14px rgba(0,0,0,.35);animation:xmOrn .6s cubic-bezier(.3,1.5,.5,1) both}
+.xm-fl-orn img{position:absolute;left:12%;top:-14%;width:76%}
+@keyframes xmOrn{from{transform:scale(.4) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+/* arriving: the cover is painted before the page, then wipes off to the right in one move */
+html.xm-arrive::after{content:'';position:fixed;top:0;bottom:0;left:-35vw;width:135vw;z-index:100000;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle 42px at calc(35vw + 50vw) 50%,#f3c64a 0 60%,rgba(243,198,74,.35) 62%,transparent 80%),
+    linear-gradient(90deg,rgba(11,21,48,0),rgba(190,215,255,.55) 16vw,rgba(120,150,210,.6) 22vw,#0b1530 34vw);
+  animation:xmReveal .75s cubic-bezier(.55,0,.25,1) .05s forwards}
+@keyframes xmReveal{to{transform:translateX(135vw)}}
 /* during the snow transition the site's own fade-in veil stays out of the way, so only one effect plays */
 html.xm-came #jm-veil{display:none!important}
+html.xmas.xm-leaving #jm-veil{display:none!important}

@@ -534,94 +534,42 @@
     tc.appendChild(o);
   });
 
-  /* =================== SNOW FLURRY PAGE TRANSITION =================== */
+  /* =================== SNOW SWEEP PAGE TRANSITION =================== */
+  /* one sweep per page change: leaving = a quick fade to night; the new page is revealed by a single
+     snowy wipe to the right (pure CSS, so it stays smooth while the new page is still loading) */
   (function(){
-    var root = document.documentElement, BASE = '#0b1530';
-    var order = [].slice.call(document.querySelectorAll('.nav-links a')).map(function(a){ return (a.getAttribute('href') || '').split(/[?#]/)[0]; });
-    function idx(path){ var f = path.split('/').pop() || 'index.html'; return order.indexOf(f); }
-    var cv, cx, W, H, flakes = [], running = false;
-    function setup(){
-      cv = document.createElement('canvas'); cv.className = 'xm-flurry'; cv.setAttribute('aria-hidden', 'true');
-      W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; cx = cv.getContext('2d');
-      var hat = document.createElement('div'); hat.className = 'xm-fl-orn'; hat.innerHTML = '<img src="' + ART + 'hat.webp' + AV + '" alt="">';
-      document.body.appendChild(cv); document.body.appendChild(hat);
-      var n = (MOBILE || LITE) ? 130 : 260; flakes = [];
-      for(var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random() * H, r: rnd(.8, 3.4), s: rnd(.7, 1.5), w: rnd(0, 6.28) });
-      return hat;
-    }
-    /* one sweep, always left to right: leaving, the snow wall grows in from the left;
-       arriving, it carries on and exits off the right edge. anchor -1 = wall attached to the left edge, 1 = to the right */
-    function draw(cover, anchor, t){
-      cx.clearRect(0, 0, W, H);
-      var edge = 220, front;
-      if(anchor < 0){
-        front = W * cover;
-        var g = cx.createLinearGradient(front + edge, 0, front - edge * .2, 0);
-        g.addColorStop(0, 'rgba(11,21,48,0)'); g.addColorStop(.55, 'rgba(120,150,200,.55)'); g.addColorStop(1, BASE);
-        cx.fillStyle = g; cx.fillRect(front - edge * .2, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(0, 0, Math.max(0, front - edge * .2), H);
-      } else {
-        front = W * (1 - cover);
-        var g2 = cx.createLinearGradient(front - edge, 0, front + edge * .2, 0);
-        g2.addColorStop(0, 'rgba(11,21,48,0)'); g2.addColorStop(.55, 'rgba(120,150,200,.55)'); g2.addColorStop(1, BASE);
-        cx.fillStyle = g2; cx.fillRect(front - edge, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(front + edge * .2, 0, W, H);
-      }
-      cx.fillStyle = '#fff';
-      for(var i = 0; i < flakes.length; i++){
-        var f = flakes[i], travel = (t * f.s * 1.6) % 1.4;
-        var x = W * (-.15 + f.x * .3 + travel);
-        var y = (f.y + t * 120 * f.s + Math.sin(f.w + t * 6) * 10) % H;
-        var near = 1 - Math.min(1, Math.abs(x - front) / (W * .5));
-        var a = Math.min(1, .25 + near * .9);
-        cx.globalAlpha = a; cx.beginPath(); cx.ellipse(x, y, f.r * (1 + near * 2.2), f.r, 0, 0, 6.283); cx.fill();
-      }
-      cx.globalAlpha = 1;
-    }
-    function ease(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-    function leave(url, dir){
-      if(running) return; running = true;
-      var hat = setup(), t0 = performance.now(), D = 460;
-      try{ sessionStorage.setItem('xm-go', String(Date.now())); sessionStorage.setItem('xm-dir', String(dir)); }catch(e){}
-      (function step(now){
-        var p = Math.min(1, (now - t0) / D); draw(ease(p), -1, (now - t0) / 1000);
-        hat.style.opacity = Math.max(0, (p - .55) / .45); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 200 - 200) + 'deg) scale(' + (.6 + p * .4) + ')';
-        if(p < 1) requestAnimationFrame(step); else location.href = url;
-      })(t0);
-    }
-    function arrive(){
-      var dir = 1; try{ dir = +sessionStorage.getItem('xm-dir') || 1; sessionStorage.removeItem('xm-go'); }catch(e){}
-      var hat = setup(), t0 = performance.now(), D = 560;
-      hat.style.opacity = 1; hat.style.transform = 'translate(-50%,-50%) rotate(0deg) scale(1)';
-      draw(1, 1, .46); root.classList.remove('xm-arrive');
-      (function step(now){
-        var p = Math.min(1, (now - t0) / D), t = (now - t0) / 1000 + .46;
-        draw(1 - ease(p), 1, t);
-        hat.style.opacity = Math.max(0, 1 - p * 2.2); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 160) + 'deg) scale(' + (1 + p * .3) + ')';
-        if(p < 1) return requestAnimationFrame(step);
-        cv.remove(); hat.remove(); running = false;
-        /* a few stragglers drift down onto the page */
-        if(window.xmPuff && !LITE) for(var i = 0; i < 6; i++) window.xmPuff(rnd(.1, .9) * W, rnd(.1, .4) * H, 4, 3);
-      })(t0);
-    }
-    if(root.classList.contains('xm-arrive')){
-      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive); else arrive();
-    }
-    /* coming back with the browser's back button restores the old page: never leave it covered */
+    var root = document.documentElement;
+    try{ sessionStorage.removeItem('xm-go'); }catch(e){}
     window.addEventListener('pageshow', function(e){
-      if(e.persisted){ root.classList.remove('xm-arrive', 'jm-leaving'); document.querySelectorAll('.xm-flurry,.xm-fl-orn').forEach(function(n){ n.remove(); }); running = false; }
+      if(e.persisted){ root.classList.remove('xm-leaving'); var c = document.querySelector('.xm-leave'); if(c) c.remove(); }
     });
     if(RM) return;
+    function internal(a){
+      if(!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+      var href = a.getAttribute('href');
+      if(!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return null;
+      var url; try{ url = new URL(a.href, location.href); }catch(err){ return null; }
+      if(url.origin !== location.origin || url.pathname === location.pathname) return null;
+      return url;
+    }
+    /* start fetching the next page as soon as the pointer heads for a link, so the wait is shorter */
+    var pre = {};
+    function prefetch(e){
+      var url = internal(e.target.closest && e.target.closest('a[href]')); if(!url || pre[url.pathname]) return;
+      pre[url.pathname] = 1; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = url.pathname; document.head.appendChild(l);
+    }
+    document.addEventListener('mouseover', prefetch, { passive: true });
+    document.addEventListener('touchstart', prefetch, { passive: true });
     window.addEventListener('click', function(e){
       if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target.closest && e.target.closest('a[href]');
-      if(!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-      var href = a.getAttribute('href');
-      if(!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
-      var url; try{ url = new URL(a.href, location.href); }catch(err){ return; }
-      if(url.origin !== location.origin) return;
-      if(url.pathname === location.pathname) return;
+      var url = internal(e.target.closest && e.target.closest('a[href]')); if(!url) return;
       e.preventDefault(); e.stopPropagation();
-      var from = idx(location.pathname), to = idx(url.pathname);
-      leave(url.href, (from > -1 && to > -1 && to < from) ? -1 : 1);
+      if(root.classList.contains('xm-leaving')) return;
+      try{ sessionStorage.setItem('xm-go', String(Date.now())); }catch(err){}
+      var c = document.createElement('div'); c.className = 'xm-leave'; c.setAttribute('aria-hidden', 'true');
+      c.innerHTML = '<i class="xm-fl-orn"><img src="' + ART + 'hat.webp' + AV + '" alt=""></i>';
+      document.body.appendChild(c); root.classList.add('xm-leaving');
+      setTimeout(function(){ location.href = url.href; }, 230);
     }, true);
   })();
 })();
