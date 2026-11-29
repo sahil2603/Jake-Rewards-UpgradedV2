@@ -286,7 +286,7 @@
   }
 
   /* =================== ART LAYER (images in /xmas) =================== */
-  var ART = 'xmas/', AV = '?v=4';
+  var ART = 'xmas/', AV = '?v=5';
   /* a layer that repeats sideways forever, so ultra-wide or zoomed-out screens never see an edge */
   function strip(cls, file, d){ return '<div class="xm-l ' + cls + '"' + (d ? ' data-d="' + d + '"' : '') + ' style="background-image:url(' + ART + file + '.webp' + AV + ')"></div>'; }
   /* decode every image first, then fade the whole scene in at once (no top-to-bottom loading) */
@@ -316,6 +316,7 @@
     /* night sky with aurora + moon, two mountain ranges (parallax), no village */
     sc.innerHTML =
       '<div class="xm-l xm-sky"><img src="' + ART + 'sky.webp' + AV + '" alt=""></div>' +
+      '<div class="xm-moonx" style="background-image:url(' + ART + 'moon-s.webp' + AV + ')"></div>' +
       '<div class="xm-aurora"></div>' +
       '<div class="xm-stars">' + Array.apply(null, Array(MOBILE ? 12 : 24)).map(function(){
         return '<i style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(2, 38).toFixed(1) + '%;--d:' + rnd(2, 5).toFixed(1) + 's;--dl:-' + rnd(0, 5).toFixed(1) + 's;--s:' + rnd(1, 2.4).toFixed(1) + 'px"></i>'; }).join('') + '</div>' +
@@ -438,7 +439,7 @@
   document.querySelectorAll('.page-hero').forEach(function(ph){
     if(ph.querySelector('.xm-scene')) return;
     var sc2 = document.createElement('div'); sc2.className = 'xm-scene xm-mini'; sc2.setAttribute('aria-hidden', 'true');
-    sc2.innerHTML = '<div class="xm-l xm-sky"><img src="' + ART + 'sky.webp' + AV + '" alt=""></div><div class="xm-aurora"></div>' +
+    sc2.innerHTML = '<div class="xm-l xm-sky"><img src="' + ART + 'sky.webp' + AV + '" alt=""></div><div class="xm-moonx" style="background-image:url(' + ART + 'moon-s.webp' + AV + ')"></div><div class="xm-aurora"></div>' +
       '<div class="xm-stars">' + Array.apply(null, Array(MOBILE ? 10 : 20)).map(function(){
         return '<i style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(4, 50).toFixed(1) + '%;--d:' + rnd(2, 5).toFixed(1) + 's;--dl:-' + rnd(0, 5).toFixed(1) + 's;--s:' + rnd(1, 2.4).toFixed(1) + 'px"></i>'; }).join('') + '</div>' +
       '<i class="xm-shoot"></i>' + strip('xm-far', 'far-t') + strip('xm-near', 'near-t') + '<div class="xm-veil"></div>';

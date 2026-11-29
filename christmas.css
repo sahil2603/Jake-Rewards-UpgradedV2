@@ -321,3 +321,13 @@ html.xmas .jm-band.b .jm-mq-row i{color:#e6294b}
 @media(max-width:700px){.xm-gl-tile b:nth-of-type(even){display:none}.xm-hero>.xm-branch{display:none}}
 
 .xm-hero .xm-sky{top:64px;bottom:0}.xm-hero .xm-sky img{object-position:60% 0}
+
+/* the moon, as its own smaller element (cut out of the sky art) */
+.xm-moonx{position:absolute;right:9%;top:calc(var(--xm-navh,84px) + 34px);width:clamp(86px,6.4vw,140px);aspect-ratio:1;background-position:center;background-size:contain;background-repeat:no-repeat}
+.xm-moonx::before{content:'';position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(255,222,150,.28),rgba(255,214,130,.08) 42%,transparent 68%);animation:xmMoonG 7s ease-in-out infinite;z-index:-1}
+@keyframes xmMoonG{0%,100%{opacity:.55}50%{opacity:1}}
+.xm-mini .xm-moonx{width:clamp(70px,5vw,112px);top:calc(var(--xm-navh,84px) + 22px);right:8%}
+@media(max-width:700px){.xm-moonx{width:62px;right:6%;top:calc(var(--xm-navh,70px) + 26px)}.xm-mini .xm-moonx{width:52px}}
+html.xm-lite .xm-moonx::before{animation:none}
+@media(prefers-reduced-motion:reduce){.xm-moonx::before{animation:none}}
+@media(max-width:700px){.xm-hero .xm-moonx{display:none}}
