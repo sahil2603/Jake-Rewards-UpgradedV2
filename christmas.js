@@ -516,8 +516,8 @@
   function navH(){ if(navEl) document.documentElement.style.setProperty('--xm-navh', navEl.offsetHeight + 'px'); }
   navH(); window.addEventListener('resize', navH);
   var heroHost = document.querySelector('.hero.xm-hero');
-  if(heroHost){ branches(heroHost); garlandAfter(heroHost); }
-  document.querySelectorAll('.page-hero').forEach(function(ph){ branches(ph); garlandAfter(ph); });
+  if(heroHost) garlandAfter(heroHost);
+  document.querySelectorAll('.page-hero').forEach(function(ph){ garlandAfter(ph); });
   if(/bonuses/.test(location.pathname)) gifts(document.querySelector('.page-hero'));
 
   /* ---------- rank tiers: a hanging Christmas ornament in each tier's colour ---------- */
