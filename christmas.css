@@ -1,0 +1,161 @@
+/* =====================================================================
+   JakeRewards — Christmas theme layer
+   Everything here is scoped to html.xmas, which is only set between
+   1 Dec and 6 Jan (US Eastern) or with ?xmas=1. Without it this file
+   changes nothing.
+===================================================================== */
+
+/* ---------- palette: winter night + Jake's gold ---------- */
+html.xmas{
+  --bg:#070c1c;
+  --bg2:#0b1327;
+  --card:#0e1830;
+  --border:rgba(150,190,255,.12);
+  --xm-red:#e6294b;
+  --xm-green:#1f8f5f;
+  --xm-teal:#2de2c4;
+  --xm-snow:#f4f8ff;
+}
+html.xmas body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(45,226,196,.10),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 10%,rgba(120,150,255,.10),transparent 60%),
+    linear-gradient(180deg,#070c1c 0%,#08102a 40%,#070c1c 100%) fixed;
+}
+
+/* the storm (rain + lightning) makes way for snow */
+html.xmas .hero-cards,html.xmas #particles{display:none!important}
+
+/* ---------- snow canvas ---------- */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* ---------- C9 Christmas lights along the nav ---------- */
+.xm-lights{position:absolute;left:0;right:0;bottom:-17px;height:24px;pointer-events:none;z-index:2}
+.xm-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xm-bulb{position:absolute;top:0;width:10px;height:15px;margin-left:-5px;pointer-events:auto;cursor:pointer;
+  transform-origin:50% 0;transform:rotate(var(--r,0deg))}
+.xm-bulb::before{content:'';position:absolute;left:2px;top:0;width:6px;height:5px;border-radius:1px;background:linear-gradient(#3a3f4b,#1c1f26)}
+.xm-bulb i{position:absolute;left:0;top:4px;width:10px;height:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 40%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  box-shadow:0 0 6px 1px var(--c),0 0 16px 3px color-mix(in srgb,var(--c) 55%,transparent);
+  transition:opacity .25s,filter .25s}
+.xm-bulb.off i{opacity:.28;box-shadow:none;filter:saturate(.6)}
+.xm-bulb.pop i{animation:xmPop .5s ease-out forwards}
+@keyframes xmPop{0%{transform:scale(1)}30%{transform:scale(1.5);filter:brightness(2)}100%{transform:scale(1);opacity:.2;box-shadow:none}}
+.xm-lights.p-twinkle .xm-bulb i{animation:xmTw var(--d,2.4s) ease-in-out infinite var(--dl,0s)}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.45;box-shadow:0 0 3px var(--c)}}
+.xm-lights.p-chase .xm-bulb:nth-child(odd of .xm-bulb) i{animation:xmChase 1.2s steps(1) infinite}
+.xm-lights.p-chase .xm-bulb:nth-child(even of .xm-bulb) i{animation:xmChase 1.2s steps(1) infinite .6s}
+@keyframes xmChase{0%{opacity:1}50%{opacity:.25;box-shadow:none}}
+.xm-lights.p-wave .xm-bulb i{animation:xmTw 1.6s ease-in-out infinite calc(var(--n) * .08s)}
+
+/* ---------- snow that settles on cards ---------- */
+.xm-cap{position:absolute;left:10px;right:10px;top:-1px;height:13px;pointer-events:none;z-index:6;
+  transform-origin:50% 100%;transform:scaleY(var(--g,0));transition:transform 1.2s ease}
+.xm-cap svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,10,40,.35))}
+.xm-cap.shake{transition:transform .25s ease-in}
+
+/* ---------- reward cards wrapped like presents ---------- */
+.xm-gift{position:absolute;top:0;right:0;width:110px;height:110px;pointer-events:none;z-index:5;overflow:hidden;border-top-right-radius:inherit}
+.xm-gift::before,.xm-gift::after{content:'';position:absolute;background:linear-gradient(90deg,#b3122f,var(--xm-red) 45%,#ff6a82 50%,var(--xm-red) 55%,#b3122f);
+  box-shadow:0 0 8px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.6,-.2,.3,1)}
+.xm-gift::before{top:0;bottom:0;right:30px;width:16px}
+.xm-gift::after{left:0;right:0;top:30px;height:16px;background:linear-gradient(180deg,#b3122f,var(--xm-red) 45%,#ff6a82 50%,var(--xm-red) 55%,#b3122f)}
+.xm-bow{position:absolute;top:10px;right:10px;width:56px;height:56px;z-index:7;pointer-events:none;transition:transform .6s cubic-bezier(.6,-.2,.3,1),opacity .5s}
+.xm-bow svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.reward-card:hover .xm-gift::before{transform:translateY(-110%)}
+.reward-card:hover .xm-gift::after{transform:translateX(110%)}
+.reward-card:hover .xm-bow{transform:translate(30px,-40px) rotate(60deg) scale(.6);opacity:0}
+.reward-card .reward-icon,.reward-card .reward-amount{position:relative;z-index:6}
+
+/* ---------- headings: soft frosty glow (the gold shine already exists) ---------- */
+html.xmas .section-header h2{text-shadow:0 0 18px rgba(170,215,255,.28),0 2px 0 rgba(0,0,0,.35)}
+
+/* ---------- candy-cane scroll bar ---------- */
+html.xmas #scroll-bar{height:5px!important;background:repeating-linear-gradient(-45deg,var(--xm-red) 0 8px,#fff 8px 16px)!important;
+  box-shadow:0 0 10px rgba(230,41,75,.6)!important}
+
+/* ---------- back-to-top as a present ---------- */
+html.xmas #back-to-top{background:
+    linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),
+    linear-gradient(180deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),
+    linear-gradient(160deg,#ff4a68,var(--xm-red) 55%,#a50f2b)!important;
+  border-color:rgba(255,220,140,.6)!important;color:#fff!important}
+
+/* ---------- leaderboard countdown: frosted ice ---------- */
+html.xmas .countdown-bar{background:linear-gradient(110deg,rgba(140,200,255,.10),var(--card) 45%)!important;border-color:rgba(160,210,255,.28)!important}
+html.xmas .countdown-val{color:#eaf6ff;text-shadow:0 0 12px rgba(140,210,255,.75),0 0 2px #fff}
+
+/* ---------- footer: snowdrift along the top ---------- */
+html.xmas .footer{position:relative;background:linear-gradient(180deg,#0b1430,#070c1c)}
+.xm-drift{position:absolute;left:0;right:0;top:-34px;height:36px;pointer-events:none}
+.xm-drift svg{width:100%;height:100%;display:block}
+
+/* ---------- snow on/off switch ---------- */
+.xm-toggle{position:fixed;left:16px;bottom:18px;z-index:120;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(180,215,255,.35);background:rgba(11,19,39,.85);backdrop-filter:blur(8px);color:#dff1ff;
+  font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s,opacity .2s}
+.xm-toggle:hover{transform:scale(1.08)}
+.xm-toggle.is-off{opacity:.55}
+@media(max-width:560px){.xm-toggle{bottom:calc(124px + env(safe-area-inset-bottom,0px));left:auto;right:14px;width:34px;height:34px;font-size:15px;opacity:.85}}
+
+/* ---------- Santa hat on the logo ---------- */
+.xm-logo{position:relative;display:inline-flex;flex:none}
+.xm-hat{position:absolute;left:-24%;top:-36%;width:74%;height:auto;transform:rotate(-14deg);transform-origin:70% 90%;pointer-events:none;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.8,.4,1);z-index:2}
+a:hover .xm-hat,.xm-logo:hover .xm-hat{transform:rotate(-24deg) translateY(-2px)}
+
+/* ---------- hero scene ---------- */
+.xm-hero .hero-orb{opacity:.35}
+.xm-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.xm-l{position:absolute;left:-4%;right:-4%;will-change:transform}
+.xm-l img{display:block;width:100%;height:auto}
+.xm-sky{inset:-6% -4%}
+.xm-sky img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;animation:xmSky 40s ease-in-out infinite alternate}
+@keyframes xmSky{from{transform:scale(1)}to{transform:scale(1.06)}}
+.xm-aurora{position:absolute;inset:0;background:radial-gradient(ellipse 60% 30% at 35% 25%,rgba(45,226,196,.22),transparent 70%),radial-gradient(ellipse 50% 25% at 65% 18%,rgba(80,255,160,.14),transparent 70%);
+  mix-blend-mode:screen;animation:xmAur 9s ease-in-out infinite alternate}
+@keyframes xmAur{0%{opacity:.4;transform:translateX(-2%) skewX(-4deg)}100%{opacity:1;transform:translateX(2%) skewX(4deg)}}
+.xm-stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:xmTw var(--d) ease-in-out infinite var(--dl)}
+.xm-far{bottom:22%}
+.xm-far img{filter:brightness(.72) saturate(.9);-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+.xm-near{bottom:6%}
+.xm-near img{filter:brightness(.62) contrast(1.05)}
+.xm-village{bottom:-3%;left:-6%;right:-6%}
+.xm-village img{filter:brightness(.92)}
+.xm-veil{position:absolute;inset:0;background:radial-gradient(ellipse 48% 52% at 50% 46%,rgba(5,9,22,.72),rgba(5,9,22,.35) 60%,transparent 85%),
+  linear-gradient(180deg,rgba(7,12,28,.25),transparent 30%,transparent 70%,rgba(7,12,28,.85))}
+.xm-sleigh-lane{position:absolute;inset:96px 0 30% 0}
+.xm-sleigh{position:absolute;left:0;top:0;width:clamp(170px,20vw,300px);opacity:0;pointer-events:auto;cursor:pointer;will-change:transform;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(255,200,90,.25))}
+.xm-sleigh img{display:block;width:100%;height:auto;animation:xmBob .9s ease-in-out infinite}
+@keyframes xmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.xm-nose{position:absolute;right:1.2%;top:31%;width:10%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,60,60,.95),rgba(255,40,40,.35) 40%,transparent 70%);animation:xmNose 1.2s ease-in-out infinite}
+@keyframes xmNose{50%{transform:scale(1.5);opacity:.7}}
+.hero-content{z-index:3}
+
+/* ---------- Christmas-tree podiums ---------- */
+.podium.xm-pod{position:relative;overflow-x:clip}
+.podium.xm-pod > .podium-card{position:relative;z-index:2}
+.xm-tree{position:absolute;z-index:1;pointer-events:none;transform-origin:50% 100%}
+.xm-tree img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.xm-tree.shake{animation:xmShake .7s ease}
+@keyframes xmShake{20%{transform:rotate(-2.2deg)}40%{transform:rotate(1.8deg)}60%{transform:rotate(-1.1deg)}80%{transform:rotate(.6deg)}}
+.xm-tl{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%);
+  box-shadow:0 0 6px 2px var(--c);animation:xmTw var(--d) ease-in-out infinite var(--dl)}
+.xm-starglow{position:absolute;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,190,.75),rgba(255,200,90,.25) 40%,transparent 70%);animation:xmStar 2.4s ease-in-out infinite;mix-blend-mode:screen}
+.xm-tree-silver .xm-starglow{background:radial-gradient(circle,rgba(235,245,255,.7),rgba(180,210,255,.2) 40%,transparent 70%)}
+.xm-tree-bronze .xm-starglow{background:radial-gradient(circle,rgba(255,215,180,.65),rgba(230,140,80,.2) 40%,transparent 70%)}
+@keyframes xmStar{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.75}}
+.xm-rays{position:absolute;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,215,110,.16) 0 6deg,transparent 6deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:xmRays 24s linear infinite}
+@keyframes xmRays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:700px){.xm-tl{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}.xm-far{bottom:28%}.xm-near{bottom:12%}.xm-village{bottom:0;left:-30%;right:-30%}.xm-near{left:-25%;right:-25%}.xm-far{left:-40%;right:-40%}}
+
+@media (prefers-reduced-motion:reduce){
+  .xm-sky img,.xm-aurora,.xm-stars i,.xm-sleigh img,.xm-nose,.xm-tl,.xm-starglow,.xm-rays{animation:none!important}
+  .xm-lights .xm-bulb i{animation:none!important}
+}
