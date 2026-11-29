@@ -12,7 +12,7 @@
 (function(){
   var hero = document.querySelector('.hero');
   if(!hero) return;
-  if(document.documentElement.classList.contains('xmas')) return;   /* Christmas: snow instead of the storm */
+  if(document.documentElement.classList.contains('xmas')){ window.JM_STORM = true; return; }   /* Christmas: snow instead of the storm (and stop the page's own rain loop) */
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia && matchMedia('(pointer: fine)').matches;
   var MOBILE = window.innerWidth < 700;
