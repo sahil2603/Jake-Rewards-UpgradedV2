@@ -313,39 +313,19 @@
   if(heroBg){
     hero.classList.add('xm-hero');
     var sc = document.createElement('div'); sc.className = 'xm-scene'; sc.setAttribute('aria-hidden', 'true');
-    /* one hand-painted scene (sized like background-size:cover, but positioned so the
-       mountains + village always show), with live bits pinned to exact spots in the painting */
-    var P = function(x, y){ return 'left:' + (x / 15.36).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%'; };
-    var GLOW = [[182,787,34,0],[243,787,16,1],[390,787,22,0],[1400,804,30,1],[1362,804,15,0],[1170,792,22,1],[1040,812,14,0],[1500,800,14,1]];
-    var LAMP = [[295,838],[1298,822]];
-    var SMOKE = [[127,612],[360,730],[1202,735],[1435,680]];
+    /* night sky with aurora + moon, two mountain ranges (parallax), no village */
     sc.innerHTML =
-      '<div class="xm-paint" data-d="10"><img src="' + ART + 'hero.webp' + AV + '" alt="">' +
-        '<i class="xm-moonglow" style="' + P(1405, 125) + '"></i>' +
-        GLOW.map(function(g){ return '<i class="xm-win' + (g[3] ? ' b' : '') + '" style="' + P(g[0], g[1]) + ';--r:' + g[2] + ';--dl:-' + rnd(0, 4).toFixed(2) + 's"></i>'; }).join('') +
-        LAMP.map(function(g){ return '<i class="xm-lamp" style="' + P(g[0], g[1]) + ';--dl:-' + rnd(0, 3).toFixed(2) + 's"></i>'; }).join('') +
-        SMOKE.map(function(g, i){ return '<span class="xm-smk" style="' + P(g[0], g[1]) + '">' + [0, 1, 2].map(function(k){ return '<i style="--dl:-' + (k * 2.2 + i * .7).toFixed(1) + 's"></i>'; }).join('') + '</span>'; }).join('') +
-      '</div>' +
-      '<div class="xm-moon2"></div>' +
+      '<div class="xm-l xm-sky"><img src="' + ART + 'sky.webp' + AV + '" alt=""></div>' +
       '<div class="xm-aurora"></div>' +
       '<div class="xm-stars">' + Array.apply(null, Array(MOBILE ? 12 : 24)).map(function(){
         return '<i style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(2, 38).toFixed(1) + '%;--d:' + rnd(2, 5).toFixed(1) + 's;--dl:-' + rnd(0, 5).toFixed(1) + 's;--s:' + rnd(1, 2.4).toFixed(1) + 'px"></i>'; }).join('') + '</div>' +
       '<i class="xm-shoot"></i><i class="xm-shoot b"></i>' +
+      strip('xm-far', 'far-t', 8) +
       '<div class="xm-sleigh-lane"><div class="xm-sleigh"><img src="' + ART + 'sleigh.webp' + AV + '" alt=""><i class="xm-nose"></i></div></div>' +
+      strip('xm-near', 'near-t', 20) +
       '<div class="xm-veil"></div>';
     heroBg.insertBefore(sc, heroBg.firstChild);
     reveal(sc);
-    var paint = sc.querySelector('.xm-paint');
-    function fitPaint(){
-      var W = sc.clientWidth, H = sc.clientHeight; if(!W || !H) return;
-      var k = Math.max(W / 1536, H / 1024) * 1.03, w = 1536 * k, h = 1024 * k;
-      var top = Math.min(0, Math.max(H - h, H - .95 * h));            /* keep the snowfield near the bottom edge */
-      paint.style.width = w + 'px'; paint.style.height = h + 'px';
-      paint.style.left = ((W - w) / 2) + 'px'; paint.style.top = top + 'px';
-      /* painted moon pushed off the top or under the nav? show a separate one */
-      sc.classList.toggle('xm-moon-on', top + .122 * h < 120);
-    }
-    fitPaint(); window.addEventListener('resize', fitPaint);
 
     /* parallax: mouse / tilt + scroll, eased */
     var layers = [].slice.call(sc.querySelectorAll('[data-d]')).map(function(el){ return { el: el, d: +el.dataset.d }; });
@@ -516,8 +496,6 @@
   function navH(){ if(navEl) document.documentElement.style.setProperty('--xm-navh', navEl.offsetHeight + 'px'); }
   navH(); window.addEventListener('resize', navH);
   var heroHost = document.querySelector('.hero.xm-hero');
-  if(heroHost) garlandAfter(heroHost);
-  document.querySelectorAll('.page-hero').forEach(function(ph){ garlandAfter(ph); });
   if(/bonuses/.test(location.pathname)) gifts(document.querySelector('.page-hero'));
 
   /* ---------- rank tiers: a hanging Christmas ornament in each tier's colour ---------- */

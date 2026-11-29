@@ -260,9 +260,12 @@ html.xmas .footer{position:relative;padding-top:calc(4rem + 14px);margin-top:64p
 .xm-moon2::before{content:'';position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.35),rgba(255,220,140,.1) 40%,transparent 68%);animation:xmMoon2 7s ease-in-out infinite;z-index:-1}
 .xm-moon-on .xm-moon2{display:block}
 @keyframes xmMoon2{0%,100%{opacity:.6}50%{opacity:1}}
-.xm-hero .xm-aurora{opacity:.55}
-.xm-hero .xm-veil{background:radial-gradient(ellipse 36% 50% at 50% 44%,rgba(3,8,20,.72),rgba(3,8,20,.42) 50%,transparent 85%),
-  linear-gradient(180deg,rgba(5,10,24,.55),transparent 22%,transparent 80%,rgba(7,12,28,.55))}
+.xm-hero .xm-far{bottom:22%;height:34%}
+.xm-hero .xm-near{bottom:-2%;height:46%}
+.xm-hero .xm-veil{background:radial-gradient(ellipse 38% 46% at 50% 50%,rgba(5,9,22,.7),rgba(5,9,22,.35) 55%,transparent 88%),
+  linear-gradient(180deg,rgba(7,12,28,.25),transparent 22%,transparent 72%,#070c1c)}
+@media(max-width:700px){.xm-hero .xm-far{bottom:26%;height:22%}.xm-hero .xm-near{bottom:0;height:32%}}
+html.xmas .xm-hero .hero-content{margin-top:26px}
 html.xm-lite .xm-win,html.xm-lite .xm-lamp,html.xm-lite .xm-moonglow,html.xm-lite .xm-smk i,html.xm-lite .xm-moon2{animation:none}
 @media(prefers-reduced-motion:reduce){.xm-win,.xm-lamp,.xm-moonglow,.xm-smk,.xm-moon2{animation:none!important}}
 
@@ -316,4 +319,5 @@ html.xmas .jm-band.b .jm-mq-row i{color:#e6294b}
 
 /* phones: half the fairy lights, no branch lights on the busy home hero */
 @media(max-width:700px){.xm-gl-tile b:nth-of-type(even){display:none}.xm-hero>.xm-branch{display:none}}
-@media(max-width:700px){html.xmas .xm-hero .hero-content{margin-top:18px}}
+
+.xm-hero .xm-sky{top:64px;bottom:0}.xm-hero .xm-sky img{object-position:60% 0}
