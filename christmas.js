@@ -549,24 +549,29 @@
       for(var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random() * H, r: rnd(.8, 3.4), s: rnd(.7, 1.5), w: rnd(0, 6.28) });
       return hat;
     }
-    /* cover: 0 = none, 1 = whole screen. dir 1 = snow blows right-to-left */
-    function draw(cover, dir, t){
+    /* one sweep, always left to right: leaving, the snow wall grows in from the left;
+       arriving, it carries on and exits off the right edge. anchor -1 = wall attached to the left edge, 1 = to the right */
+    function draw(cover, anchor, t){
       cx.clearRect(0, 0, W, H);
-      var edge = 220, front = dir > 0 ? W * (1 - cover) : W * cover;
-      var g = dir > 0 ? cx.createLinearGradient(front - edge, 0, front + edge * .2, 0) : cx.createLinearGradient(front + edge, 0, front - edge * .2, 0);
-      g.addColorStop(0, 'rgba(11,21,48,0)'); g.addColorStop(.55, 'rgba(120,150,200,.55)'); g.addColorStop(1, BASE);
-      cx.fillStyle = g;
-      if(dir > 0){ cx.fillRect(front - edge, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(front + edge * .2, 0, W, H); }
-      else { cx.fillRect(front - edge * .2, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(0, 0, front - edge * .2, H); }
-      /* the gust: flakes streak across, densest at the front */
+      var edge = 220, front;
+      if(anchor < 0){
+        front = W * cover;
+        var g = cx.createLinearGradient(front + edge, 0, front - edge * .2, 0);
+        g.addColorStop(0, 'rgba(11,21,48,0)'); g.addColorStop(.55, 'rgba(120,150,200,.55)'); g.addColorStop(1, BASE);
+        cx.fillStyle = g; cx.fillRect(front - edge * .2, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(0, 0, Math.max(0, front - edge * .2), H);
+      } else {
+        front = W * (1 - cover);
+        var g2 = cx.createLinearGradient(front - edge, 0, front + edge * .2, 0);
+        g2.addColorStop(0, 'rgba(11,21,48,0)'); g2.addColorStop(.55, 'rgba(120,150,200,.55)'); g2.addColorStop(1, BASE);
+        cx.fillStyle = g2; cx.fillRect(front - edge, 0, edge * 1.2, H); cx.fillStyle = BASE; cx.fillRect(front + edge * .2, 0, W, H);
+      }
       cx.fillStyle = '#fff';
       for(var i = 0; i < flakes.length; i++){
         var f = flakes[i], travel = (t * f.s * 1.6) % 1.4;
-        var x = dir > 0 ? W * (1.15 - (f.x * .3 + travel)) : W * (-.15 + f.x * .3 + travel);
+        var x = W * (-.15 + f.x * .3 + travel);
         var y = (f.y + t * 120 * f.s + Math.sin(f.w + t * 6) * 10) % H;
         var near = 1 - Math.min(1, Math.abs(x - front) / (W * .5));
-        var a = Math.min(1, .25 + near * .9) * (cover > .02 || near > 0 ? 1 : 0);
-        if(a <= 0) continue;
+        var a = Math.min(1, .25 + near * .9);
         cx.globalAlpha = a; cx.beginPath(); cx.ellipse(x, y, f.r * (1 + near * 2.2), f.r, 0, 0, 6.283); cx.fill();
       }
       cx.globalAlpha = 1;
@@ -577,7 +582,7 @@
       var hat = setup(), t0 = performance.now(), D = 460;
       try{ sessionStorage.setItem('xm-go', String(Date.now())); sessionStorage.setItem('xm-dir', String(dir)); }catch(e){}
       (function step(now){
-        var p = Math.min(1, (now - t0) / D); draw(ease(p), dir, (now - t0) / 1000);
+        var p = Math.min(1, (now - t0) / D); draw(ease(p), -1, (now - t0) / 1000);
         hat.style.opacity = Math.max(0, (p - .55) / .45); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 200 - 200) + 'deg) scale(' + (.6 + p * .4) + ')';
         if(p < 1) requestAnimationFrame(step); else location.href = url;
       })(t0);
@@ -586,10 +591,10 @@
       var dir = 1; try{ dir = +sessionStorage.getItem('xm-dir') || 1; sessionStorage.removeItem('xm-go'); }catch(e){}
       var hat = setup(), t0 = performance.now(), D = 560;
       hat.style.opacity = 1; hat.style.transform = 'translate(-50%,-50%) rotate(0deg) scale(1)';
-      draw(1, dir, 0); root.classList.remove('xm-arrive');
+      draw(1, 1, .46); root.classList.remove('xm-arrive');
       (function step(now){
         var p = Math.min(1, (now - t0) / D), t = (now - t0) / 1000 + .46;
-        draw(1 - ease(p), dir, t);
+        draw(1 - ease(p), 1, t);
         hat.style.opacity = Math.max(0, 1 - p * 2.2); hat.style.transform = 'translate(-50%,-50%) rotate(' + (p * 160) + 'deg) scale(' + (1 + p * .3) + ')';
         if(p < 1) return requestAnimationFrame(step);
         cv.remove(); hat.remove(); running = false;

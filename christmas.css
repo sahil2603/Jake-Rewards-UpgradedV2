@@ -343,3 +343,6 @@ html.xm-arrive::after{content:'';position:fixed;inset:0;z-index:100000;backgroun
   background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b23a 45%,#8a5a00);box-shadow:0 0 40px rgba(255,200,90,.55),inset 0 -6px 14px rgba(0,0,0,.35)}
 .xm-fl-orn img{position:absolute;left:12%;top:-14%;width:76%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 .xm-fl-orn::after{content:'';position:absolute;left:50%;top:-12px;width:14px;height:10px;margin-left:-7px;border-radius:2px;background:linear-gradient(90deg,#8a6a1c,#f0d080,#8a6a1c)}
+
+/* during the snow transition the site's own fade-in veil stays out of the way, so only one effect plays */
+html.xm-came #jm-veil{display:none!important}
