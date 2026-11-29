@@ -535,8 +535,7 @@
   });
 
   /* =================== SNOW SWEEP PAGE TRANSITION =================== */
-  /* one sweep per page change: leaving = a quick fade to night; the new page is revealed by a single
-     snowy wipe to the right (pure CSS, so it stays smooth while the new page is still loading) */
+  /* gift wrap: leaving wraps the page up (panels close, bow pops); the new page unwraps (panels pull apart) */
   (function(){
     var root = document.documentElement;
     try{ sessionStorage.removeItem('xm-go'); }catch(e){}
@@ -567,9 +566,9 @@
       if(root.classList.contains('xm-leaving')) return;
       try{ sessionStorage.setItem('xm-go', String(Date.now())); }catch(err){}
       var c = document.createElement('div'); c.className = 'xm-leave'; c.setAttribute('aria-hidden', 'true');
-      c.innerHTML = '<i class="xm-fl-orn"><img src="' + ART + 'hat.webp' + AV + '" alt=""></i>';
+      c.innerHTML = '<b class="t"></b><b class="b"></b><i></i>';
       document.body.appendChild(c); root.classList.add('xm-leaving');
-      setTimeout(function(){ location.href = url.href; }, 230);
+      setTimeout(function(){ location.href = url.href; }, 560);
     }, true);
   })();
 })();
