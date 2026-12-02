@@ -33,7 +33,7 @@
                 set: function(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
 
   /* =================== SNOW (3 depth layers, wind, puffs) =================== */
-  var snowOn = store.get('xm-snow') !== '0' && !RM;
+  var snowOn = !RM;
   var cv = document.createElement('canvas'); cv.className = 'xm-snow'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   var ctx = cv.getContext('2d');
@@ -124,17 +124,6 @@
   if(snowOn){ for(var i = 0; i < BASE; i++) flakes.push(flake(false)); start(); }
   document.addEventListener('visibilitychange', function(){ if(document.hidden) running = false; else if(snowOn || puffs.length) start(); });
   if(FINE) window.addEventListener('mousemove', function(e){ mouseX = e.clientX; }, { passive: true });
-
-  /* snow on/off switch */
-  var tg = document.createElement('button');
-  tg.type = 'button'; tg.className = 'xm-toggle' + (snowOn ? '' : ' is-off');
-  tg.setAttribute('aria-label', snowOn ? 'Turn snow off' : 'Turn snow on'); tg.textContent = '❄';
-  tg.addEventListener('click', function(){
-    snowOn = !snowOn; store.set('xm-snow', snowOn ? '1' : '0');
-    tg.classList.toggle('is-off', !snowOn); tg.setAttribute('aria-label', snowOn ? 'Turn snow off' : 'Turn snow on');
-    if(snowOn){ flakes = []; for(var i = 0; i < BASE; i++) flakes.push(flake(false)); start(); } else { flakes = []; if(!puffs.length) stop(); }
-  });
-  document.body.appendChild(tg);
 
   /* "hohoho" typed anywhere = 5-second snowstorm */
   var typed = '';
