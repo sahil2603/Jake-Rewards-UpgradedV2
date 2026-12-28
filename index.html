@@ -14,19 +14,19 @@
   <link rel="apple-touch-icon" href="logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>JakeRewards — Most Rewarding Stake Affiliate 2026</title>
-  <meta name="description" content="Jake's affiliate program on Stake. $75,000 monthly leaderboard, daily $100 giveaway, rank-up rewards from Bronze to Obsidian. Use code JAKE."/>
+  <meta name="description" content="Jake's affiliate program on Stake. $75,000 monthly leaderboard, a daily Xmas golden ticket, rank-up rewards from Bronze to Obsidian. Use code JAKE."/>
   <meta name="keywords" content="jake rewards, stake affiliate code jake, stake leaderboard, stake rank up rewards, stake giveaway, jakerewards"/>
   <meta property="og:title" content="JakeRewards — Most Rewarding Stake Affiliate 2026"/>
-  <meta property="og:description" content="$75,000 monthly leaderboard, daily $100 giveaway, rank-up rewards. Use code JAKE on Stake."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta property="og:description" content="$75,000 monthly leaderboard, a daily Xmas golden ticket, rank-up rewards. Use code JAKE on Stake."/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=19"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="JakeRewards — Most Rewarding Stake Affiliate 2026"/>
-  <meta name="twitter:description" content="$75,000 monthly leaderboard, daily $100 giveaway, rank-up rewards. Use code JAKE on Stake."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta name="twitter:description" content="$75,000 monthly leaderboard, a daily Xmas golden ticket, rank-up rewards. Use code JAKE on Stake."/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=19"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
@@ -296,7 +296,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
     <!-- Live player count bar -->
     <div class="hero-live-bar" id="hero-live-bar" style="display:none;">
       <span class="hlb-dot"></span>
-      <span class="hlb-text"><span id="hlb-count">250+</span> players competing this month</span>
+      <span class="hlb-text"><span id="hlb-count"></span> players competing this month</span>
       <span class="hlb-sep">·</span>
       <span class="hlb-sub">updated daily</span>
     </div>
@@ -339,7 +339,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
         <div class="reward-icon">🎁</div>
         <div class="reward-amount">$100–$3K</div>
         <div class="reward-name">Xmas Golden Ticket</div>
-        <p class="reward-desc">One golden ticket drawn every day until December 25th, each worth $100 to $3,000. For active players under code JAKE.</p>
+        <p class="reward-desc">One golden ticket winner every day until Christmas. Every ticket is rolled live on Kick on Christmas Day for a prize from $100 to $3,000.</p>
         <a href="giveaway.html" class="reward-link">Learn More</a>
       </div>
     </div>
@@ -599,7 +599,7 @@ function initHomePodium(){
       '<div class="podium-body">'+
       (rank===1?'<div class="podium-crown">👑</div>':'')+
       '<div class="podium-rank">'+rank+'</div>'+
-      '<div class="podium-avatar">'+p.user.charAt(0).toUpperCase()+'</div>'+
+      '<div class="podium-avatar">'+(p.initial||p.user.charAt(0)).toUpperCase()+'</div>'+
       '<div class="podium-name">'+_maskUser(p.user)+'</div>'+
       '<div class="podium-wager">Wagered: '+_fmtShort(p.wagered)+'</div>'+
       '<div class="podium-prize">'+_homePrizeLabel(idx)+'</div>'+
@@ -637,10 +637,21 @@ function initHomePodium(){
   });
 }
 // Fetch live sheet data for homepage podium
-const HOME_SHEET_CSV='https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=235680015';
+const HOME_PREV_CSV='/data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
+const HOME_SHEET_CSV='/data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
+/* same rule as the leaderboard page: the race ends at noon US Eastern on the last day of the month */
+function _homeNoonET(ms){ const d=new Date(ms), g=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,17);
+  const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(g); return g-(h-12)*36e5; }
+function _homeRace(){ const n=new Date(); let s=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),1);
+  if(Date.now()>=_homeNoonET(s)) s=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,1); return s; }
 async function loadHomeLiveSheet(){
+  if(await _homeBoard(HOME_SHEET_CSV,false)) return;
+  /* the new race has no wagers yet: keep the finished month's top 3 up */
+  if(!await _homeBoard(HOME_PREV_CSV,true)) await _homeBoard(HOME_SHEET_CSV,true);
+}
+async function _homeBoard(csvUrl,wantPrev){
   try{
-    const res=await fetch(HOME_SHEET_CSV);
+    const res=await fetch(csvUrl);
     if(!res.ok) throw new Error('HTTP '+res.status);
     const raw=await res.text();
     // Strip \r, proper quoted CSV parser (handles "$850,246.60" in wagered column)
@@ -668,20 +679,32 @@ async function loadHomeLiveSheet(){
     // Exact sheet columns: affiliate_name | campaign_code | user_name | wagered | rank | start_date_utc | end_date_utc
     { const m=String((rows[0]||{})['start_date_utc']||'').match(/(\d{1,2})[-\/ ]([A-Za-z]{3})[A-Za-z]*[-\/ ](\d{2,4})/);
       const mon=m?['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase()):-1;
-      if(mon>-1){ const y=+m[3]<100?2000+(+m[3]):+m[3]; window._homeSheetStart=Date.UTC(y,mon,1); } }
+      if(mon>-1){ const y=+m[3]<100?2000+(+m[3]):+m[3]; const race=new Date(_homeRace());
+        if(Date.UTC(y,mon,1)!==Date.UTC(race.getUTCFullYear(),race.getUTCMonth()-(wantPrev?1:0),1)) return false; } }
     const live=rows.map((r,i)=>({
       user: r['user_name']||r['username']||r['user']||('Player '+(i+1)),
+      initial: r['initial']||'',
       wagered: parseFloat((r['wagered']||r['wager']||'0').replace(/[$,]/g,''))||0,
       rank: parseInt(r['rank'])||i+1,
     })).filter(r=>r.wagered>0).sort((a,b)=>a.rank-b.rank);
     if(live.length>0){
       window._homeLiveData=live;
-      if(window.jmRace) window.jmRace(live);
-      document.getElementById('home-podium').innerHTML='';
+      if(!wantPrev){
+        if(window.jmRace) window.jmRace(live);
+        const c=document.getElementById('hlb-count'), b=document.getElementById('hero-live-bar');
+        if(c&&b){ c.textContent=live.length; b.style.display='inline-flex'; }
+      }
+      const pod=document.getElementById('home-podium'); pod.innerHTML='';
+      let note=document.getElementById('home-podium-note');
+      if(wantPrev && !note){ note=document.createElement('p'); note.id='home-podium-note'; note.style.cssText='text-align:center;color:#cfd6e4;margin:0 0 1.5rem'; pod.parentNode.insertBefore(note,pod); }
+      if(note){ const r=new Date(_homeRace()), nm=function(k){ return new Date(Date.UTC(r.getUTCFullYear(),r.getUTCMonth()+k,1)).toLocaleString('en-US',{month:'long',timeZone:'UTC'}); };
+        note.textContent=wantPrev ? nm(-1)+' top 3. '+nm(0)+' standings start with the '+nm(0)+' 1 update.' : ''; }
       initHomePodium();
+      return true;
     }
+    return false;
   }catch(e){
-    console.warn('Home sheet load failed:',e.message);
+    console.warn('Home sheet load failed:',e.message); return false;
   }
 }
 // Load live sheet on page load
@@ -692,13 +715,9 @@ else{window.addEventListener('load',loadHomeLiveSheet,{once:true});}
   const track=document.getElementById('wins-track');
   if(!track) return;
   const PRIZE=[20000,10000,5000,4000,3500,3000,2500,2250,2000,1650,1400,1300,1250,1125,1000];
-  /* same rule as the leaderboard page: the race is the calendar month (UTC) the sheet's start_date_utc is in */
-  function raceEnd(){
-    const n=Date.now(), st=window._homeSheetStart;
-    if(st!=null){ const d=new Date(st), e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1); if(n<e+5*864e5) return e; }
-    const t=new Date(n); return Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1);
-  }
-  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race finished · results coming soon';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
+  /* same rule as the leaderboard page: noon US Eastern on the last day of the month */
+  function raceEnd(){ return _homeNoonET(_homeRace()); }
+  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race ended · final numbers being confirmed';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
   const money=n=>'$'+Math.round(n).toLocaleString();
   const pill=(inner,cls)=>'<a class="win-pill '+(cls||'')+'" href="leaderboard.html">'+inner+'</a>';
   function build(data){
@@ -978,31 +997,6 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
 <script>
 (function(){
 
-  /* ─── 0. LIVE PLAYER COUNT ─── */
-  (function(){
-    var bar=document.getElementById('hero-live-bar');
-    var countEl=document.getElementById('hlb-count');
-    if(!bar||!countEl) return;
-    // Fetch the leaderboard CSV and count rows to get live player count
-    fetch('https://docs.google.com/spreadsheets/d/1SW5j8VUSEcbj2Te9naiFB_zQzpwyjWnsjKyMxcM5l90/export?format=csv&gid=235680015')
-      .then(function(r){return r.text();})
-      .then(function(csv){
-        var rows=csv.trim().split('\n').length-1; // subtract header
-        if(rows>0){
-          countEl.textContent=rows;
-          bar.style.display='inline-flex';
-          // Animate the count in
-          bar.style.opacity='0';
-          bar.style.transform='translateY(8px)';
-          bar.style.transition='opacity .5s ease,transform .5s ease';
-          setTimeout(function(){bar.style.opacity='1';bar.style.transform='translateY(0)';},100);
-        }
-      }).catch(function(){
-        // On error just show 250+
-        countEl.textContent='250+';
-        bar.style.display='inline-flex';
-      });
-  })();
   /* ─── 1. SCROLL PROGRESS BAR ─── */
   var bar = document.getElementById('scroll-bar');
   function updateBar(){

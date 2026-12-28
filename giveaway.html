@@ -12,9 +12,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Xmas Daily Golden Ticket Giveaway | JakeRewards</title>
-  <meta name="description" content="One golden ticket a day until December 25th, each worth $100 to $3,000, for players under code JAKE. Claim in the Discord."/>
+  <meta name="description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
   <meta property="og:title" content="Xmas Daily Golden Ticket Giveaway | JakeRewards"/>
-  <meta property="og:description" content="One golden ticket a day until December 25th, each worth $100 to $3,000, for players under code JAKE. Claim in the Discord."/>
+  <meta property="og:description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
   <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://jakerewards.com/giveaway.html"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Xmas Daily Golden Ticket Giveaway | JakeRewards"/>
-  <meta name="twitter:description" content="One golden ticket a day until December 25th, each worth $100 to $3,000, for players under code JAKE. Claim in the Discord."/>
+  <meta name="twitter:description" content="One golden ticket winner every day until Christmas. On Christmas Day every ticket is rolled live on Kick for prizes from $100 to $3,000."/>
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -94,6 +94,19 @@
 .gt-bar i{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(252,194,0,.5),0 0 16px rgba(252,194,0,.9);transition:left .9s cubic-bezier(.2,1,.3,1)}
 .gt-confetti{position:absolute;z-index:4;width:8px;height:12px;pointer-events:none;border-radius:2px}
 
+/* Christmas Day live roll on Kick */
+.gt-kick{display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 1.2rem;border-radius:18px;text-decoration:none;color:#fff;
+  background:linear-gradient(90deg,rgba(83,252,24,.12),rgba(83,252,24,.03) 60%);border:1px solid rgba(83,252,24,.35);transition:transform .25s,box-shadow .25s}
+.gt-kick:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(83,252,24,.6)}
+.gt-kick-live{display:inline-flex;align-items:center;gap:6px;padding:.35rem .6rem;border-radius:8px;background:#53fc18;color:#0b0f17;font:800 .7rem/1 var(--font-head);letter-spacing:1.5px}
+.gt-kick-live i{width:7px;height:7px;border-radius:50%;background:#0b0f17;animation:gtBlink 1.2s steps(2) infinite}
+@keyframes gtBlink{50%{opacity:.2}}
+.gt-kick-t{flex:1;display:flex;flex-direction:column}
+.gt-kick-t b{font-family:var(--font-head);font-size:1rem}
+.gt-kick-t small{color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.gt-kick-go{font:700 .85rem var(--font-head);color:#53fc18;white-space:nowrap}
+.gt-day.xmas{color:#0b0f17!important;background:linear-gradient(180deg,#7dff4a,#2ecc0a)!important;border-color:#c8ffb0!important}
+
 /* sections */
 .gt-sec{max-width:1040px;margin:0 auto 3.4rem;padding:0 1.2rem}
 .gt-h2{font-family:var(--font-display);font-size:2.6rem;letter-spacing:1px;margin:0 0 1.2rem}
@@ -113,6 +126,8 @@
 .gt-req.ok{border-color:rgba(252,194,0,.45);background:rgba(252,194,0,.06)}
 .gt-req.ok .gt-tick{background:var(--gold);border-color:var(--gold);transform:scale(1.12)}
 .gt-req.ok .gt-tick::after{transform:rotate(45deg) scale(1)}
+.gt-reqs.two{grid-template-columns:repeat(2,1fr) auto}
+.gt-note{margin:1rem 0 0;font-size:.86rem;color:var(--muted)}
 .gt-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:0 1.2rem;min-width:150px;border-radius:18px;border:1px dashed rgba(252,194,0,.3);opacity:.35;transition:opacity .4s,border-color .4s,box-shadow .4s}
 .gt-in b{font:800 .72rem/1.2 var(--font-head);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);text-align:center}
 .gt-mini{width:70px;height:40px;border-radius:6px;background:linear-gradient(115deg,#8a5a00,#f7d36a 25%,#fff1b0 40%,#e7b02b 60%,#b07800);box-shadow:0 0 0 1px rgba(255,236,170,.6) inset;position:relative;transform:scale(.6) rotate(-8deg);transition:transform .5s cubic-bezier(.2,1.8,.4,1)}
@@ -129,7 +144,8 @@
 
 @media (max-width:860px){
   .gt-perks,.gt-claim{grid-template-columns:1fr}
-  .gt-reqs{grid-template-columns:1fr}
+  .gt-reqs,.gt-reqs.two{grid-template-columns:1fr}
+  .gt-kick{flex-wrap:wrap}.gt-kick-go{width:100%}
   .gt-in{flex-direction:row;padding:.9rem 1.2rem;min-width:0}
 }
 @media (max-width:600px){
@@ -186,19 +202,20 @@
 </div>
 
 <div class="page-hero gt-hero">
-  <div class="section-tag">Xmas edition · until December 25th</div>
+  <div class="section-tag">Xmas edition · 1 winner every day</div>
   <h1>DAILY GOLDEN TICKET</h1>
-  <p>One golden ticket every day until Christmas, each one worth <b>$100 to $3,000</b>. For players under code JAKE.</p>
+  <p>Every day until Christmas, one player wins a golden ticket. On Christmas Day every ticket is rolled <b>live on Jake&#39;s Kick</b> for a prize from <b>$100 up to $3,000</b>.</p>
   <div class="pg-strip">
-    <div class="pg-stat"><b>1</b><span>Golden ticket a day</span></div><i></i>
-    <div class="pg-stat"><b>$3,000</b><span>Top ticket value</span></div><i></i>
-    <div class="pg-stat"><b id="gtLeft">25</b><span id="gtLeftK">Draws left</span></div>
+    <div class="pg-stat"><b>1</b><span>Winner every day</span></div><i></i>
+    <div class="pg-stat"><b>$10,300</b><span>Total prize pool</span></div><i></i>
+    <div class="pg-stat"><b>$3,000</b><span>Grand prize</span></div><i></i>
+    <div class="pg-stat"><b id="gtLeft">24</b><span id="gtLeftK">Draws left</span></div>
   </div>
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
 </div>
 
 <!-- The ticket machine: today's ticket prints, flips and reveals its value -->
-<section class="gt-stage jr-rv" id="gtStage" aria-label="Golden ticket draw. One ticket a day until December 25th, worth $100 to $3,000.">
+<section class="gt-stage jr-rv" id="gtStage" aria-label="One golden ticket winner every day until Christmas. On Christmas Day the tickets are rolled live on Kick for prizes from $100 to $3,000.">
   <div class="gt-rays" aria-hidden="true"></div>
   <div class="gt-cal" id="gtCal" aria-hidden="true"></div>
   <div class="gt-machine" aria-hidden="true">
@@ -217,9 +234,9 @@
         </div>
         <div class="gt-face gt-back">
           <div class="gt-foil"></div>
-          <div class="gt-back-k">THIS TICKET IS WORTH</div>
+          <div class="gt-back-k">XMAS DAY LIVE ROLL</div>
           <div class="gt-reel"><div class="gt-strip" id="gtStrip"></div></div>
-          <div class="gt-back-s">Example ticket · values from $100 to $3,000</div>
+          <div class="gt-back-s">Example roll · prizes from $100 to $3,000</div>
         </div>
       </div>
     </div>
@@ -229,25 +246,30 @@
   </div>
 </section>
 
-<!-- Perks -->
+<!-- How it works: daily winner -> golden ticket -> live roll on Christmas Day -->
 <section class="gt-sec">
-  <h2 class="gt-h2 jr-rv">What the role gets you</h2>
+  <h2 class="gt-h2 jr-rv">How it works</h2>
   <div class="gt-perks">
-    <div class="gt-perk jr-rv jr-tilt" style="--d:0s"><span class="gt-pi">🎟️</span><h3>Christmas daily giveaway</h3><p>Access to the exclusive Christmas daily draw: <b>1 golden ticket per day until December 25th</b>, each worth <b>$100 to $3,000</b>.</p></div>
-    <div class="gt-perk jr-rv jr-tilt" style="--d:.08s"><span class="gt-pi">🎉</span><h3>Exclusive events</h3><p>Entry to exclusive events and giveaways run in Jake's Discord.</p></div>
-    <div class="gt-perk jr-rv jr-tilt" style="--d:.16s"><span class="gt-pi">⚡</span><h3>Priority support</h3><p>Your support tickets go to the front of the queue.</p></div>
+    <div class="gt-perk jr-rv jr-tilt" style="--d:0s"><span class="gt-pi">🎟️</span><h3>1 winner every day</h3><p>Every day until Christmas, <b>one player wins a golden ticket</b>. Everyone with the Code Jake role is in every daily draw.</p></div>
+    <div class="gt-perk jr-rv jr-tilt" style="--d:.08s"><span class="gt-pi">🎰</span><h3>Rolled live on Christmas Day</h3><p>On <b>December 25th</b> every golden ticket is rolled <b>live on Jake&#39;s Kick channel</b> for one of the prizes in the pool.</p></div>
+    <div class="gt-perk jr-rv jr-tilt" style="--d:.16s"><span class="gt-pi">💰</span><h3>$100 up to $3,000</h3><p>The prize pool is about <b>$10,300</b>, from $100 up to the <b>$3,000 grand prize</b>. That&#39;s an average of about <b>$412</b> per ticket.</p></div>
   </div>
+  <a class="gt-kick jr-rv" href="https://kick.com/itsjakeuwu" target="_blank" rel="noopener">
+    <span class="gt-kick-live"><i></i>LIVE</span>
+    <span class="gt-kick-t"><b>Christmas Day roll on Kick</b><small id="gtKickWhen">December 25th · kick.com/itsjakeuwu</small></span>
+    <span class="gt-kick-go">Follow on Kick →</span>
+  </a>
 </section>
 
 <!-- Requirements: three boxes that tick, then the ticket is yours -->
 <section class="gt-sec">
-  <h2 class="gt-h2 jr-rv">Requirements <small>last 30 days</small></h2>
-  <div class="gt-reqs" id="gtReqs">
-    <div class="gt-req"><i class="gt-tick"></i><div><b>Code JAKE</b><span>Play under code JAKE. That's your 1 entry.</span></div></div>
-    <div class="gt-req"><i class="gt-tick"></i><div><b>$10,000</b><span>Weighted wager in the last 30 days</span></div></div>
-    <div class="gt-req"><i class="gt-tick"></i><div><b>$250+</b><span>Deposited in the last 30 days</span></div></div>
-    <div class="gt-in" id="gtIn"><span class="gt-mini" aria-hidden="true"></span><b>You're in the draw</b></div>
+  <h2 class="gt-h2 jr-rv">The only requirement <small>last 30 days</small></h2>
+  <div class="gt-reqs two" id="gtReqs">
+    <div class="gt-req"><i class="gt-tick"></i><div><b>Code JAKE</b><span>Play on Stake under code JAKE</span></div></div>
+    <div class="gt-req"><i class="gt-tick"></i><div><b>$10,000</b><span>Weighted wager in the last 30 days gets you the Code Jake role</span></div></div>
+    <div class="gt-in" id="gtIn"><span class="gt-mini" aria-hidden="true"></span><b>You&#39;re in every draw</b></div>
   </div>
+  <p class="gt-note">All other giveaway roles have been removed, so everyone who enters is eligible.</p>
   <p class="gt-warn">⚠️ Going 14 days or more without active gameplay may remove your role. You can get it back once you start wagering again.</p>
 </section>
 
@@ -255,9 +277,9 @@
 <section class="gt-sec">
   <h2 class="gt-h2 jr-rv">How to claim</h2>
   <ol class="gt-claim">
-    <li class="jr-rv"><i>1</i><div><h3>Open a support ticket</h3><p>In Jake's Discord, open a ticket in <b>#support-ticket</b>.</p></div></li>
-    <li class="jr-rv"><i>2</i><div><h3>Send your Stake username</h3><p>Tell us the Stake username you play under code JAKE.</p></div></li>
-    <li class="jr-rv"><i>3</i><div><h3>Attach your stats email</h3><p>Add a screenshot of your Stake <b>statistics email</b> so we can check the requirements.</p></div></li>
+    <li class="jr-rv"><i>1</i><div><h3>Open a support ticket</h3><p>In Jake&#39;s Discord, open a ticket in <b>#support-ticket</b>.</p></div></li>
+    <li class="jr-rv"><i>2</i><div><h3>Send your stats</h3><p>Attach an <b>unedited screenshot</b> of your emailed Stake statistics.</p></div></li>
+    <li class="jr-rv"><i>3</i><div><h3>Get the Code Jake role</h3><p>Once it&#39;s checked you&#39;re in every daily golden ticket draw until Christmas.</p></div></li>
   </ol>
 </section>
 
@@ -265,7 +287,7 @@
   <div>
     <div class="pg-tag">Want a golden ticket?</div>
     <h3>The draw runs in the Discord</h3>
-    <p>Play on Stake under code <b>JAKE</b>, join the Discord and check <b>#xmas-ticket-daily-gw</b>.</p>
+    <p>Play on Stake under code <b>JAKE</b>, join the Discord and open a <b>#support-ticket</b> to get the Code Jake role.</p>
   </div>
   <div class="pg-start-btns">
     <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" class="btn-primary gx-btn">Join the Discord</a>
@@ -364,18 +386,19 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* today in US Eastern, like the rest of the Christmas theme */
   var p = new Date().toLocaleString('en-US', {timeZone:'America/New_York', month:'numeric', day:'numeric'}).split('/'), mon = +p[0], day = +p[1];
-  var today = mon === 12 ? Math.min(day, 26) : (mon === 1 ? 26 : 1);           // 26 = all draws done
-  var left = Math.max(0, 25 - today + 1);
+  var today = mon === 12 ? Math.min(day, 26) : (mon === 1 ? 26 : 1);           // daily winners Dec 1-24, live roll on Dec 25
+  var left = Math.max(0, 24 - today + 1);
   var leftEl = document.getElementById('gtLeft'), leftK = document.getElementById('gtLeftK');
-  if(leftEl){ if(left > 0){ leftEl.textContent = left; leftK.textContent = left === 1 ? 'Final draw today' : 'Draws left'; } else { leftEl.textContent = 'Dec 25'; leftK.textContent = 'Final draw'; } }
+  if(leftEl){ if(left > 0){ leftEl.textContent = left; leftK.textContent = left === 1 ? 'Final draw today' : 'Draws left'; } else { leftEl.textContent = 'Dec 25'; leftK.textContent = today === 25 ? 'Live roll today on Kick' : 'Live roll on Kick'; } }
+  var kw = document.getElementById('gtKickWhen'); if(kw){ var dl = 25 - Math.min(today, 25); kw.textContent = dl > 1 ? 'December 25th, in ' + dl + ' days · kick.com/itsjakeuwu' : dl === 1 ? 'Tomorrow · kick.com/itsjakeuwu' : today === 25 ? 'Today · kick.com/itsjakeuwu' : 'December 25th · kick.com/itsjakeuwu'; }
 
   /* advent strip */
   var cal = document.getElementById('gtCal');
   if(cal){ var h = '';
     for(var d = 1; d <= 25; d++){ var c = d < today ? 'past' : d === today ? 'today' : ''; if(d === 25 && d !== today) c += ' xmas';
-      h += '<div class="gt-day ' + c + '">' + d + '<small>' + (d === today ? 'TODAY' : d === 25 ? 'XMAS' : 'DEC') + '</small></div>'; }
+      h += '<div class="gt-day ' + c + '">' + d + '<small>' + (d === today ? (d === 25 ? 'LIVE' : 'TODAY') : d === 25 ? 'LIVE' : 'DEC') + '</small></div>'; }
     cal.innerHTML = h; }
-  var shownDay = Math.min(today, 25);
+  var shownDay = Math.min(today, 24);
   var no = document.getElementById('gtNo'), dt = document.getElementById('gtDate');
   if(no) no.textContent = 'No. ' + ('00' + shownDay).slice(-3);
   if(dt) dt.textContent = 'DEC ' + shownDay;
