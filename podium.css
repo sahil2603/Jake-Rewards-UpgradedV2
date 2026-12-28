@@ -1,59 +1,77 @@
-/* 3D podium, shared by the home page and the leaderboard */
-.pd{position:relative;max-width:920px;margin:0 auto;padding-top:26px;isolation:isolate;overflow-x:clip}
-.pd-stage{position:relative;display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:10px;perspective:1100px}
-/* light behind the winner */
-.pd-rays{position:absolute;left:50%;top:-90px;width:640px;height:640px;margin-left:-320px;z-index:-2;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(176,107,255,.20) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 8%,transparent 88%);mask:radial-gradient(closest-side,#000 8%,transparent 88%);animation:pdSpin 50s linear infinite;transition:opacity 1.2s .9s}
-.pd-beam{position:absolute;top:-30px;bottom:40px;width:420px;z-index:-1;opacity:0;transform-origin:50% 0;background:conic-gradient(from 164deg at 50% 0,transparent,rgba(200,160,255,.34) 16deg,transparent 32deg);-webkit-mask:linear-gradient(transparent,#000 22%,transparent 96%);mask:linear-gradient(transparent,#000 22%,transparent 96%);transition:opacity .8s 1.1s}
-.pd-beam.l{left:2%;transform:rotate(-20deg)}.pd-beam.r{right:2%;transform:rotate(20deg)}
-.pd.on .pd-rays{opacity:1}.pd.on .pd-beam{opacity:1}
+/* Crystal podium, shared by the home page and the leaderboard.
+   One wide scene (island + sky) with every block, ring and the diamond as its own layer, so each can move. All sizes are % of the scene. */
+.pd{position:relative;max-width:920px;margin:0 auto;isolation:isolate}
+.pd-scene{position:relative;left:50%;width:min(1300px,142%,98vw);aspect-ratio:1672/941;transform:translateX(-50%);margin:-10px 0 -34px;container-type:inline-size}
+.pd-l{position:absolute;inset:0;will-change:transform;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pd-l>img{position:absolute;display:block;max-width:none}
+.pd-isl{opacity:0}.pd-isl>img{inset:0;width:100%;height:100%}
+.pd.on .pd-isl{animation:pdIsl 1.2s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes pdIsl{from{opacity:0;translate:0 7%;filter:brightness(2.2)}to{opacity:1;translate:0 0;filter:none}}
+.pd-hov{position:absolute;inset:0;animation:pdHov 8s ease-in-out infinite}@keyframes pdHov{50%{transform:translateY(.9cqw)}}
+/* light show */
+.pd-rays{position:absolute;left:50%;top:24.4%;width:64%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,205,90,.20) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,transparent 16%,#000 18%,transparent 90%);mask:radial-gradient(closest-side,transparent 16%,#000 18%,transparent 90%);animation:pdSpin 60s linear infinite;transition:opacity 1.4s 2.2s}
+.pd-beam{position:absolute;top:-4%;width:36%;height:70%;opacity:0;transform-origin:50% 0;background:conic-gradient(from 164deg at 50% 0,transparent,rgba(200,160,255,.40) 16deg,transparent 32deg);-webkit-mask:linear-gradient(transparent,#000 22%,transparent 96%);mask:linear-gradient(transparent,#000 22%,transparent 96%);transition:opacity .9s 1.2s}
+.pd-beam.l{left:14%;transform:rotate(-20deg)}.pd-beam.r{right:14%;transform:rotate(20deg)}
+.pd.on .pd-rays,.pd.on .pd-beam{opacity:1}
 .pd.on .pd-beam.l{animation:pdBeamL 7s ease-in-out 2s infinite}.pd.on .pd-beam.r{animation:pdBeamR 7s ease-in-out 2s infinite}
-@keyframes pdBeamL{50%{transform:rotate(-8deg)}}@keyframes pdBeamR{50%{transform:rotate(8deg)}}
-@keyframes pdSpin{to{transform:rotate(360deg)}}
-/* crystal island: one picture for the island, one for each block, all the same size and lined up */
-.pd-scene{position:relative;aspect-ratio:1700/900;margin-top:206px;animation:pdHover 7s ease-in-out infinite}
-@keyframes pdHover{50%{transform:translateY(9px)}}
-.pd-scene>img,.pd-bk{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.pd-isl{opacity:0;transform:translateY(60px);transition:opacity .7s,transform 1s cubic-bezier(.2,.9,.25,1)}.pd.on .pd-isl{opacity:1;transform:none}
-.pd-bk{pointer-events:none;opacity:0;transform-origin:50% 48%}
+@keyframes pdBeamL{50%{transform:rotate(-6deg)}}@keyframes pdBeamR{50%{transform:rotate(6deg)}}@keyframes pdSpin{to{transform:rotate(360deg)}}
+/* one place = block + ring. --d is when it arrives */
+.pd-p{position:absolute;inset:0;--c:215,205,255}.pd-p.g{--c:255,190,40;--d:1.7s;z-index:3}.pd-p.s{--d:1.2s}.pd-p.b{--c:255,140,90;--d:.7s}
+.pd-bk{position:absolute;opacity:0;clip-path:inset(100% -4% 0 -4%);-webkit-tap-highlight-color:transparent}
 .pd-bk img{width:100%;height:100%;display:block}
-.pd-bk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat -120% 0/60% 100%;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%}
-.pd-bk.b{--d:.35s}.pd-bk.s{--d:.7s}.pd-bk.g{--d:1.05s}
-.pd.on .pd-bk{animation:pdGrow .8s cubic-bezier(.2,1.25,.35,1) var(--d) forwards}
-@keyframes pdGrow{0%{opacity:0;transform:scaleY(0);filter:brightness(3)}25%{opacity:1}70%{filter:brightness(1.9)}100%{opacity:1;transform:none;filter:none}}
-.pd.on .pd-bk::after{animation:pdShine 6.5s ease-in-out calc(var(--d) + 2s) infinite}
-@keyframes pdShine{0%{background-position:-120% 0}30%,100%{background-position:260% 0}}
-/* player: trophy and name stand on the block, the prize glows on its face */
-.pd-col{position:absolute;border:0;background:none;padding:0;color:#fff;font:inherit;text-align:center;transform:translateX(-50%);--c:200,212,232;--d:.7s;width:28%}
-.pd-col.g{left:50%;top:0;height:47%;--c:252,194,0;--d:1.05s;z-index:2}.pd-col.s{left:23.9%;top:0;height:47%}.pd-col.b{left:76.1%;top:0;height:47%;--c:226,140,84;--d:.35s}
-.pd-up{position:absolute;left:-10%;right:-10%;bottom:calc(100% - var(--t));display:flex;flex-direction:column;align-items:center}
-.pd-col.g{--t:29%}.pd-col.s{--t:47%}.pd-col.b{--t:57%}
-.pd-tro{position:relative;width:120px;height:120px;margin-bottom:.2rem;opacity:0}
-.pd-col.g .pd-tro{width:168px;height:168px}
-.pd-tro img{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(var(--c),.4))}
-.pd.on .pd-tro{animation:pdDrop .75s cubic-bezier(.3,1.35,.5,1) calc(var(--d) + .7s) forwards}
-.pd.on .pd-tro img{animation:pdFloat 4.6s ease-in-out calc(var(--d) + 1.6s) infinite}
-@keyframes pdDrop{0%{opacity:0;transform:translateY(-150px) rotate(-14deg) scale(.8)}35%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes pdFloat{50%{transform:translateY(-8px) rotate(2.5deg)}}
-.pd-who{opacity:0;transform:translateY(12px);transition:opacity .5s calc(var(--d) + 1.2s),transform .5s calc(var(--d) + 1.2s);text-shadow:0 2px 8px #000}
-.pd.on .pd-who{opacity:1;transform:none}
-.pd-who b{display:block;font:700 1.12rem/1.2 var(--font-body)}.pd-col.g .pd-who b{font-size:1.4rem}
-.pd-who span{font-size:.92rem;color:#d5cbe6}
-.pd-face{position:absolute;left:0;right:0;opacity:0;transition:opacity .5s calc(var(--d) + .8s);text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
-.pd.on .pd-face{opacity:1}
-.pd-col.g .pd-face{top:55%}.pd-col.s .pd-face{top:71%}.pd-col.b .pd-face{top:77%}
-.pd-num{display:block;font:600 1.15rem/1.1 var(--font-body)}.pd-col:not(.g) .pd-num{font-size:.98rem}
-.pd-cash{display:block;font:400 2.1rem/1.05 var(--font-display);letter-spacing:.5px}.pd-col.g .pd-cash{font-size:3.3rem}
-.pd-cv{position:absolute;left:-10%;right:-10%;top:-60px;width:120%;height:calc(100% + 60px);pointer-events:none;z-index:3}
-.pd-info{min-height:1.7em;margin:-6% auto 0;position:relative;z-index:4;text-align:center;font-size:.98rem;color:var(--text2)}.pd-info b{color:#fff}
-.pd button.pd-col{cursor:pointer}.pd button.pd-col:hover .pd-tro img{animation-duration:1.4s}
-.pd button.pd-col:focus-visible{outline:2px solid #c9a0ff;outline-offset:6px;border-radius:12px}
-.pd:not(.vis) *{animation-play-state:paused!important}
-@media (max-width:640px){
- .pd{padding-top:0;margin:0 -1rem}.pd-scene{width:116%;margin:146px -8% 0}.pd-col.g{--t:25%}.pd-col.s{--t:43%}.pd-col.b{--t:53%}
- .pd-tro{width:76px;height:76px}.pd-col.g .pd-tro{width:108px;height:108px}
- .pd-who b{font-size:.92rem}.pd-col.g .pd-who b{font-size:1.06rem}.pd-who span{font-size:.78rem}
- .pd-num{display:none}.pd-cash{font-size:1.25rem}.pd-col.g .pd-cash{font-size:1.75rem}
- .pd-col.g .pd-face{top:60%}.pd-col.s .pd-face{top:74%}.pd-col.b .pd-face{top:79%}
- .pd-rays{width:420px;height:420px;margin-left:-210px;top:-70px}.pd-beam{width:260px}.pd-beam.l{left:-14%}.pd-beam.r{right:-14%}
+.g .pd-bk{left:38.397%;top:35.282%;width:23.026%;height:26.567%}.s .pd-bk{left:20.395%;top:41.126%;width:19.258%;height:20.298%}.b .pd-bk{left:59.928%;top:44.421%;width:19.557%;height:17.216%}
+.pd.on .pd-bk{animation:pdRise .85s cubic-bezier(.3,.7,.2,1) var(--d) forwards}
+@keyframes pdRise{0%{opacity:1;clip-path:inset(100% -4% 0 -4%);filter:brightness(3.2)}60%{filter:brightness(2.2)}100%{opacity:1;clip-path:inset(-4% -4% -4% -4%);filter:brightness(1) drop-shadow(0 0 1.1cqw rgba(var(--c),.45))}}
+/* bright line that draws the block upwards */
+.pd-bk::before{content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 18px 6px rgba(var(--c),1);opacity:0;z-index:2}
+.pd.on .pd-bk::before{animation:pdScan .85s cubic-bezier(.3,.7,.2,1) var(--d)}@keyframes pdScan{0%{bottom:0;opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
+/* shine that crosses the crystal now and then */
+.pd-bk::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) no-repeat -130% 0/60% 100%}
+.pd.on .pd-bk::after{animation:pdShine 6.5s ease-in-out calc(var(--d) + 2.2s) infinite}@keyframes pdShine{0%{background-position:-130% 0}26%,100%{background-position:280% 0}}
+/* star of light at the foot of each block, breathing */
+.pd-star{position:absolute;width:15%;aspect-ratio:2.6;translate:-50% -50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(var(--c),.55) 30%,transparent);mix-blend-mode:screen}
+.g .pd-star{left:49.9%;top:60.6%;width:19%}.s .pd-star{left:30.4%;top:60.4%}.b .pd-star{left:69.4%;top:60.6%}
+.pd.on .pd-star{animation:pdStar 3.4s ease-in-out var(--d) infinite}@keyframes pdStar{0%,100%{opacity:.18;scale:.8}50%{opacity:.75;scale:1.1}}
+/* ring with the trophy inside */
+.pd-ring{position:absolute;opacity:0}
+.g .pd-ring{left:42.943%;top:12.009%;width:13.876%;height:24.761%}.s .pd-ring{left:24.88%;top:20.404%;width:11.902%;height:21.041%}.b .pd-ring{left:63.337%;top:23.804%;width:11.722%;height:20.829%}
+.pd-ring>img{position:absolute;inset:0;width:100%;height:100%}
+.pd.on .pd-ring{animation:pdRing 1s cubic-bezier(.2,1.2,.35,1) calc(var(--d) + .55s) forwards}
+@keyframes pdRing{0%{opacity:0;transform:translateY(-90%) perspective(60cqw) rotateY(-540deg) scale(.6)}30%{opacity:1}100%{opacity:1;transform:none;filter:drop-shadow(0 0 1.3cqw rgba(var(--c),.55))}}
+.pd-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgb(var(--c));opacity:0}
+.pd.on .pd-ring::before{animation:pdWave .9s ease-out calc(var(--d) + 1.35s)}@keyframes pdWave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.pd-ring .in{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 70%,rgba(var(--c),.42),transparent 68%)}
+.pd-ring .in img{position:absolute;left:13%;top:12%;width:74%;height:74%;opacity:0;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.7))}
+.pd.on .pd-ring .in img{animation:pdTro .7s cubic-bezier(.2,1.7,.4,1) calc(var(--d) + 1.3s) forwards,pdTurn 6s ease-in-out calc(var(--d) + 2.2s) infinite}
+@keyframes pdTro{from{opacity:0;scale:.2;rotate:-40deg}to{opacity:1;scale:1;rotate:0deg}}@keyframes pdTurn{0%,100%{transform:perspective(400px) rotateY(-16deg)}50%{transform:perspective(400px) rotateY(16deg) translateY(-3%)}}
+.pd-ring .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) no-repeat -150% 0/80% 100%}
+.pd.on .pd-ring .in::after{animation:pdShine 6.5s ease-in-out calc(var(--d) + 1.9s) infinite}
+/* diamond and its orbit */
+.pd-gem{position:absolute;left:46.053%;top:2.763%;width:7.775%;height:9.458%;opacity:0}
+.pd-gem img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 1.2cqw rgba(255,190,40,.95))}
+.pd.on .pd-gem{animation:pdGem 1.1s cubic-bezier(.2,1.1,.3,1) 3s forwards}@keyframes pdGem{0%{opacity:0;translate:0 -140%;scale:.3}40%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+.pd.on .pd-gem img{animation:pdGemF 5s ease-in-out 4.1s infinite}@keyframes pdGemF{0%,100%{transform:perspective(300px) rotateY(-24deg)}50%{transform:perspective(300px) rotateY(24deg) translateY(-7%)}}
+.pd-orb{position:absolute;left:41.4%;top:8%;width:17%;height:5.4%;opacity:0;transition:opacity .8s 3.8s}.pd.on .pd-orb{opacity:1}
+.pd-orb::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,205,95,.55);box-shadow:0 0 12px rgba(255,185,50,.6),inset 0 0 10px rgba(255,185,50,.4)}
+.pd-orb i{position:absolute;inset:0;border-radius:50%;transform:scaleY(.299)}
+.pd-orb i{height:auto;aspect-ratio:1;top:50%;bottom:auto;translate:0 -50%}
+.pd-orb i::before{content:"";position:absolute;inset:0;border-radius:50%;animation:pdSpin 3.6s linear infinite;background:radial-gradient(circle at 50% 0,#fff 0 4%,rgba(255,220,130,.9) 7%,transparent 13%)}
+/* words on the glass */
+.pd-t{position:absolute;opacity:0;text-align:center;color:#fff;transition:opacity .6s calc(var(--d) + 1s);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;padding:0;font:inherit;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+.pd.on .pd-t{opacity:1}
+.g .pd-t{left:41.6%;top:41.6%;width:16.6%;height:18%}.s .pd-t{left:22.6%;top:47.2%;width:15%;height:12.8%}.b .pd-t{left:62.2%;top:49.8%;width:15%;height:10.8%}
+.pd-t b{font:600 max(.95rem,1.32cqw)/1.15 var(--font-body)}.g .pd-t b{font-size:max(1.05rem,1.6cqw)}
+.pd-cash{font:400 2.85cqw/1.02 var(--font-display);letter-spacing:.5px;color:#fff}.g .pd-cash{font-size:4.5cqw;color:#ffe9a8}
+.pd-t span{font-size:max(.8rem,1.06cqw);line-height:1.15;color:#efe6ff}
+button.pd-t{cursor:pointer}button.pd-t:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.pd-names{display:none}
+.pd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.pd-info{position:relative;z-index:7;min-height:1.7em;margin:0;text-align:center;font-size:1rem;color:var(--text2)}.pd-info b{color:#fff}
+.pd:not(.vis) *,.pd:not(.vis) *::before,.pd:not(.vis) *::after{animation-play-state:paused!important}
+@media (max-width:700px){
+ .pd{margin:0 -1rem;overflow-x:clip}.pd-scene{width:640px;margin:6px 0 -34px}
+ .pd-t b,.pd-t span{display:none}.pd-cash{font-size:24px}.g .pd-cash{font-size:33px}
+ .pd-names{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:.3rem;padding:0 .6rem;text-align:center;position:relative;z-index:7}
+ .pd-names b{display:block;font:700 1.02rem/1.25 var(--font-body);color:#fff}.pd-names span{font-size:.82rem;color:var(--text2)}.pd-info{margin-top:.6rem;font-size:.92rem}
 }
-@media (prefers-reduced-motion:reduce){.pd *,.pd *::after{animation:none!important;transition:none!important}.pd-tro,.pd-who,.pd-bk,.pd-isl,.pd-face{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.pd *,.pd *::before,.pd *::after{animation:none!important;transition:none!important}.pd-isl,.pd-bk,.pd-ring,.pd-ring .in img,.pd-gem,.pd-orb,.pd-t{opacity:1!important;clip-path:none!important}}
