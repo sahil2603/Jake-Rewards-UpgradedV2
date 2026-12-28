@@ -29,8 +29,8 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
   <link rel="stylesheet" href="podium.css?v=2"/>
@@ -233,6 +233,30 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .reward-card .reward-icon.art{width:104px;height:104px;background:none;border:0;box-shadow:none;border-radius:0;margin-bottom:.9rem}
 .reward-icon.art img{width:104px;height:104px;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 </style>
+<style>
+/* falling cards v2 */
+.jm-card.v2{width:92px;height:129px;margin:-64px 0 0 -46px}
+.jm-card.v2 .cf{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#1a1330 center/100% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 30px rgba(0,0,0,.55),0 0 26px rgba(150,90,255,.28)}
+.jm-card.v2 .bk{transform:rotateY(180deg)}
+.jm-card.v2 .cf b{position:absolute;inset:-10% -40%;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.10) 43%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.10) 57%,transparent 64%);mix-blend-mode:screen}
+/* live race strip */
+.lr{position:relative;z-index:2;display:flex;align-items:stretch;height:96px;overflow:hidden;background:linear-gradient(180deg,#1d1236,#120c22);box-shadow:0 -1px 0 rgba(176,107,255,.5),0 1px 0 rgba(176,107,255,.25),0 30px 60px -40px rgba(140,70,255,.8)}
+.lr-tag{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:.95rem;padding:0 2.6rem 0 1.8rem;color:#fff;background:linear-gradient(110deg,#a457ff,#6a24dc);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.lr-tag i{width:14px;height:14px;border-radius:50%;background:#fff;animation:lrP 1.7s infinite}@keyframes lrP{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}80%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.lr-tag b{display:block;font:400 1.9rem/1 var(--font-display);letter-spacing:.8px}.lr-tag small{display:block;margin-top:.15rem;font-size:.95rem;font-weight:500;color:#f0e4ff;white-space:nowrap}
+.lr .wins-track-wrap{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;margin-left:-14px}
+.lr .wins-track{display:flex;align-items:stretch;gap:0!important}
+.lr-p,.lr-f{flex:none;display:flex;align-items:center;gap:.95rem;padding:0 1.8rem;height:58px;border-right:1px solid rgba(255,255,255,.10);color:#fff;white-space:nowrap}
+.lr-p em{font:400 2.3rem/1 var(--font-display);font-style:normal;color:#a78bd6;min-width:34px;text-align:center}
+.lr-p img{width:54px;height:54px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.lr-p b{display:block;font:600 1.08rem/1.25 var(--font-body)}.lr-p small{display:block;font-size:.9rem;color:#b9add0}
+.lr-p strong{font:400 1.9rem/1 var(--font-display);letter-spacing:.5px;color:#ffd23f;padding-left:.4rem}
+.lr-p.p2 strong{color:#e6edf8}.lr-p.p3 strong{color:#f0b184}.lr-p:nth-child(n) strong:empty{display:none}
+.lr-p:hover b,.lr-f:hover b{color:#d9bcff}
+.lr-f{gap:.7rem}.lr-f b{font:400 1.9rem/1 var(--font-display);letter-spacing:.5px;color:#cfa8ff}.lr-f span{font-size:1rem;color:#d5cbe6}
+.lr:hover .wins-track{animation-play-state:paused!important}
+@media (max-width:640px){.lr{flex-direction:column;height:auto}.lr-tag{padding:.7rem 1.1rem;clip-path:none}.lr-tag span{display:flex;align-items:baseline;justify-content:space-between;flex:1}.lr-tag b{font-size:1.6rem}.lr .wins-track-wrap{margin:0;padding:.9rem 0;flex:none}.lr-p,.lr-f{padding:0 1.15rem;gap:.7rem;height:52px}.lr-p img{width:44px;height:44px}.lr-p strong,.lr-f b{font-size:1.6rem}.lr-p em{font-size:1.9rem;min-width:26px}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -314,9 +338,9 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
   </div>
 </section>
 
-<!-- LIVE RACE TICKER (real leaderboard data) -->
-<div class="wins-ticker" aria-label="Live leaderboard race">
-  <a class="wins-ticker-tag" href="leaderboard.html"><span class="live-dot"></span> LIVE RACE</a>
+<!-- LIVE RACE STRIP (real leaderboard data) -->
+<div class="lr" aria-label="Live leaderboard race">
+  <a class="lr-tag" href="leaderboard.html"><i></i><span><b>Live race</b><small class="jm-race-left"></small></span></a>
   <div class="wins-track-wrap"><div class="wins-track" id="wins-track"></div></div>
 </div>
 
@@ -697,36 +721,28 @@ else{window.addEventListener('load',loadHomeLiveSheet,{once:true});}
   const PRIZE=_homePrizes(_homeRace()).list;
   /* same rule as the leaderboard page: noon US Eastern on the last day of the month */
   function raceEnd(){ return _homeNoonET(_homeRace()); }
-  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Race ended · final numbers being confirmed';return 'Race ends in <span class="win-amt">'+Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m</span>';}
+  function raceTxt(){const d=raceEnd()-Date.now();if(d<=0)return 'Final numbers coming';return Math.floor(d/864e5)+'d '+Math.floor(d%864e5/36e5)+'h '+Math.floor(d%36e5/6e4)+'m left';}
   const money=n=>'$'+Math.round(n).toLocaleString();
-  const pill=(inner,cls)=>'<a class="win-pill '+(cls||'')+'" href="leaderboard.html">'+inner+'</a>';
+  const fact=(big,txt)=>'<a class="lr-f" href="leaderboard.html"><b>'+big+'</b><span>'+txt+'</span></a>';
   function build(data){
-    const out=[];
-    out.push(pill('<span class="race-ico">⏱</span><span class="jm-race-left">'+raceTxt()+'</span>','race-hl'));
+    const out=[], pool=money(_homePrizes(_homeRace()).pool);
     if(data&&data.length){
       const total=data.reduce((a,r)=>a+r.wagered,0);
-      out.push(pill('<span class="race-ico">🔥</span><span class="win-amt">'+money(total)+'</span> wagered this month'));
-      out.push(pill('<span class="race-ico">👥</span><span class="win-user">'+data.length+'</span> players racing for <span class="win-amt">'+money(_homePrizes(_homeRace()).pool)+'</span>'));
+      out.push(fact(money(total),'wagered this month'), fact(data.length.toLocaleString('en-US'),'players racing for '+pool));
       data.slice(0,15).forEach((r,i)=>{
-        let x='<span class="race-rank">#'+(i+1)+'</span><span class="win-user">'+_maskUser(r.user,r.initial)+'</span><span class="win-game">'+money(r.wagered)+' wagered</span>';
-        if(PRIZE[i]) x+='<span class="win-game">→</span><span class="win-amt">'+money(PRIZE[i])+'</span>';
-        out.push(pill(x,i<3?'r'+(i+1):''));
-        if(i===0&&data[1]) out.push(pill('<span class="race-ico">⚔️</span>#2 is <span class="win-amt">'+money(data[0].wagered-data[1].wagered)+'</span> behind first place'));
-        if(i===9&&data[10]) out.push(pill('<span class="race-ico">🎯</span><span class="win-amt">'+money(data[9].wagered-data[10].wagered)+'</span> separates #10 and #11'));
+        out.push('<a class="lr-p p'+(i+1)+'" href="leaderboard.html">'+(i<3?'<img src="art-trophy'+['','-silver','-bronze'][i]+'.webp" alt="" width="54" height="54">':'<em>'+(i+1)+'</em>')+'<span><b>'+_maskUser(r.user,r.initial)+'</b><small>'+money(r.wagered)+' wagered</small></span><strong>'+(PRIZE[i]?money(PRIZE[i]):'')+'</strong></a>');
+        if(i===4&&data[1]) out.push(fact(money(data[0].wagered-data[1].wagered),'between 1st and 2nd'));
+        if(i===9&&data[10]) out.push(fact(money(data[9].wagered-data[10].wagered),'between 10th and 11th'));
       });
-    }else{
-      out.push(pill('<span class="race-ico">🏆</span><span class="win-amt">$85,000</span> monthly leaderboard'));
-      out.push(pill('<span class="race-ico">🎁</span><span class="win-amt">$500</span> daily giveaway'));
-      out.push(pill('<span class="race-ico">⚡</span>Use code <span class="win-amt">JAKE</span> to join the race'));
-    }
-    out.push(pill('<span class="race-ico">⚡</span>Wager under code <span class="win-amt">JAKE</span> to climb the board','race-hl'));
+    }else out.push(fact(pool,'monthly leaderboard'), fact('$500','daily giveaway'), fact('$100','sign-up bonus'), fact('$25–$450K','rank-up rewards'));
+    out.push(fact('JAKE','use this code to join the race'));
     const html=out.join('');
     track.innerHTML=html+html;
     requestAnimationFrame(()=>{track.style.animationDuration=Math.max(40,track.scrollWidth/2/55)+'s';});
   }
   window.jmRace=build;
   build(window._homeLiveData||null);
-  setInterval(()=>{if(document.hidden)return;const t=raceTxt();track.querySelectorAll('.jm-race-left').forEach(e=>e.innerHTML=t);},30000);
+  const left=()=>document.querySelectorAll('.jm-race-left').forEach(e=>e.textContent=raceTxt()); left(); setInterval(()=>{if(!document.hidden)left();},30000);
 })();
 // Total paid counter — wait for deferred data, then set up observer
 function initPaidCounter(){
@@ -1152,7 +1168,7 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
-<script src="storm.js?v=12"></script>
+<script src="storm.js?v=13"></script>
 <script src="newyear.js?v=2"></script>
 <script src="motion.js?v=15"></script>
 </body>

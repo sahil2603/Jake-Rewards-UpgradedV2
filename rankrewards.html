@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
   <style>
@@ -177,71 +177,7 @@
 @media (prefers-reduced-motion:reduce){.jm-rail-fill{transform:none}.jm-node{scale:1;opacity:1}.jm-node.top{animation:none}}
 </style>
 <script>
-/* Climb rail: built from the tier cards themselves, so amounts always match the page */
-(function(){
-  function build(){
-    var grid=document.querySelector('.tiers-grid'); if(!grid) return;
-    var cards=[].slice.call(grid.querySelectorAll('.tier-card')); if(!cards.length) return;
-    var COL={bronze:'#e8a24a',silver:'#d8e4f0',gold:'#FCC200',plat:'#20c0d8',diamond:'#96dcff',obsidian:'#b06bff'};
-    var rail=document.createElement('div'); rail.className='jm-rail';
-    rail.innerHTML='<div class="jm-rail-head">Your climb<span class="jm-rail-total">Banked <b>$0</b></span><span>Tap a step to jump to it</span></div><div class="jm-rail-track"><div class="jm-rail-fill"></div><div class="jm-rail-nodes"></div><i class="jm-orb"></i></div><div class="jm-rail-labels"></div>';
-    var nodes=rail.querySelector('.jm-rail-nodes'), labels=rail.querySelector('.jm-rail-labels'), seen={}, steps=[];
-    cards.forEach(function(c,i){
-      var kind=['bronze','silver','gold','plat','diamond','obsidian'].filter(function(k){return c.classList.contains(k);})[0]||'gold';
-      var rw=c.querySelector('.tier-reward'), name=(c.querySelector('.tier-name')||{}).textContent||'', amt=rw?(rw.getAttribute('data-jm-orig')||rw.textContent):'';
-      /* the cards count up from $0 when they scroll into view, so always prefer the real amount */
-      var pct=cards.length>1?i/(cards.length-1)*100:0;
-      var n=document.createElement('button'); n.type='button'; n.className='jm-node'+(i===cards.length-1?' top':'');
-      n.style.left=pct+'%'; n.style.setProperty('--nc',COL[kind]); n.style.setProperty('--nd',(0.25+i*0.15)+'s');
-      n.setAttribute('aria-label',name+' '+amt);
-      n.innerHTML='<span class="jm-node-tip'+(pct>80?' r':pct<20?' l':'')+'">'+name.replace(/ VIP$/,'')+'<b>'+amt+'</b></span>';
-      n.addEventListener('click',function(){
-        if(window.jmLenis) jmLenis.scrollTo(c,{offset:-160,duration:1.2}); else c.scrollIntoView({behavior:'smooth',block:'center'});
-        c.classList.remove('jm-flash'); void c.offsetWidth; c.classList.add('jm-flash');
-      });
-      nodes.appendChild(n); steps.push({el:n,rw:rw,pct:pct,col:COL[kind],amt:amt,val:parseFloat(amt.replace(/[^0-9.]/g,''))||0});
-      if(!seen[kind]){ seen[kind]=1; var l=document.createElement('span'); l.className='k-'+kind; l.style.setProperty('--lc',COL[kind]); l.textContent={bronze:'Bronze',silver:'Silver',gold:'Gold',plat:'Platinum',diamond:'Diamond',obsidian:'Obsidian'}[kind]; labels.appendChild(l); }
-    });
-    grid.parentNode.insertBefore(rail,grid);
-    var ob=grid.querySelector('.tier-card.obsidian'); if(ob){ var r=document.createElement('span'); r.className='jm-ribbon'; r.textContent='Top tier'; ob.appendChild(r); }
-    /* the live climb */
-    var fill=rail.querySelector('.jm-rail-fill'), orb=rail.querySelector('.jm-orb'), track=rail.querySelector('.jm-rail-track'), totEl=rail.querySelector('.jm-rail-total b');
-    var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t0=0, idx=-1, banked=0, shown=0, raf=0;
-    var SEG=520, DWELL=260, HOLD=2600, N=steps.length, RUN=(N-1)*(SEG+DWELL);
-    function fmt(v){return '$'+Math.round(v).toLocaleString('en-US');}
-    function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
-    function hit(i){
-      var st=steps[i];
-      if(st.rw){ var real=st.rw.getAttribute('data-jm-orig'); if(real && real!==st.amt){ st.amt=real; st.val=parseFloat(real.replace(/[^0-9.]/g,''))||st.val; var tb=st.el.querySelector('.jm-node-tip b'); if(tb) tb.textContent=real; } }
-      st.el.classList.add('lit'); st.el.classList.remove('hit'); void st.el.offsetWidth; st.el.classList.add('hit');
-      banked+=st.val; orb.style.setProperty('--oc',st.col);
-      var c=document.createElement('span'); c.className='jm-chip'; c.style.left=st.pct+'%'; c.style.setProperty('--cc',st.col); c.textContent='+'+st.amt.trim(); track.appendChild(c);
-      setTimeout(function(){c.remove();},1400);
-      if(i===N-1){ rail.classList.add('jm-done');
-        for(var k=0;k<14;k++){var b=document.createElement('i'); b.className='jm-burst'; var a=k/14*6.283, r=26+Math.random()*22; b.style.left='100%'; b.style.top='50%'; b.style.setProperty('--bc',k%2?'#b06bff':'#a966ff'); b.style.setProperty('--bx',Math.cos(a)*r+'px'); b.style.setProperty('--by',Math.sin(a)*r+'px'); track.appendChild(b); (function(b){setTimeout(function(){b.remove();},950);})(b);} }
-    }
-    function reset(){ idx=-1; banked=0; shown=0; rail.classList.remove('jm-done'); steps.forEach(function(s){s.el.classList.remove('lit','hit');}); totEl.textContent='$0'; }
-    function frame(t){
-      raf=requestAnimationFrame(frame);
-      if(!vis||document.hidden){ t0=0; return; }
-      if(!t0) t0=t-((idx<0?0:idx)*(SEG+DWELL));
-      var e=t-t0;
-      if(e>RUN+HOLD){ reset(); t0=t; e=0; }
-      var seg=Math.min(N-1,Math.floor(e/(SEG+DWELL))), inSeg=e-seg*(SEG+DWELL), p;
-      if(e>=RUN) p=1; else { var f=Math.min(1,inSeg/SEG); p=(seg+ease(f))/(N-1); }
-      var reached=e>=RUN?N-1:(inSeg>=SEG?seg+1:seg);
-      while(idx<reached){ idx++; hit(idx); }
-      fill.style.transform='scaleX('+p+')'; orb.style.left=(p*100)+'%';
-      shown+=(banked-shown)*.12; if(Math.abs(banked-shown)<1) shown=banked; totEl.textContent=fmt(shown);
-    }
-    rail.classList.add('jm-go');
-    if(RM){ steps.forEach(function(s){s.el.classList.add('lit');}); totEl.textContent=fmt(steps.reduce(function(a,s){return a+s.val;},0)); return; }
-    rail.classList.add('jm-live'); fill.style.transform='scaleX(0)';
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.3}).observe(rail); else vis=true;
-    raf=requestAnimationFrame(frame);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
-})();
+document.addEventListener('DOMContentLoaded',function(){ var grid=document.querySelector('.tiers-grid'); if(!grid) return; var ob=grid.querySelector('.tier-card.obsidian'); if(ob){ var r=document.createElement('span'); r.className='jm-ribbon'; r.textContent='Top tier'; ob.appendChild(r); } });
 </script>
 <style>
 /* two-column page top: text left, art right */
@@ -290,6 +226,10 @@
 .tiers-grid .tier-card:hover .rk-ic{animation-duration:2.4s;animation-delay:0s}
 @media (prefers-reduced-motion:reduce){.tiers-grid .tier-card{transform:none!important;animation:none!important}.tiers-grid .rk-ic,.ladder li *{animation:none!important}.ld-rk,#ldFx{display:none}}
 </style>
+<style>
+.ladder .ld-img{position:absolute;left:-30px;top:-20px;width:360px;height:560px;max-width:none;filter:drop-shadow(0 0 22px rgba(170,90,255,.45)) drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+@media (max-width:560px){.ladder .ld-img{left:-25px;top:-17px;width:298px;height:463px}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -337,7 +277,7 @@
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
   </div>
   <div class="ph-art ladder">
-    <svg viewBox="0 0 300 520" aria-hidden="true"><defs><linearGradient id="ldG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a86a34"/><stop offset=".35" stop-color="#fcc200"/><stop offset=".7" stop-color="#6fd3ff"/><stop offset="1" stop-color="#b06bff"/></linearGradient></defs><path d="M63 490H237" stroke="#c07a40" stroke-width="9" stroke-linecap="round"/><path d="M71 408H229" stroke="#b9c6d6" stroke-width="9" stroke-linecap="round"/><path d="M78 328H222" stroke="#fcc200" stroke-width="9" stroke-linecap="round"/><path d="M86 250H214" stroke="#59cfe6" stroke-width="9" stroke-linecap="round"/><path d="M93 174H207" stroke="#7dc4ff" stroke-width="9" stroke-linecap="round"/><path d="M101 98H199" stroke="#b06bff" stroke-width="9" stroke-linecap="round"/><path d="M60 516L110 8" stroke="url(#ldG)" stroke-width="13" stroke-linecap="round"/><path d="M240 516L190 8" stroke="url(#ldG)" stroke-width="13" stroke-linecap="round"/></svg>
+    <img class="ld-img" src="art-ladder.webp" alt="" width="360" height="560">
     <ol aria-label="Rank-up rewards from Bronze to Obsidian"><li class="bronze" style="--y:89.62%;--n:0"><img src="rank-bronze.webp?v=1" alt="" width="66" height="66"><span>Bronze<b>$25</b></span></li><li class="silver" style="--y:73.85%;--n:1"><img src="rank-silver.webp?v=1" alt="" width="66" height="66"><span>Silver<b>$50</b></span></li><li class="gold" style="--y:58.46%;--n:2"><img src="rank-gold.webp?v=1" alt="" width="66" height="66"><span>Gold<b>$100</b></span></li><li class="plat" style="--y:43.46%;--n:3"><img src="rank-plat.webp?v=1" alt="" width="66" height="66"><span>Platinum<b>$200 – $5,750</b></span></li><li class="diamond" style="--y:28.85%;--n:4"><img src="rank-diamond.webp?v=1" alt="" width="66" height="66"><span>Diamond<b>$11,500 – $184,000</b></span></li><li class="obsidian" style="--y:14.23%;--n:5"><img src="rank-obsidian.webp?v=1" alt="" width="66" height="66"><span>Obsidian<b>$450,000</b></span></li></ol>
     <div class="ld-rk" id="ldRk" aria-hidden="true"><img src="art-rocket.webp" alt=""><i></i></div>
     <canvas id="ldFx" aria-hidden="true"></canvas>

@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
   <style>
@@ -515,7 +515,7 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
     var big=r[2]==='big';
     if(r[2]==='c') h+='<text class="lr-mono" x="'+(PX+PW/2)+'" y="'+y+'" text-anchor="middle" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+';letter-spacing:1px">'+r[0]+'</text>';
     else { h+='<text class="lr-mono" x="'+(PX+14)+'" y="'+y+'" fill="'+r[5]+'" style="font-size:'+r[3]+'px;font-weight:'+r[4]+'">'+r[0]+'</text>';
-           h+='<text class="lr-mono" x="'+(PX+PW-14)+'" y="'+y+'" text-anchor="end" fill="'+(big?'#6715e8':r[5])+'" style="font-size:'+(big?24:r[3])+'px;font-weight:800">'+r[1]+'</text>'; }
+           h+='<text class="lr-mono" x="'+(PX+PW-14)+'" y="'+y+'" text-anchor="end" data-k="'+r[0]+'" fill="'+(big?'#6715e8':r[5])+'" style="font-size:'+(big?24:r[3])+'px;font-weight:800">'+r[1]+'</text>'; }
     y+= big?34:(r[2]==='c'&&r[3]<10?22:24);
   });
   h+='</g></g>';
@@ -523,9 +523,14 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
   h+='<g id="lrStamp" opacity="0"><g transform="rotate(-12)"><rect x="-74" y="-24" width="148" height="48" rx="9" fill="rgba(30,217,138,.08)" stroke="#1ed98a" stroke-width="3.5"/>'+
      '<text y="-3" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">CLAIM ON</text><text y="14" text-anchor="middle" fill="#1ed98a" style="font:900 13px system-ui;letter-spacing:1px">LAST DAY</text></g></g>';
   svg.innerHTML=h;
-  var CR=svg.querySelector('#lrCR'), P=svg.querySelector('#lrPaper'), ST=svg.querySelector('#lrStamp'), LED=svg.querySelector('#lrLed');
+  /* example slips: wagered, lost, rate, paid back (always lost x rate) */
+var EX=[[50000,2000,10],[82500,4800,7],[64000,3200,5],[125000,6500,8],[240000,11000,9],[96000,5000,6],[310000,15500,10]], exI=0;
+function slip(i){ var e=EX[Math.max(0,i)%EX.length], $=function(n){ return '$'+Math.round(n).toLocaleString('en-US'); }, V={'Wagered this month':$(e[0]),'Losses this month':$(e[1]),'Lossback rate':e[2]===10?'10% (top rate)':e[2]+'%','PAID BACK':$(e[1]*e[2]/100)};
+  for(var k in V){ var n=svg.querySelector('[data-k="'+k+'"]'); if(n) n.textContent=V[k]; } }
+slip(0);
+var CR=svg.querySelector('#lrCR'), P=svg.querySelector('#lrPaper'), ST=svg.querySelector('#lrStamp'), LED=svg.querySelector('#lrLed');
   function E(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2} function C(x){return Math.max(0,Math.min(1,x))}
-  var LEN=7000;
+  var LEN=5600;
   function draw(t){
     var p=E(C(t/.5)), out=p*(PH+10);                       /* printing */
     var tear=C((t-.88)/.1);                                  /* tear off and drop */
@@ -546,7 +551,7 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
     requestAnimationFrame(loop);
     if(!vis||document.hidden){ if(last) off+=n-last; last=n; return; }
     last=n; if(!start) start=n;
-    var t=((n-start-off)%LEN)/LEN; draw(t);
+    var run=(n-start-off)/LEN, c=Math.floor(run); if(c!==exI){ exI=c; slip(c); } draw(run-c);
   })(0);
   draw(0);
 })();

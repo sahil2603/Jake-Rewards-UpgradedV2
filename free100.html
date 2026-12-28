@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
   <style>
@@ -153,6 +153,20 @@
 .tk-steps b{font:400 1.45rem/1 var(--font-display);margin-right:.4rem;letter-spacing:.5px}
 @media (max-width:700px){.tk{grid-template-columns:1fr}.tk-main{padding:1.7rem 1.3rem 1.5rem;border-radius:20px 20px 0 0;-webkit-mask:none;mask:none;text-align:center}.fx-hero .tk h1{font-size:4.6rem}.fx-hero .tk .fx-lede{margin:.7rem auto 0!important;font-size:1rem!important}.tk-steps{justify-content:center;gap:.4rem}.tk-steps li{padding:.45rem .65rem;font-size:.82rem}.tk-stub{flex-direction:row;gap:1rem;padding:1rem;border-radius:0 0 20px 20px;-webkit-mask:none;mask:none}.tk-stub::before{left:20px;right:20px;top:-1px;bottom:auto;border-left:0;border-top:3px dashed rgba(26,0,66,.45)}.tk-stub b{font-size:2.5rem}.tk-stub span{margin:0}}
 </style>
+<style>
+.dn{position:relative;max-width:min(1100px,calc(100% - 2rem));margin:1.5rem auto 4rem;display:grid;grid-template-columns:270px 1fr;gap:2.6rem;align-items:center;padding:2.4rem 3rem 2.4rem 2.2rem;border-radius:26px;overflow:hidden;background:radial-gradient(60% 130% at 0 50%,rgba(255,45,60,.30),transparent 70%),linear-gradient(120deg,#23090f,#110a12 55%,#0c0a12);box-shadow:0 0 0 1px rgba(255,80,90,.35),0 40px 80px -50px rgba(255,40,60,.7)}
+.dn-art{position:relative}.dn-art img{width:100%;height:auto;display:block;position:relative;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6));animation:dnF 5.5s ease-in-out infinite}
+.dn-art i{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,60,70,.75),transparent);animation:dnG 2.75s ease-in-out infinite alternate}
+@keyframes dnF{50%{transform:translateY(-10px) rotate(-3deg)}}@keyframes dnG{from{opacity:.35;transform:scale(.85)}to{opacity:.9;transform:scale(1.15)}}
+.dn h2{margin:0 0 .9rem;font:400 clamp(2rem,3.7vw,3rem)/1 var(--font-display);letter-spacing:.8px;color:#fff;text-wrap:balance}
+.dn p{margin:0;font-size:1.06rem;line-height:1.6;color:#ecd6da;max-width:62ch}.dn p b{color:#fff}
+.dn ul{list-style:none;margin:1.3rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.dn li{display:flex;align-items:center;gap:.55rem;padding:.65rem 1rem .65rem .75rem;border-radius:12px;background:rgba(255,80,90,.13);color:#fff;font-weight:600;font-size:.98rem}
+.dn li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:linear-gradient(#fff,#fff) center/10px 2.5px no-repeat,#ff3d4f;transform:rotate(-45deg)}
+.dn .dn-last{color:#fff;font-weight:600}
+@media (max-width:760px){.dn{grid-template-columns:1fr;gap:1rem;padding:1.6rem 1.3rem 1.8rem;text-align:center;background:radial-gradient(120% 50% at 50% 0,rgba(255,45,60,.32),transparent 75%),#120a12}.dn-art{width:170px;margin:0 auto}.dn ul{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.dn-art *{animation:none!important}}
+</style>
 </head>
 <body class="pg-free100">
 <div id="jm-veil" aria-hidden="true"></div>
@@ -243,21 +257,18 @@
   </section>
 </main>
 
-<section class="fx-deny jr-rv" aria-labelledby="fxDT">
-  <div class="fx-deny-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 9.4-6.4 17-15 19.5C15.4 39 9 31.4 9 22V11l15-6z"/><path d="M17 17l14 14M31 17L17 31"/></svg></div>
-  <div>
+<section class="dn jr-rv" aria-labelledby="fxDT">
+  <div class="dn-art" aria-hidden="true"><i></i><img src="art-shield.webp" alt="" width="270" height="288" loading="lazy"></div>
+  <div class="dn-txt">
     <h2 id="fxDT">We will deny anyone we believe is abusing this bonus</h2>
     <p>The $100 is for <b>brand-new users only</b>, signed up from November 1st. Alt accounts, repeat sign-ups or any other abuse get denied, no exceptions.</p>
-    <p><b>Only ONE welcome bonus may be claimed per player.</b></p>
-    <p class="fx-deny-strong">We retain the right to deny anyone we believe to be abusing the system.</p>
+    <ul><li>No alt accounts</li><li>No repeat sign-ups</li><li>Only ONE welcome bonus per player</li></ul>
+    <p class="dn-last">We retain the right to deny anyone we believe to be abusing the system.</p>
   </div>
 </section>
 
 
-<aside class="jr-deny" role="note">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M12 8.5v4.2"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
-  <p><b>Fair play.</b>We retain the right to deny anyone we believe to be abusing the system.</p>
-</aside>
+
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">

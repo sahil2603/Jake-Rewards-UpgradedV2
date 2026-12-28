@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="icon" href="logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
   <style>
@@ -110,6 +110,14 @@
 .gx-ball{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;z-index:5;pointer-events:none}
 @media (max-width:640px){.gx-globe{height:330px;margin:-6px 0 -8px}.gx-globe canvas{width:340px;height:330px;margin-left:-170px}.gx-ball{width:40px;height:40px;margin:-20px}.gx-chip b{font-size:.92rem!important}}
 @media (prefers-reduced-motion:reduce){.gx-chip{opacity:1!important;transform:none!important}.gx-fl img{animation:none}}
+</style>
+<style>
+.gx-fl{position:absolute!important;inset:0;z-index:0;translate:none!important}
+.gx-status{font:600 1.08rem/1 var(--font-body)!important;letter-spacing:.1px!important;text-transform:none!important;padding:.75rem 1.25rem!important}
+.gx-status span{font:inherit;letter-spacing:inherit}
+.gx-total-k{font:500 1.08rem/1.2 var(--font-body)!important;letter-spacing:0!important;text-transform:none!important}
+.gx-slot em{font:600 1rem/1 var(--font-body)!important;letter-spacing:0!important;text-transform:none!important}
+@media (max-width:640px){.gx-slot em{font-size:0!important}.gx-slot em::after{font-size:.85rem!important}}
 </style>
 </head>
 <body class="pg-giveaway">
@@ -297,7 +305,7 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
     B=[]; for(var i=0;i<24;i++){ var a=Math.random()*6.283, q=Math.random()*(R-br*1.2); B.push({x:CX+Math.cos(a)*q,y:CY+Math.sin(a)*q,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,r:0,s:i%5}); }
     function L(){ var e=document.createElement('canvas'); e.width=W*d; e.height=H*d; var g=e.getContext('2d'); g.scale(d,d); return [e,g]; }
     var a=L(), g=a[1], b=CY+R; glassB=a[0];
-    var gl=g.createRadialGradient(CX,CY,R*.2,CX,CY,R*1.35); gl.addColorStop(0,'rgba(150,90,255,.30)'); gl.addColorStop(.74,'rgba(120,60,240,.20)'); gl.addColorStop(1,'rgba(120,60,240,0)'); g.fillStyle=gl; g.fillRect(0,0,W,H);
+    var gl=g.createRadialGradient(CX,CY,R*.2,CX,CY,R*1.1); gl.addColorStop(0,'rgba(150,90,255,.30)'); gl.addColorStop(.86,'rgba(140,80,255,.38)'); gl.addColorStop(1,'rgba(120,60,240,0)'); g.fillStyle=gl; g.fillRect(0,0,W,H);
     g.fillStyle='rgba(14,9,30,.72)'; g.beginPath(); g.arc(CX,CY,R,0,7); g.fill();
     a=L(); g=a[1]; glassF=a[0];
     /* stand */
