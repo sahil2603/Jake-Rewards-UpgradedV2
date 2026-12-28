@@ -15,7 +15,7 @@
   <meta name="description" content="Refer friends to Jake&#39;s community and get paid every time your referral ranks up on Stake: $25 at Bronze up to $1,000 at Platinum 4, up to $2,000 per referral."/>
   <meta property="og:title" content="Refer a Friend — JakeRewards"/>
   <meta property="og:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
-  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta property="og:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
@@ -23,13 +23,11 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Refer a Friend — JakeRewards"/>
   <meta name="twitter:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
-  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=18"/>
+  <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=22"/>
   <link rel="stylesheet" href="motion.css?v=13"/>
-  <script>/* Christmas theme: on 1 Dec - 6 Jan (US Eastern). Preview: ?xmas=1, switch off: ?xmas=0 */(function(){try{var q=location.search,s=sessionStorage;if(/[?&]xmas=1/.test(q))s.setItem('xmas','1');if(/[?&]xmas=0/.test(q))s.setItem('xmas','0');var f=s.getItem('xmas'),p=new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).split('/'),m=+p[0],d=+p[1];if(f==='1'||(f!=='0'&&(m===12||(m===1&&d<=6)))){var h=document.documentElement;h.classList.add('xmas');var g=+s.getItem('xm-go')||0;if(g&&Date.now()-g<5000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('xm-arrive','xm-came')}}catch(e){}})();</script>
-  <link rel="stylesheet" href="christmas.css?v=8"/>
   <style>
     .refer-wrap{max-width:1000px;margin:0 auto;padding:2rem 2.5rem 6rem;}
 
@@ -875,7 +873,7 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
     var dx = tr.left - a.left + tr.width/2 - p.x - 10, dy = tr.top - a.top + tr.height/2 - p.y + 20;
     el.animate([{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,-26px) scale(1.15)', opacity:1, offset:.3}, {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.5)', opacity:.2}],
       {duration:900, easing:'cubic-bezier(.5,0,.6,1)'}).onfinish = function(){ el.remove(); total += +st.dataset.v; count(total); };
-    if(window.xmPuff){ var r = st.querySelector('.rfc-card').getBoundingClientRect(); window.xmPuff(r.left + r.width/2, r.top + 4, r.width*.8, 10); } }
+    }
   function hop(i){
     if(!alive) return;
     if(i >= steps.length){ done.classList.remove('on'); void done.offsetWidth; done.classList.add('on'); timer = setTimeout(reset, 3000); return; }
@@ -900,7 +898,6 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
   addEventListener('resize', function(){ if(idx >= 0) place(spot(steps[idx])); });
 })();
 </script>
-<script src="motion.js?v=11"></script>
-<script src="christmas.js?v=8"></script>
+<script src="motion.js?v=12"></script>
 </body>
 </html>
