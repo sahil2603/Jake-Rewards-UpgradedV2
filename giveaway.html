@@ -95,6 +95,22 @@
 @media(max-width:560px){.gx-start .pg-start-btns{width:100%;display:flex;flex-direction:column;gap:.6rem}.gx-start .pg-start-btns a{width:100%;justify-content:center}}
 
   </style>
+<style>
+/* lottery globe */
+.gx-fl img{position:absolute;width:170px;top:46%;left:max(3%,calc(50% - 600px));z-index:1;filter:drop-shadow(0 24px 26px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(150,90,255,.3));animation:gxFl 6.4s ease-in-out infinite}
+.gx-fl img+img{left:auto;right:max(3%,calc(50% - 600px));width:186px;top:40%;animation-delay:-3s}
+@keyframes gxFl{0%,100%{transform:translateY(-10px) rotate(-4deg)}50%{transform:translateY(12px) rotate(4deg)}}
+@media (max-width:1100px){.gx-fl{display:none}}
+.gx-globe{position:relative;height:410px;margin:-64px 0 -14px;pointer-events:none}
+.gx-globe canvas{position:absolute;left:50%;top:0;width:460px;height:410px;margin-left:-230px}
+.gx-beam{display:none}
+.gx-chip{opacity:0!important;transform:scale(.3) rotateY(180deg)!important;transition:none!important}
+.gx-slot.in .gx-chip{opacity:1!important;transform:none!important;transition:transform .7s cubic-bezier(.2,1.6,.4,1),opacity .15s!important}
+.gx-slot.in{animation:gxLand .6s cubic-bezier(.2,1.6,.4,1)}@keyframes gxLand{30%{transform:translateY(7px) scale(1.05)}}
+.gx-ball{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;z-index:5;pointer-events:none}
+@media (max-width:640px){.gx-globe{height:330px;margin:-6px 0 -8px}.gx-globe canvas{width:340px;height:330px;margin-left:-170px}.gx-ball{width:40px;height:40px;margin:-20px}.gx-chip b{font-size:.92rem!important}}
+@media (prefers-reduced-motion:reduce){.gx-chip{opacity:1!important;transform:none!important}.gx-fl img{animation:none}}
+</style>
 </head>
 <body class="pg-giveaway">
 <div id="jm-veil" aria-hidden="true"></div>
@@ -129,6 +145,7 @@
 </div>
 
 <div class="page-hero gx-hero">
+  <div class="gx-fl" aria-hidden="true"><img src="art-gift.webp" alt=""><img src="art-cash.webp" alt=""></div>
   <div class="section-tag">Every single day</div>
   <h1>$500 DAILY GIVEAWAY</h1>
   <p>5 winners of $100, drawn from active players under code JAKE and paid out daily.</p>
@@ -147,7 +164,8 @@
     <div class="gx-total"><span class="gx-total-k">Today's draw</span><b id="gxTotal">$500</b></div>
     <div class="gx-status" id="gxStatus" aria-hidden="true"><i></i><span>Paid out daily</span></div>
   </div>
-  <div class="gx-tray" aria-hidden="true">
+  <div class="gx-globe" aria-hidden="true"><canvas id="gxCv"></canvas></div>
+    <div class="gx-tray" aria-hidden="true">
     <div class="gx-slot"><div class="gx-chip"><b>$100</b></div><em>Winner 1</em></div>
     <div class="gx-slot"><div class="gx-chip"><b>$100</b></div><em>Winner 2</em></div>
     <div class="gx-slot"><div class="gx-chip"><b>$100</b></div><em>Winner 3</em></div>
@@ -264,53 +282,66 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
 (function(){var b=document.getElementById('back-to-top');if(!b)return;var on=false;window.addEventListener('scroll',function(){var v=(document.documentElement.scrollTop||document.body.scrollTop)>400;if(v!==on){on=v;b.classList.toggle('visible',v);}},{passive:true});})();
 </script>
 <script>
+/* Lottery globe: balls bounce in the glass, five drop out one by one, each lands on a winner */
 (function(){
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var m = document.getElementById('gxMachine'); if(!m) return;
-  var slots = [].slice.call(m.querySelectorAll('.gx-slot'));
-  var total = document.getElementById('gxTotal'), status = document.getElementById('gxStatus').querySelector('span');
-  slots.forEach(function(s, i){ s.querySelector('em').setAttribute('data-n', '#' + (i + 1)); });
-  if(RM) return; /* static: all five chips in place, $500 shown */
-
-  var timers = [], running = false, shown = 0, cur = 0;
-  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-  function clear(){ timers.forEach(clearTimeout); timers = []; }
-  function count(to){
-    var from = cur, t0 = performance.now();
-    (function f(t){
-      var k = Math.min(1, (t - t0) / 380); cur = from + (to - from) * k;
-      total.textContent = '$' + Math.round(cur);
-      if(k < 1) requestAnimationFrame(f);
-    })(t0);
+  var m=document.getElementById('gxMachine'), cv=document.getElementById('gxCv'); if(!m||!cv) return;
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches, x=cv.getContext('2d'), slots=[].slice.call(m.querySelectorAll('.gx-slot')), total=document.getElementById('gxTotal'), status=document.querySelector('#gxStatus span');
+  slots.forEach(function(s,i){ s.querySelector('em').setAttribute('data-n','#'+(i+1)); });
+  var W,H,d,CX,CY,R,br,B=[],SP=[],glassB,glassF;
+  var COL=[['#e9d2ff','#a457ff','#4a13a0'],['#fff3b8','#fcc200','#9a6a00'],['#c9f7ff','#22c8f0','#075f86'],['#ffd3ee','#ff5fb4','#8d1659'],['#d4ffe6','#26d988','#08683c']], SY=['$','J','★','$','J'];
+  function sprite(c,t){ var s=128,e=document.createElement('canvas'); e.width=e.height=s; var g=e.getContext('2d'), r=g.createRadialGradient(s*.36,s*.3,4,s*.5,s*.5,s*.5); r.addColorStop(0,c[0]); r.addColorStop(.42,c[1]); r.addColorStop(1,c[2]);
+    g.fillStyle=r; g.beginPath(); g.arc(s/2,s/2,s/2-1,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(s/2,s/2,s*.255,0,7); g.fill(); g.fillStyle=c[2]; g.font='700 44px "Bebas Neue",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(t,s/2,s/2+3); return e; }
+  function build(){
+    d=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*d; cv.height=H*d; R=H*.385; CX=W/2; CY=H*.43; br=R*.158;
+    SP=COL.map(function(c,i){ return sprite(c,SY[i]); });
+    B=[]; for(var i=0;i<24;i++){ var a=Math.random()*6.283, q=Math.random()*(R-br*1.2); B.push({x:CX+Math.cos(a)*q,y:CY+Math.sin(a)*q,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,r:0,s:i%5}); }
+    function L(){ var e=document.createElement('canvas'); e.width=W*d; e.height=H*d; var g=e.getContext('2d'); g.scale(d,d); return [e,g]; }
+    var a=L(), g=a[1], b=CY+R; glassB=a[0];
+    var gl=g.createRadialGradient(CX,CY,R*.2,CX,CY,R*1.35); gl.addColorStop(0,'rgba(150,90,255,.30)'); gl.addColorStop(.74,'rgba(120,60,240,.20)'); gl.addColorStop(1,'rgba(120,60,240,0)'); g.fillStyle=gl; g.fillRect(0,0,W,H);
+    g.fillStyle='rgba(14,9,30,.72)'; g.beginPath(); g.arc(CX,CY,R,0,7); g.fill();
+    a=L(); g=a[1]; glassF=a[0];
+    /* stand */
+    var st=g.createLinearGradient(CX-R*.7,0,CX+R*.7,0); st.addColorStop(0,'#6b4a00'); st.addColorStop(.25,'#fcc200'); st.addColorStop(.42,'#fff2b5'); st.addColorStop(.6,'#fcc200'); st.addColorStop(1,'#6b4a00');
+    g.fillStyle=st; g.beginPath(); g.moveTo(CX-R*.42,b-R*.10); g.quadraticCurveTo(CX,b+R*.07,CX+R*.42,b-R*.10); g.lineTo(CX+R*.56,b+R*.24); g.lineTo(CX-R*.56,b+R*.24); g.fill();
+    g.fillStyle='#120a26'; g.beginPath(); g.roundRect(CX-br*1.35,b+R*.055,br*2.7,R*.185,6); g.fill();
+    g.fillStyle=st; g.beginPath(); g.roundRect(CX-R*.68,b+R*.24,R*1.36,R*.085,R*.04); g.fill();
+    /* glass */
+    g.lineWidth=5; var rg=g.createLinearGradient(CX-R,CY-R,CX+R,CY+R); rg.addColorStop(0,'rgba(240,225,255,.95)'); rg.addColorStop(.5,'rgba(160,100,255,.55)'); rg.addColorStop(1,'rgba(225,195,255,.8)'); g.strokeStyle=rg; g.beginPath(); g.arc(CX,CY,R,0,7); g.stroke();
+    g.save(); g.beginPath(); g.arc(CX,CY,R-3,0,7); g.clip(); var hl=g.createRadialGradient(CX-R*.45,CY-R*.55,0,CX-R*.45,CY-R*.55,R*.75); hl.addColorStop(0,'rgba(255,255,255,.42)'); hl.addColorStop(.5,'rgba(255,255,255,.07)'); hl.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=hl; g.fillRect(0,0,W,H);
+    g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=R*.05; g.lineCap='round'; g.beginPath(); g.arc(CX,CY,R*.88,.25,1.05); g.stroke(); g.restore();
+    g.fillStyle=st; g.beginPath(); g.roundRect(CX-R*.2,CY-R*1.075,R*.4,R*.1,R*.04); g.fill();
   }
-  function reset(){
-    m.classList.remove('out', 'paid'); slots.forEach(function(s){ s.classList.remove('in'); });
-    cur = 0; total.textContent = '$0'; status.textContent = 'Drawing winners';
-    m.style.setProperty('--gx-bx', '-200px');
+  build(); var rs; addEventListener('resize',function(){ clearTimeout(rs); rs=setTimeout(function(){ if(cv.clientWidth!==W) build(); },200); });
+  var stir=1;
+  function step(k){
+    B.forEach(function(p){ if(p.out) return; p.vy+=.30*k; if(p.y>CY+R*.25){ p.vy-=Math.random()*1.55*stir*k; p.vx+=(Math.random()-.5)*1.5*stir*k; } var sp=Math.hypot(p.vx,p.vy), mx=R*.075; if(sp>mx){ p.vx*=mx/sp; p.vy*=mx/sp; } p.x+=p.vx*k; p.y+=p.vy*k; p.r+=p.vx*.022*k; });
+    for(var i=0;i<B.length;i++){ var a=B[i]; if(a.out) continue; for(var j=i+1;j<B.length;j++){ var b=B[j]; if(b.out) continue; var dx=b.x-a.x, dy=b.y-a.y, q=dx*dx+dy*dy; if(q<4*br*br&&q>.01){ q=Math.sqrt(q); dx/=q; dy/=q; var o=(2*br-q)/2; a.x-=dx*o; a.y-=dy*o; b.x+=dx*o; b.y+=dy*o; var v=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy; if(v<0){ v*=.92; a.vx+=v*dx; a.vy+=v*dy; b.vx-=v*dx; b.vy-=v*dy; } } }
+      var X=a.x-CX, Y=a.y-CY, D=Math.hypot(X,Y), lim=R-br-3; if(D>lim){ X/=D; Y/=D; a.x=CX+X*lim; a.y=CY+Y*lim; var n=a.vx*X+a.vy*Y; if(n>0){ a.vx-=1.72*n*X; a.vy-=1.72*n*Y; } } }
   }
-  function cycle(){
-    reset();
-    slots.forEach(function(s, i){
-      later(function(){
-        s.classList.add('in');
-        m.style.setProperty('--gx-bx', (s.offsetLeft + s.offsetWidth / 2 - 90) + 'px');
-        count((i + 1) * 100);
-      }, 500 + i * 430);
-    });
-    var end = 500 + slots.length * 430;
-    later(function(){ m.classList.add('paid'); status.textContent = 'Paid out daily'; m.style.setProperty('--gx-bx', '-200px'); }, end + 200);
-    later(function(){ m.classList.add('out'); }, end + 3400);
-    later(cycle, end + 4100);
+  function draw(){ x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,cv.width,cv.height); x.drawImage(glassB,0,0); x.setTransform(d,0,0,d,0,0);
+    B.forEach(function(p){ if(p.out) return; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.drawImage(SP[p.s],-br,-br,br*2,br*2); x.restore(); }); x.setTransform(1,0,0,1,0,0); x.drawImage(glassF,0,0); }
+  if(RM){ for(var i=0;i<200;i++) step(1); slots.forEach(function(s){ s.classList.add('in'); }); draw(); return; }
+  var run=0, tm=[], cur=0, live=false, last=0;
+  function count(to){ var a=cur, t0=performance.now(), id=run; cur=to; (function f(t){ var k=Math.min(1,Math.max(0,(t-t0)/420)); total.textContent='$'+Math.round(a+(to-a)*k); if(k<1&&id===run) requestAnimationFrame(f); })(t0); }
+  function later(f,ms){ var id=run; tm.push(setTimeout(function(){ if(id===run) f(); },ms)); }
+  function drop(i){
+    var p=B.filter(function(b){ return !b.out; }).sort(function(a,b){ return (b.y-Math.abs(b.x-CX))-(a.y-Math.abs(a.x-CX)); })[0]; p.out=true;
+    var e=document.createElement('canvas'); e.width=e.height=128; e.className='gx-ball'; e.getContext('2d').drawImage(SP[p.s],0,0); m.appendChild(e);
+    var M=m.getBoundingClientRect(), C=cv.getBoundingClientRect(), S=slots[i].querySelector('.gx-chip').getBoundingClientRect(), sx=C.left-M.left+CX, sy=C.top-M.top+CY+R*1.06, ex=S.left-M.left+S.width/2, ey=S.top-M.top+S.height/2, K=[], dir=ex>=sx?1:-1;
+    for(var k=0;k<=16;k++){ var u=k/16, bounce=u<.72?Math.pow(u/.72,2):1-Math.sin((u-.72)/.28*Math.PI)*.22; K.push({transform:'translate('+(sx+(ex-sx)*Math.min(1,u*1.12))+'px,'+(sy+(ey-sy)*bounce)+'px) rotate('+dir*u*540+'deg)'}); }
+    var id=run; e.animate(K,{duration:880,easing:'linear',fill:'both'}).onfinish=function(){ e.remove(); if(id!==run) return; slots[i].classList.add('in'); count((i+1)*100); };
   }
-  function start(){ if(running) return; running = true; cycle(); }
-  function stop(){ running = false; clear(); m.classList.remove('out'); m.classList.add('paid'); slots.forEach(function(s){ s.classList.add('in'); }); cur = 500; total.textContent = '$500'; status.textContent = 'Paid out daily'; }
-  stop();
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: .3 }).observe(m);
-  }else start();
-  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); });
+  function cycle(){ m.classList.remove('paid','out'); slots.forEach(function(s){ s.classList.remove('in'); }); cur=0; total.textContent='$0'; status.textContent='Drawing winners'; stir=1.25;
+    B.forEach(function(b){ if(b.out){ b.out=false; b.x=CX+(Math.random()-.5)*R*.4; b.y=CY-R*.7; b.vx=(Math.random()-.5)*4; b.vy=0; } });
+    for(var i=0;i<5;i++) (function(i){ later(function(){ drop(i); },1300+i*950); })(i);
+    later(function(){ m.classList.add('paid'); status.textContent='Paid out daily'; stir=.75; },6300); later(cycle,10800); }
+  function loop(t){ if(!live) return; requestAnimationFrame(loop); var k=last?Math.min(2,(t-last)/16.7):1; last=t; step(k/2); step(k/2); draw(); }
+  function start(){ if(live) return; live=true; last=0; run++; cycle(); requestAnimationFrame(loop); }
+  function stop(){ live=false; run++; tm.forEach(clearTimeout); tm=[]; [].forEach.call(m.querySelectorAll('.gx-ball'),function(e){ e.remove(); }); slots.forEach(function(s){ s.classList.add('in'); }); m.classList.add('paid'); total.textContent='$500'; status.textContent='Paid out daily'; }
+  stop(); draw(); if(document.fonts) document.fonts.load('700 44px "Bebas Neue"').then(function(){ SP=COL.map(function(c,i){ return sprite(c,SY[i]); }); });
+  var seen=false; new IntersectionObserver(function(es){ seen=es[0].isIntersecting; seen&&!document.hidden?start():stop(); },{threshold:.25}).observe(m);
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():seen&&start(); });
 })();
-
 </script>
 <script src="motion.js?v=15"></script>
 </body>

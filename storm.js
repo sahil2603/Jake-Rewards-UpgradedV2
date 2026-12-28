@@ -36,7 +36,7 @@
     for(var i = 0; i < n; i++){
       var x = sr() * w, y = Math.pow(sr(), 1.8) * h * 0.5, r = (0.08 + sr() * 0.14) * Math.max(w, 900 * CS);
       var gr = g.createRadialGradient(x, y, 0, x, y, r);
-      if(lit){ gr.addColorStop(0, 'rgba(184,223,255,0.30)'); gr.addColorStop(0.5, 'rgba(131,192,238,0.1)'); gr.addColorStop(1, 'rgba(94,167,223,0)'); }
+      if(lit){ gr.addColorStop(0, 'rgba(219,193,255,0.30)'); gr.addColorStop(0.5, 'rgba(183,145,240,0.1)'); gr.addColorStop(1, 'rgba(156,109,226,0)'); }
       else   { gr.addColorStop(0, 'rgba(34,38,58,0.55)');  gr.addColorStop(0.55, 'rgba(22,26,42,0.25)'); gr.addColorStop(1, 'rgba(14,16,28,0)'); }
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
     }
@@ -106,12 +106,12 @@
   function drawBolt(b, k){
     function line(bb, lw, col){ ctx.lineWidth = lw * bb.w; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(bb.pts[0][0], bb.pts[0][1]); for(var i = 1; i < bb.pts.length; i++) ctx.lineTo(bb.pts[i][0], bb.pts[i][1]); ctx.stroke(); bb.kids.forEach(function(c){ line(c, lw, col); }); }
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.shadowColor = 'rgba(144,205,255,0.95)'; ctx.shadowBlur = 30 * k;
-    line(b, 12, 'rgba(82,174,255,' + (0.24 * k) + ')');
+    ctx.shadowColor = 'rgba(198,157,255,0.95)'; ctx.shadowBlur = 30 * k;
+    line(b, 12, 'rgba(169,102,255,' + (0.24 * k) + ')');
     ctx.shadowBlur = 18 * k;
-    line(b, 4, 'rgba(171,216,255,' + (0.8 * k) + ')');
+    line(b, 4, 'rgba(213,181,255,' + (0.8 * k) + ')');
     ctx.shadowBlur = 6 * k;
-    line(b, 1.7, 'rgba(248,251,255,' + (0.97 * k) + ')');
+    line(b, 1.7, 'rgba(252,249,255,' + (0.97 * k) + ')');
     ctx.restore();
   }
 
@@ -208,7 +208,7 @@
       ctx.globalAlpha = Math.min(1, light); ctx.drawImage(cloudLit, -cloudX, 0, cw, ch);
       var fx = (flash > sheet ? flashX : sheetX) * W;
       var gr = ctx.createRadialGradient(fx, 0, 0, fx, 0, Math.max(W, H) * 0.8);
-      gr.addColorStop(0, 'rgba(178,220,255,' + (0.13 * light) + ')'); gr.addColorStop(1, 'rgba(117,181,231,0)');
+      gr.addColorStop(0, 'rgba(216,187,255,' + (0.13 * light) + ')'); gr.addColorStop(1, 'rgba(174,133,234,0)');
       ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalAlpha = 1;
