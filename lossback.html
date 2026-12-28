@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=25"/>
-  <link rel="stylesheet" href="motion.css?v=14"/>
+  <link rel="stylesheet" href="motion.css?v=16"/>
   <style>
 .lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lx-hero{padding-bottom:40px}
@@ -173,7 +173,7 @@
 /* glints on the gold once it is open */
 .vault i{position:absolute;width:26px;height:26px;margin:-13px;opacity:0;background:radial-gradient(closest-side,#fff,rgba(255,240,190,.5) 22%,transparent 60%),linear-gradient(transparent 47%,#fff 50%,transparent 53%),linear-gradient(90deg,transparent 47%,#fff 50%,transparent 53%);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
 .vault.open i{animation:vGl 3.6s ease-in-out infinite}
-.vault i:nth-of-type(1){left:52%;top:63%}.vault i:nth-of-type(2){left:63%;top:58%;animation-delay:.7s!important}.vault i:nth-of-type(3){left:72%;top:66%;animation-delay:1.5s!important}.vault i:nth-of-type(4){left:58%;top:68%;animation-delay:2.2s!important}.vault i:nth-of-type(5){left:53%;top:41%;animation-delay:2.7s!important}.vault i:nth-of-type(6){left:75%;top:40%;animation-delay:1.1s!important}.vault i:nth-of-type(7){left:66%;top:48%;animation-delay:3.1s!important}
+.vault i:nth-of-type(1){left:53.5%;top:60%}.vault i:nth-of-type(2){left:62%;top:57%;animation-delay:.7s!important}.vault i:nth-of-type(3){left:69%;top:58%;animation-delay:1.5s!important}.vault i:nth-of-type(4){left:55%;top:66%;animation-delay:2.2s!important}.vault i:nth-of-type(5){left:66%;top:66%;animation-delay:2.7s!important}.vault i:nth-of-type(6){left:60.5%;top:66%;animation-delay:1.1s!important}.vault i:nth-of-type(7){left:73%;top:63%;animation-delay:3.1s!important}
 @keyframes vGl{0%,55%,100%{opacity:0;transform:scale(.3) rotate(0)}18%{opacity:1;transform:scale(1.25) rotate(40deg)}36%{opacity:0;transform:scale(.4) rotate(80deg)}}
 @media (max-width:960px){.page-hero.ph2.lx-hero{grid-template-columns:minmax(0,560px);gap:.4rem;padding-bottom:30px}.vault{width:min(480px,100vw);justify-self:center}.ph2 .tg-note-c{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.vault i{animation:none!important}}
@@ -224,8 +224,8 @@
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
   </div>
   <button type="button" class="ph-art vault" id="vault" aria-label="A vault opens to show 5 to 10% lossback, every month. Tap to play again.">
-    <video id="vVid" muted playsinline preload="auto" poster="vault-closed.webp" width="864" height="756"><source src="vault.mp4" type="video/mp4"></video>
-    <img id="vOpen" src="vault-open.webp" alt="" width="1344" height="1176">
+    <video id="vVid" muted playsinline preload="auto" poster="vault-closed.webp" width="864" height="756"><source src="vault-v2.mp4" type="video/mp4"></video>
+    <img id="vOpen" src="vault-open-v2.webp" alt="" width="1344" height="1176">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </button>
 </div>

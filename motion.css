@@ -196,7 +196,7 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 .pg-strip i{width:1px;height:38px;background:linear-gradient(transparent,rgba(169,102,255,.35),transparent)}
 .pg-stat{display:flex;flex-direction:column;align-items:center}
 .pg-stat b{font-family:var(--font-display);font-size:2rem;letter-spacing:1.5px;line-height:1;color:var(--gold);text-shadow:0 0 22px rgba(169,102,255,.4)}
-.pg-stat span{margin-top:5px;font-family:var(--font-head);font-size:.6rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.pg-stat span{margin-top:6px;font:500 .95rem/1.2 var(--font-body);color:#cfc6de;white-space:nowrap}
 .pg-code{position:relative;z-index:1;display:flex;align-items:center;gap:.9rem;margin:1.2rem auto 0;padding:.55rem .6rem .55rem 1.1rem;border-radius:12px;background:rgba(10,12,18,.7);border:1px dashed rgba(169,102,255,.45);color:#fff;cursor:pointer;font-family:var(--font-head);transition:border-color .3s,box-shadow .3s}
 .pg-code:hover{border-style:solid;box-shadow:0 12px 30px -14px rgba(169,102,255,.6)}
 .pg-code-k{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
@@ -215,7 +215,7 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 .pg-start-btns{display:flex;gap:.8rem;flex-wrap:wrap}
 @media (max-width:560px){
   .pg-strip{gap:.8rem;padding:.8rem 1rem;width:100%;justify-content:space-around}
-  .pg-stat b{font-size:1.5rem}.pg-stat span{font-size:.5rem;letter-spacing:1px;text-align:center}
+  .pg-stat b{font-size:1.5rem}.pg-stat span{font-size:.8rem;text-align:center}
   .pg-start{margin:0 1rem 5rem;padding:1.5rem 1.3rem;text-align:center;justify-content:center}
   .pg-start-btns{width:100%}.pg-start-btns a{flex:1;justify-content:center}
 }
@@ -253,3 +253,4 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 
 /* keep the closing CTA off the screen edges on tablets */
 .pg-start{max-width:min(1100px,calc(100% - 2rem))}
+@media (max-width:480px){.pg-strip{gap:.5rem;padding:.8rem .7rem}.pg-stat span{font-size:.75rem;letter-spacing:-.1px}}
