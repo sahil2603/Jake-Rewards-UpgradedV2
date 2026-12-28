@@ -219,7 +219,7 @@
     var out = [];
     for(var k = 0; k < n; k++){
       var x = Math.round(Math.random() * w), y = Math.round(Math.random() * h), a = (0.18 + Math.random() * 0.45).toFixed(2), sp = Math.random() < 0.3 ? 1 : 0;
-      var col = Math.random() < 0.8 ? 'rgba(252,194,0,' + a + ')' : 'rgba(255,240,200,' + a + ')';
+      var col = Math.random() < 0.8 ? 'rgba(82,174,255,' + a + ')' : 'rgba(218,238,255,' + a + ')';
       out.push(x + 'px ' + y + 'px 0 ' + sp + 'px ' + col, x + 'px ' + (y + h) + 'px 0 ' + sp + 'px ' + col);
     }
     return out.join(',');
@@ -249,7 +249,7 @@
 
   /* reading progress bar on pages that didn't have one */
   var sbar = document.getElementById('scroll-bar');
-  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#FCC200,#ff9d2f,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(252,194,0,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
+  if(!sbar){ sbar = document.createElement('div'); sbar.id = 'scroll-bar'; sbar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#52aeff,#73cdff,#00d4ff);z-index:9999;box-shadow:0 0 10px rgba(82,174,255,.6);pointer-events:none'; document.body.appendChild(sbar); sbar._jm = 1; }
 
   /* ---------- 4 + 6. one scroll/animation loop ---------- */
   var nav = document.querySelector('.nav');

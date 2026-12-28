@@ -36,27 +36,27 @@
 <style>
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes shimmerLine{0%{left:-100%}100%{left:100%}}
-@keyframes codeGlow{0%,100%{text-shadow:0 0 20px rgba(230,180,50,0.3)}50%{text-shadow:0 0 40px rgba(230,180,50,0.7),0 0 80px rgba(230,180,50,0.3)}}
+@keyframes codeGlow{0%,100%{text-shadow:0 0 20px rgba(117,184,238,0.3)}50%{text-shadow:0 0 40px rgba(117,184,238,0.7),0 0 80px rgba(117,184,238,0.3)}}
 @keyframes rewardPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes socialFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* ── "Over $1,000,000 given away" hero banner ── */
 .hero-givenaway{
   display:inline-flex;align-items:center;gap:.55rem;
   margin:.5rem 0 1.1rem;padding:.5rem 1.1rem;
-  background:linear-gradient(135deg, rgba(230,180,50,0.16), rgba(230,180,50,0.06));
-  border:1px solid rgba(230,180,50,0.45);
+  background:linear-gradient(135deg, rgba(117,184,238,0.16), rgba(117,184,238,0.06));
+  border:1px solid rgba(117,184,238,0.45);
   border-radius:999px;
   font-family:'Bebas Neue',sans-serif;font-weight:700;
   letter-spacing:1.5px;text-transform:uppercase;
   font-size:1.05rem;color:#e8edf3;
-  box-shadow:0 0 24px rgba(230,180,50,0.12);
+  box-shadow:0 0 24px rgba(117,184,238,0.12);
   animation:hgaPulse 2.6s ease-in-out infinite;
 }
-.hero-givenaway .hga-icon{font-size:1rem;filter:drop-shadow(0 0 6px rgba(230,180,50,0.6));}
-.hero-givenaway .hga-amount{color:#FCC200;text-shadow:0 0 14px rgba(230,180,50,0.5);}
+.hero-givenaway .hga-icon{font-size:1rem;filter:drop-shadow(0 0 6px rgba(117,184,238,0.6));}
+.hero-givenaway .hga-amount{color:#52aeff;text-shadow:0 0 14px rgba(117,184,238,0.5);}
 @keyframes hgaPulse{
-  0%,100%{box-shadow:0 0 18px rgba(230,180,50,0.10);border-color:rgba(230,180,50,0.40);}
-  50%{box-shadow:0 0 30px rgba(230,180,50,0.22);border-color:rgba(230,180,50,0.65);}
+  0%,100%{box-shadow:0 0 18px rgba(117,184,238,0.10);border-color:rgba(117,184,238,0.40);}
+  50%{box-shadow:0 0 30px rgba(117,184,238,0.22);border-color:rgba(117,184,238,0.65);}
 }
 @media(max-width:560px){
   .hero-givenaway{font-size:.82rem;letter-spacing:1px;padding:.45rem .9rem;}
@@ -66,10 +66,10 @@
 /* ===== Home v3 polish (content unchanged) ===== */
 /* code card: a light runs around its edge */
 .hero-code-card{isolation:isolate}
-.hero-code-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--jm-a),transparent 0 60%,rgba(252,194,0,.9) 75%,#fff4c4 78%,rgba(252,194,0,.9) 81%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:jmBeam 4s linear infinite;pointer-events:none;z-index:2}
+.hero-code-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--jm-a),transparent 0 60%,rgba(82,174,255,.9) 75%,#d7ecff 78%,rgba(82,174,255,.9) 81%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:jmBeam 4s linear infinite;pointer-events:none;z-index:2}
 .code-card-value{display:inline-flex}
 .code-card-value .ck{display:inline-block;animation:hmLetter 3.6s ease-in-out infinite;animation-delay:calc(var(--k) * .12s)}
-@keyframes hmLetter{0%,70%,100%{translate:0 0;text-shadow:0 0 20px rgba(252,194,0,.4)}78%{translate:0 -4px;text-shadow:0 0 26px rgba(255,230,120,.95)}86%{translate:0 0}}
+@keyframes hmLetter{0%,70%,100%{translate:0 0;text-shadow:0 0 20px rgba(82,174,255,.4)}78%{translate:0 -4px;text-shadow:0 0 26px rgba(164,211,255,.95)}86%{translate:0 0}}
 /* stats: glowing top edge + hover */
 .hero-stats{position:relative}
 .stat{transition:translate .4s cubic-bezier(.16,1,.3,1)}
@@ -78,25 +78,25 @@
 .hero-content{perspective:1000px}
 .hero-title{transition:rotate .8s cubic-bezier(.16,1,.3,1)}
 .hero-orb{transition:translate 1.2s cubic-bezier(.16,1,.3,1)}
-.hm-cue{position:absolute;left:50%;bottom:22px;z-index:3;width:26px;height:42px;margin-left:-13px;border-radius:14px;border:1.5px solid rgba(252,194,0,.45);background:none;cursor:pointer;padding:0}
-.hm-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#FCC200;animation:hmWheel 2s cubic-bezier(.16,1,.3,1) infinite}
+.hm-cue{position:absolute;left:50%;bottom:22px;z-index:3;width:26px;height:42px;margin-left:-13px;border-radius:14px;border:1.5px solid rgba(82,174,255,.45);background:none;cursor:pointer;padding:0}
+.hm-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#52aeff;animation:hmWheel 2s cubic-bezier(.16,1,.3,1) infinite}
 @keyframes hmWheel{0%{opacity:0;translate:0 -3px}30%{opacity:1}100%{opacity:0;translate:0 14px}}
 /* live race: glass chips */
 a.wins-ticker-tag,a.win-pill{text-decoration:none}
 .win-pill{transition:border-color .3s,background .3s}
-a.win-pill:hover{border-color:rgba(252,194,0,.35);background:rgba(252,194,0,.06)}
-.win-pill.race-hl{border-color:rgba(252,194,0,.28);background:linear-gradient(110deg,rgba(252,194,0,.1),rgba(255,255,255,.02))}
-.race-rank{font-family:var(--font-display);font-size:1.15rem;letter-spacing:1px;color:#FCC200;line-height:1}
+a.win-pill:hover{border-color:rgba(82,174,255,.35);background:rgba(82,174,255,.06)}
+.win-pill.race-hl{border-color:rgba(82,174,255,.28);background:linear-gradient(110deg,rgba(82,174,255,.1),rgba(255,255,255,.02))}
+.race-rank{font-family:var(--font-display);font-size:1.15rem;letter-spacing:1px;color:#52aeff;line-height:1}
 .race-ico{font-size:.9rem;line-height:1}
 /* live race v2: brighter, richer */
-.wins-ticker{position:relative;background:linear-gradient(180deg,rgba(252,194,0,.07),rgba(252,194,0,.015) 60%,rgba(0,0,0,0)),var(--bg2)!important;border-top:1px solid rgba(252,194,0,.22)!important;border-bottom:1px solid rgba(252,194,0,.12)!important}
-.wins-ticker::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#FCC200 30%,#fff3c2 50%,#FCC200 70%,transparent);opacity:.7;pointer-events:none}
+.wins-ticker{position:relative;background:linear-gradient(180deg,rgba(82,174,255,.07),rgba(82,174,255,.015) 60%,rgba(0,0,0,0)),var(--bg2)!important;border-top:1px solid rgba(82,174,255,.22)!important;border-bottom:1px solid rgba(82,174,255,.12)!important}
+.wins-ticker::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#52aeff 30%,#d6ebff 50%,#52aeff 70%,transparent);opacity:.7;pointer-events:none}
 a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.35);color:#eafff4;font-size:.7rem;letter-spacing:2px;box-shadow:0 0 18px rgba(0,255,136,.12)}
 .win-pill{color:rgba(255,255,255,.88)!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .win-pill .win-user{color:#fff}
 .win-pill .win-game{color:rgba(255,255,255,.62)}
-.win-pill .win-amt{color:#FFD23F!important;text-shadow:0 0 14px rgba(252,194,0,.55)}
-.win-pill.race-hl{border-color:rgba(252,194,0,.45)!important;background:linear-gradient(110deg,rgba(252,194,0,.2),rgba(252,194,0,.05))!important}
+.win-pill .win-amt{color:#7ec3ff!important;text-shadow:0 0 14px rgba(82,174,255,.55)}
+.win-pill.race-hl{border-color:rgba(82,174,255,.45)!important;background:linear-gradient(110deg,rgba(82,174,255,.2),rgba(82,174,255,.05))!important}
 .win-pill.r1{border-color:rgba(252,194,0,.5)!important;background:linear-gradient(110deg,rgba(252,194,0,.18),rgba(255,255,255,.03))!important}
 .win-pill.r2{border-color:rgba(214,222,235,.4)!important}
 .win-pill.r3{border-color:rgba(205,127,50,.45)!important}
@@ -112,26 +112,26 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
   .race-rank{font-size:1.2rem}
 }
 .win-pill{padding:.42rem .95rem;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
-.win-amt{text-shadow:0 0 12px rgba(252,194,0,.45)}
+.win-amt{text-shadow:0 0 12px rgba(82,174,255,.45)}
 .wins-ticker-tag .live-dot{box-shadow:0 0 0 0 rgba(0,255,136,.6);animation:hmPing 1.6s infinite}
 @keyframes hmPing{70%{box-shadow:0 0 0 8px rgba(0,255,136,0)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0)}}
 /* reward cards: outline number */
 .hm-num{position:absolute;top:14px;right:18px;z-index:1;font-family:var(--font-display);font-size:2.6rem;line-height:1;letter-spacing:2px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);transition:color .4s,-webkit-text-stroke-color .4s;pointer-events:none}
-.reward-card:hover .hm-num{color:rgba(252,194,0,.12);-webkit-text-stroke-color:rgba(252,194,0,.5)}
+.reward-card:hover .hm-num{color:rgba(82,174,255,.12);-webkit-text-stroke-color:rgba(82,174,255,.5)}
 /* how it works: arrows travel between the steps */
-.hm-arrow{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;background:#0d1117;border:1px solid rgba(252,194,0,.4);box-shadow:0 0 16px rgba(252,194,0,.25);color:#FCC200;font-size:.9rem;pointer-events:none}
+.hm-arrow{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;background:#0d1117;border:1px solid rgba(82,174,255,.4);box-shadow:0 0 16px rgba(82,174,255,.25);color:#52aeff;font-size:.9rem;pointer-events:none}
 .hm-arrow span{display:block;animation:hmNudge 1.6s ease-in-out infinite}
 @keyframes hmNudge{50%{translate:3px 0}}
 /* stream: rotating light ring */
-.hm-ring{position:absolute;inset:-2px;z-index:1;border-radius:16px;padding:2px;background:conic-gradient(from var(--jm-a),#FCC200,#b06bff,#53FC18,#FCC200);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:jmBeam 6s linear infinite;pointer-events:none;opacity:.85}
+.hm-ring{position:absolute;inset:-2px;z-index:1;border-radius:16px;padding:2px;background:conic-gradient(from var(--jm-a),#52aeff,#b06bff,#53FC18,#52aeff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:jmBeam 6s linear infinite;pointer-events:none;opacity:.85}
 .stream-frame{position:relative;z-index:2}
 /* total paid: pulse rings, sweep, rising coins */
 .paid-inner{isolation:isolate}
 .hm-rings{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1;pointer-events:none}
-.hm-rings i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(252,194,0,.35);animation:hmRing 4.5s ease-out infinite;opacity:0}
+.hm-rings i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(82,174,255,.35);animation:hmRing 4.5s ease-out infinite;opacity:0}
 .hm-rings i:nth-child(2){animation-delay:-1.5s}.hm-rings i:nth-child(3){animation-delay:-3s}
 @keyframes hmRing{0%{scale:.35;opacity:.8}100%{scale:1.9;opacity:0}}
-.paid-counter{background:linear-gradient(100deg,#FCC200 0 40%,#fff3c2 50%,#FCC200 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rfShine 5s ease-in-out 2s infinite}
+.paid-counter{background:linear-gradient(100deg,#52aeff 0 40%,#d6ebff 50%,#52aeff 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rfShine 5s ease-in-out 2s infinite}
 @keyframes rfShine{0%{background-position:100% 0}35%,100%{background-position:0 0}}
 .hm-coin{position:absolute;z-index:0;bottom:-26px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#FCC200 55%,#b88400);box-shadow:0 4px 10px rgba(0,0,0,.4);animation:hmCoin 7s ease-in infinite;pointer-events:none}
 @keyframes hmCoin{0%{transform:translateY(0) rotateY(0);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translateY(-340px) rotateY(540deg);opacity:0}}
@@ -144,7 +144,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 </style>
 <style>
 /* ===== Home v5: clean hero (same content) ===== */
-.hero-bg::after{content:"";position:absolute;left:50%;top:44%;width:1100px;height:620px;margin:-310px 0 0 -550px;border-radius:50%;background:radial-gradient(closest-side,rgba(252,194,0,.13),rgba(252,194,0,.04) 55%,transparent);pointer-events:none;z-index:0}
+.hero-bg::after{content:"";position:absolute;left:50%;top:44%;width:1100px;height:620px;margin:-310px 0 0 -550px;border-radius:50%;background:radial-gradient(closest-side,rgba(82,174,255,.13),rgba(82,174,255,.04) 55%,transparent);pointer-events:none;z-index:0}
 .hero-content{max-width:1100px}
 .hm-badges{display:flex;gap:.7rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:1.6rem}
 .hm-badges .hero-badge,.hm-badges .hero-givenaway{margin:0!important}
@@ -153,14 +153,14 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .hero-sub{margin-bottom:1.8rem}
 .hero-btns{margin-bottom:2.2rem}
 .hero-btns .btn-primary,.hero-btns .btn-ghost{padding:.9rem 2.1rem;font-size:.92rem}
-.hero-btns .btn-primary{box-shadow:0 14px 34px -14px rgba(252,194,0,.75)}
+.hero-btns .btn-primary{box-shadow:0 14px 34px -14px rgba(82,174,255,.75)}
 /* one clean info bar: stats + code */
-.hm-bar{position:relative;display:flex;align-items:stretch;gap:0;padding:.35rem;border-radius:20px;background:rgba(13,17,24,.72);border:1px solid rgba(252,194,0,.2);box-shadow:0 30px 70px -40px rgba(0,0,0,.9),0 0 50px -28px rgba(252,194,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hm-bar{position:relative;display:flex;align-items:stretch;gap:0;padding:.35rem;border-radius:20px;background:rgba(13,17,24,.72);border:1px solid rgba(82,174,255,.2);box-shadow:0 30px 70px -40px rgba(0,0,0,.9),0 0 50px -28px rgba(82,174,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hm-bar .hero-stats{margin:0;padding:.7rem 1.4rem;background:none;border:0;backdrop-filter:none;gap:1.4rem}
 .hm-bar .hero-stats::before{display:none}
 .hm-bar .stat-num{font-size:2rem}
 .hm-bar .stat-label{font-size:.6rem;letter-spacing:1.6px}
-.hm-bar .hero-code-card{margin:0!important;padding:.7rem 1.1rem .7rem 1.4rem;border-radius:15px;background:linear-gradient(135deg,rgba(252,194,0,.14),rgba(252,194,0,.04));border:1px solid rgba(252,194,0,.3);box-shadow:none;gap:1rem}
+.hm-bar .hero-code-card{margin:0!important;padding:.7rem 1.1rem .7rem 1.4rem;border-radius:15px;background:linear-gradient(135deg,rgba(82,174,255,.14),rgba(82,174,255,.04));border:1px solid rgba(82,174,255,.3);box-shadow:none;gap:1rem}
 .hm-bar .hero-code-card::before{animation-duration:5s}
 .hm-bar .code-card-value{font-size:1.9rem}
 .code-card-value .ck{animation:none}
@@ -178,11 +178,11 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
   .hm-bar .code-card-value{font-size:1.5rem}
 }
 /* reward cards: bigger icon tiles, bigger amounts, pill buttons */
-.reward-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(252,194,0,.28),rgba(255,255,255,.03) 70%);border:1px solid rgba(252,194,0,.3);box-shadow:0 10px 26px -10px rgba(252,194,0,.55);margin-bottom:1.2rem}
+.reward-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;font-size:2rem;background:radial-gradient(circle at 30% 25%,rgba(82,174,255,.28),rgba(255,255,255,.03) 70%);border:1px solid rgba(82,174,255,.3);box-shadow:0 10px 26px -10px rgba(82,174,255,.55);margin-bottom:1.2rem}
 .rc-cyan .reward-icon{background:radial-gradient(circle at 30% 25%,rgba(0,212,255,.28),rgba(255,255,255,.03) 70%);border-color:rgba(0,212,255,.35);box-shadow:0 10px 26px -10px rgba(0,212,255,.55)}
 .rc-purple .reward-icon{background:radial-gradient(circle at 30% 25%,rgba(176,107,255,.3),rgba(255,255,255,.03) 70%);border-color:rgba(176,107,255,.4);box-shadow:0 10px 26px -10px rgba(176,107,255,.6)}
 .reward-amount{font-size:3.1rem!important}
-.reward-card .reward-link{align-self:flex-start;padding:.6rem 1.1rem;border-radius:11px;background:rgba(252,194,0,.08);border:1px solid rgba(252,194,0,.3)}
+.reward-card .reward-link{align-self:flex-start;padding:.6rem 1.1rem;border-radius:11px;background:rgba(82,174,255,.08);border:1px solid rgba(82,174,255,.3)}
 .rc-cyan .reward-link{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.3)}
 .rc-purple .reward-link{background:rgba(176,107,255,.1);border-color:rgba(176,107,255,.35)}
 /* socials: one row of four on desktop (no orphan card) */
@@ -198,10 +198,10 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .jm-card{width:52px;height:73px;margin:-36px 0 0 -26px}
 .jm-card .hc-face{box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 14px rgba(255,140,40,.22)}
 .jm-chip{width:38px;height:38px;margin:-19px 0 0 -19px}
-.jm-chip i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#2a1a48 0 40%,#FCC200 41% 44%,transparent 45%),repeating-conic-gradient(#FCC200 0 18deg,#1b1430 18deg 45deg);box-shadow:0 0 0 2px #FCC200 inset,0 6px 12px rgba(0,0,0,.5),0 0 14px rgba(252,194,0,.35)}
+.jm-chip i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#2a1a48 0 40%,#52aeff 41% 44%,transparent 45%),repeating-conic-gradient(#52aeff 0 18deg,#1b1430 18deg 45deg);box-shadow:0 0 0 2px #52aeff inset,0 6px 12px rgba(0,0,0,.5),0 0 14px rgba(82,174,255,.35)}
 .jm-chip.purple i{background:radial-gradient(circle,#1b1430 0 40%,#b06bff 41% 44%,transparent 45%),repeating-conic-gradient(#b06bff 0 18deg,#140c26 18deg 45deg);box-shadow:0 0 0 2px #b06bff inset,0 6px 12px rgba(0,0,0,.5),0 0 14px rgba(176,107,255,.4)}
 .hero-accent.jm-zap{animation:jmZap .7s ease-out,jmGoldSweep 5s ease-in-out 1.6s infinite}
-@keyframes jmZap{0%{filter:brightness(2.6) drop-shadow(0 0 22px #fff6c8)}30%{filter:brightness(1.4) drop-shadow(0 0 14px rgba(252,194,0,.9))}55%{filter:brightness(2) drop-shadow(0 0 18px #fff6c8)}100%{filter:none}}
+@keyframes jmZap{0%{filter:brightness(2.6) drop-shadow(0 0 22px #daedff)}30%{filter:brightness(1.4) drop-shadow(0 0 14px rgba(82,174,255,.9))}55%{filter:brightness(2) drop-shadow(0 0 18px #daedff)}100%{filter:none}}
 @keyframes jmShake{20%{translate:3px -2px}40%{translate:-3px 2px}60%{translate:2px 1px}80%{translate:-1px -1px}}
 @media (max-width:700px){.jm-card{width:36px;height:50px;margin:-25px 0 0 -18px}.jm-card .hc-pip{font-size:1.1rem}.jm-card .hc-corner{font-size:.48rem}.jm-card .hc-back{font-size:1.1rem}.jm-chip{width:28px;height:28px;margin:-14px 0 0 -14px}}
 @media (prefers-reduced-motion:reduce){.jm-cards{display:none}}
@@ -215,29 +215,29 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .hx .hero-sub{text-align:left;max-width:520px;margin:0 0 1.8rem;line-height:1.65}
 .hx .hero-btns{justify-content:flex-start;margin:0 0 1.1rem;gap:.8rem;align-items:stretch}
 .hx .hero-btns .btn-primary{padding:1rem 1.9rem;font-size:.98rem}
-.hx-code{display:inline-flex;align-items:center;gap:.9rem;padding:.5rem .6rem .5rem 1.2rem;border-radius:12px;background:rgba(13,17,24,.8);border:1px dashed rgba(252,194,0,.6);cursor:pointer;color:#fff;margin:0}
+.hx-code{display:inline-flex;align-items:center;gap:.9rem;padding:.5rem .6rem .5rem 1.2rem;border-radius:12px;background:rgba(13,17,24,.8);border:1px dashed rgba(82,174,255,.6);cursor:pointer;color:#fff;margin:0}
 .hx-code b{font-family:var(--font-display);font-weight:400;font-size:1.8rem;letter-spacing:4px;color:var(--gold);line-height:1}
-.hx-code span{font-family:var(--font-head);font-weight:700;font-size:.8rem;padding:.6rem .85rem;border-radius:8px;background:rgba(252,194,0,.14)}
+.hx-code span{font-family:var(--font-head);font-weight:700;font-size:.8rem;padding:.6rem .85rem;border-radius:8px;background:rgba(82,174,255,.14)}
 .hx-code:hover{background:rgba(30,26,10,.9)}
-.hx-more{color:#cfd9e6;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(252,194,0,.6);font-size:.95rem}
+.hx-more{color:#cfd9e6;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(82,174,255,.6);font-size:.95rem}
 .hx-more:hover{color:#fff}
-.hx-race{position:relative;padding:1.6rem;border-radius:24px;background:linear-gradient(180deg,rgba(24,30,42,.94),rgba(11,15,22,.96));border:1px solid rgba(252,194,0,.32);box-shadow:0 40px 90px -40px #000,0 0 80px -30px rgba(252,194,0,.45);opacity:0;animation:heroInScale .9s cubic-bezier(.16,1,.3,1) .5s both}
+.hx-race{position:relative;padding:1.6rem;border-radius:24px;background:linear-gradient(180deg,rgba(24,30,42,.94),rgba(11,15,22,.96));border:1px solid rgba(82,174,255,.32);box-shadow:0 40px 90px -40px #000,0 0 80px -30px rgba(82,174,255,.45);opacity:0;animation:heroInScale .9s cubic-bezier(.16,1,.3,1) .5s both}
 .hx-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.8rem}
 .hx-head span{font-family:var(--font-head);font-weight:700;font-size:1.02rem;color:#fff}.hx-head small{color:var(--text2);font-size:.88rem;white-space:nowrap}
 .hx-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
-.hx-clock div{text-align:center;padding:.7rem 0 .55rem;border-radius:13px;background:rgba(252,194,0,.08);border:1px solid rgba(252,194,0,.2)}
+.hx-clock div{text-align:center;padding:.7rem 0 .55rem;border-radius:13px;background:rgba(82,174,255,.08);border:1px solid rgba(82,174,255,.2)}
 .hx-clock b{display:block;font-family:var(--font-display);font-weight:400;font-size:2.7rem;line-height:1;color:var(--gold);letter-spacing:1px;font-variant-numeric:tabular-nums}
 .hx-clock i{font-style:normal;font-size:.8rem;color:var(--text2)}
 .hx-note{margin:1.2rem 0 .6rem;font-size:.9rem;color:var(--text2)}
 .hx-top{list-style:none;display:grid;gap:.5rem;margin:0;padding:0;min-height:204px;align-content:start}
 .hx-top li{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:.9rem;padding:.65rem 1rem .65rem .75rem;border-radius:13px;background:rgba(255,255,255,.045);min-height:62px}
-.hx-top em{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.4rem;color:#1c1400;background:linear-gradient(160deg,#e9eef5,#98a4b5)}
+.hx-top em{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.4rem;color:#00101d;background:linear-gradient(160deg,#e9eef5,#98a4b5)}
 .hx-top .p1{background:linear-gradient(100deg,rgba(252,194,0,.24),rgba(252,194,0,.05))}
 .hx-top .p1 em{background:linear-gradient(160deg,#fff0b0,#f0b000)}.hx-top .p3 em{background:linear-gradient(160deg,#f3c39a,#b06a35)}
 .hx-top span{font-weight:600;color:#fff;min-width:0}.hx-top small{display:block;font-weight:400;font-size:.82rem;color:var(--text2)}
 .hx-top b{font-family:var(--font-display);font-weight:400;font-size:1.7rem;letter-spacing:.5px;color:var(--gold)}
 .hx-full{display:block;margin-top:.9rem;text-align:center;padding:.85rem;border-radius:12px;font-family:var(--font-head);font-weight:700;font-size:.9rem;color:#fff;border:1px solid rgba(255,255,255,.18)}
-.hx-full:hover{border-color:var(--gold);background:rgba(252,194,0,.08)}
+.hx-full:hover{border-color:var(--gold);background:rgba(82,174,255,.08)}
 .rc-green .reward-icon{background:radial-gradient(circle at 30% 25%,rgba(30,217,138,.28),rgba(255,255,255,.03) 70%);border-color:rgba(30,217,138,.35);box-shadow:0 10px 26px -10px rgba(30,217,138,.55)}
 .rc-green .reward-link{background:rgba(30,217,138,.08);border-color:rgba(30,217,138,.32)}
 .wn-sub{color:var(--text2);margin:.9rem 0 0;min-height:1.6em}
@@ -267,7 +267,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
 <!-- Scroll progress bar -->
-<div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#ff9d2f,var(--accent));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(252,194,0,0.6);pointer-events:none;"></div>
+<div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#73cdff,var(--accent));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(82,174,255,0.6);pointer-events:none;"></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -364,7 +364,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
   </div>
   <div class="rewards-grid">
     <div class="reward-card rc-gold featured" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#e6b432,#f5c842,#fff" data-syms="₿,🏆,$,Ξ,◎"></canvas>
+      <canvas class="card-rain" data-colors="#75b8ee,#80c1f8,#fff" data-syms="₿,🏆,$,Ξ,◎"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-trophy.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$85,000</div>
@@ -374,7 +374,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       </div>
     </div>
     <div class="reward-card rc-cyan" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#00d4ff,#fff,#e6b432" data-syms="🎁,$,💎,◎,Ξ"></canvas>
+      <canvas class="card-rain" data-colors="#00d4ff,#fff,#75b8ee" data-syms="🎁,$,💎,◎,Ξ"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-gift.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$500</div>
@@ -384,7 +384,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       </div>
     </div>
     <div class="reward-card rc-purple" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#b464ff,#e6b432,#00d4ff" data-syms="🚀,◆,💎,$,Ξ"></canvas>
+      <canvas class="card-rain" data-colors="#b464ff,#75b8ee,#00d4ff" data-syms="🚀,◆,💎,$,Ξ"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-rocket.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$25–$450K</div>
@@ -394,7 +394,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       </div>
     </div>
     <div class="reward-card rc-green" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#1ed98a,#fff,#e6b432" data-syms="$,💵,◎"></canvas>
+      <canvas class="card-rain" data-colors="#1ed98a,#fff,#75b8ee" data-syms="$,💵,◎"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-cash.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$100</div>
@@ -404,7 +404,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       </div>
     </div>
     <div class="reward-card rc-cyan" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#00d4ff,#fff,#e6b432" data-syms="%,$,◎"></canvas>
+      <canvas class="card-rain" data-colors="#00d4ff,#fff,#75b8ee" data-syms="%,$,◎"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-safe.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">5–10%</div>
@@ -414,7 +414,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       </div>
     </div>
     <div class="reward-card rc-gold" style="position:relative;overflow:hidden;">
-      <canvas class="card-rain" data-colors="#e6b432,#f5c842,#fff" data-syms="$,🤝,◎"></canvas>
+      <canvas class="card-rain" data-colors="#75b8ee,#80c1f8,#fff" data-syms="$,🤝,◎"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-handshake.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$2,000</div>
@@ -888,7 +888,7 @@ const _rand=(a,b)=>a+Math.random()*(b-a);
 const pts=Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,alpha:Math.random()*.4+.1}));
 function drawParticlesFrame(){
   ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(230,180,50,${p.alpha})`;ctx.fill();});
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(117,184,238,${p.alpha})`;ctx.fill();});
 }
 
 // --- storm: rain + embers + purple lightning ---
