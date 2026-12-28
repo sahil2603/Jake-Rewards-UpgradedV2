@@ -824,11 +824,15 @@ img{max-width:100%;}
 /* ════════════════════════════════════════
    FAIR-PLAY NOTICE (every page, above the footer)
 ════════════════════════════════════════ */
-.jr-deny{position:relative;z-index:1;max-width:1100px;margin:0 auto 3rem;padding:1rem 1.3rem;display:flex;align-items:center;gap:1rem;border-radius:14px;background:linear-gradient(90deg,rgba(255,92,92,.10),rgba(255,92,92,.03) 60%,transparent);border:1px solid rgba(255,110,110,.28);color:var(--text)}
-.jr-deny svg{flex:none;width:30px;height:30px;color:#ff7a7a}
-.jr-deny p{margin:0;font-size:.92rem;line-height:1.5;color:#e9d6d6}
-.jr-deny b{color:#fff;font-family:var(--font-head);font-weight:800;margin-right:.35rem}
-@media(max-width:1180px){.jr-deny{margin:0 1rem 2.5rem}}
+.jr-deny{position:relative;z-index:1;max-width:1100px;margin:1rem auto 3.4rem;padding:1.15rem 2rem 1.15rem 8.6rem;min-height:104px;display:flex;align-items:center;border-radius:22px;background:radial-gradient(46% 190% at 0 50%,rgba(255,45,62,.36),transparent 72%),linear-gradient(100deg,#260a11,#130b14 60%,#0e0b14);box-shadow:0 0 0 1px rgba(255,84,96,.32),0 26px 50px -36px rgba(255,40,60,.75)}
+.jr-deny::before{content:"";position:absolute;left:1.5rem;top:50%;width:98px;height:105px;margin-top:-54px;background:url(art-shield-s.webp) center/contain no-repeat;filter:drop-shadow(0 12px 14px rgba(0,0,0,.6));animation:jrSh 5s ease-in-out infinite}
+@keyframes jrSh{50%{transform:translateY(-5px) rotate(-4deg)}}
+.jr-deny svg{display:none}
+.jr-deny p{margin:0;font-size:1.06rem;line-height:1.5;color:#ecd6da}
+.jr-deny b{display:block;color:#fff;font:400 1.95rem/1.1 var(--font-display);letter-spacing:.6px;margin:0}
+@media(max-width:1180px){.jr-deny{margin:1rem 1rem 2.6rem}}
+@media(max-width:560px){.jr-deny{padding:1.1rem 1.1rem 1.1rem 6.3rem}.jr-deny::before{left:.9rem;width:74px;height:79px;margin-top:-40px}.jr-deny p{font-size:.98rem}.jr-deny b{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){.jr-deny::before{animation:none}}
 @media(prefers-reduced-motion:reduce){.mobile-nav.open a{animation:none}}
 /* Syne's default figures read like letters ("$5oo"); use lining figures in the nav and the new pages */
 .nav-links,.mobile-nav,#mobile-bottom-nav,.footer-col,.jr-lbnote,body.pg-lossback *,body.pg-free100 *,body.pg-giveaway *{font-feature-settings:"lnum"}
