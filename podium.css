@@ -3,8 +3,8 @@
 .pd-stage{position:relative;display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:10px;perspective:1100px}
 /* light behind the winner */
 .pd-rays{position:absolute;left:50%;top:-90px;width:640px;height:640px;margin-left:-320px;z-index:-2;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(176,107,255,.20) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 8%,transparent 88%);mask:radial-gradient(closest-side,#000 8%,transparent 88%);animation:pdSpin 50s linear infinite;transition:opacity 1.2s .9s}
-.pd-beam{position:absolute;top:-70px;bottom:40px;width:230px;z-index:-1;opacity:0;transform-origin:50% 0;background:linear-gradient(180deg,rgba(214,180,255,.34),rgba(150,90,255,.05) 85%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transition:opacity .8s 1.1s;filter:blur(9px)}
-.pd-beam.l{left:14%;transform:rotate(-20deg)}.pd-beam.r{right:14%;transform:rotate(20deg)}
+.pd-beam{position:absolute;top:-30px;bottom:40px;width:420px;z-index:-1;opacity:0;transform-origin:50% 0;background:conic-gradient(from 164deg at 50% 0,transparent,rgba(200,160,255,.34) 16deg,transparent 32deg);-webkit-mask:linear-gradient(transparent,#000 22%,transparent 96%);mask:linear-gradient(transparent,#000 22%,transparent 96%);transition:opacity .8s 1.1s}
+.pd-beam.l{left:2%;transform:rotate(-20deg)}.pd-beam.r{right:2%;transform:rotate(20deg)}
 .pd.on .pd-rays{opacity:1}.pd.on .pd-beam{opacity:1}
 .pd.on .pd-beam.l{animation:pdBeamL 7s ease-in-out 2s infinite}.pd.on .pd-beam.r{animation:pdBeamR 7s ease-in-out 2s infinite}
 @keyframes pdBeamL{50%{transform:rotate(-8deg)}}@keyframes pdBeamR{50%{transform:rotate(8deg)}}
@@ -52,6 +52,6 @@
  .pd-block{height:128px}.pd-col.g .pd-block{height:176px}.pd-col.b .pd-block{height:100px}
  .pd-num{font-size:3.8rem}.pd-col.g .pd-num{font-size:5.6rem}.pd-col.b .pd-num{font-size:3rem}
  .pd-cash,.pd-col.b .pd-cash{font-size:1.35rem}.pd-col.g .pd-cash{font-size:1.85rem}
- .pd-rays{width:420px;height:420px;margin-left:-210px;top:-70px}.pd-beam{width:130px}.pd-floor{margin:0 -4%}
+ .pd-rays{width:420px;height:420px;margin-left:-210px;top:-70px}.pd-beam{width:260px}.pd-beam.l{left:-14%}.pd-beam.r{right:-14%}.pd-floor{margin:0 -4%}
 }
 @media (prefers-reduced-motion:reduce){.pd *{animation:none!important;transition:none!important}.pd-tro,.pd-who{opacity:1;transform:none}.pd-block,.pd-floor{transform:none}}

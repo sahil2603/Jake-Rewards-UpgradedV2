@@ -33,7 +33,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
   <link rel="stylesheet" href="style.css?v=24"/>
   <link rel="stylesheet" href="motion.css?v=14"/>
-  <link rel="stylesheet" href="podium.css?v=1"/>
+  <link rel="stylesheet" href="podium.css?v=2"/>
 <style>
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes shimmerLine{0%{left:-100%}100%{left:100%}}
@@ -217,20 +217,6 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .hx-code span{font-family:var(--font-head);font-weight:700;font-size:.8rem;padding:.6rem .85rem;border-radius:8px;background:rgba(176,107,255,.2)}
 .hx-code:hover{background:rgba(34,20,58,.95)}
 .hx-more{color:#cfd9e6;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(176,107,255,.7);font-size:.95rem}.hx-more:hover{color:#fff}
-/* 3D rewards floating either side of the headline */
-.hy-art{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hy-art span{position:absolute;opacity:0;animation:hyIn .9s cubic-bezier(.2,1.3,.4,1) var(--in) forwards;transition:translate .5s cubic-bezier(.16,1,.3,1)}
-.hy-art img{width:100%;display:block;filter:drop-shadow(0 24px 26px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(150,90,255,.28));animation:hyFloat var(--t) ease-in-out var(--dl) infinite}
-.hy-art .a1{width:184px;left:max(2%,calc(50% - 720px));top:19%;--in:.7s;--t:6s;--dl:-1s}
-.hy-art .a2{width:138px;left:max(7%,calc(50% - 600px));top:47%;--in:.95s;--t:7.4s;--dl:-3s}
-.hy-art .a3{width:168px;left:max(1%,calc(50% - 750px));top:69%;--in:1.2s;--t:6.6s;--dl:-2s}
-.hy-art .a4{width:178px;right:max(2%,calc(50% - 720px));top:17%;--in:.8s;--t:6.4s;--dl:-2.4s}
-.hy-art .a5{width:152px;right:max(7%,calc(50% - 610px));top:45%;--in:1.05s;--t:7s;--dl:-.6s}
-.hy-art .a6{width:172px;right:max(1%,calc(50% - 750px));top:69%;--in:1.3s;--t:5.8s;--dl:-3.4s}
-@keyframes hyIn{from{opacity:0;transform:translateY(70px) scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
-@keyframes hyFloat{0%,100%{transform:translateY(-9px) rotate(-3deg)}50%{transform:translateY(11px) rotate(3deg)}}
-@media (max-width:1180px){.hy-art{position:relative;inset:auto;display:flex;justify-content:center;width:100%;margin-top:.4rem}.hy-art span{position:relative;left:auto!important;right:auto!important;top:auto!important;width:min(27vw,130px)!important;margin:0 -1.2%}.hy-art .a2{order:1}.hy-art .a1{order:2;scale:1.18;z-index:2}.hy-art .a4{order:3}.hy-art .a3,.hy-art .a5,.hy-art .a6{display:none}}
-@media (min-width:561px) and (max-width:1180px){.hy-art .a3{display:block;order:0}.hy-art .a5{display:block;order:4}}
 .rc-green .reward-icon{background:radial-gradient(circle at 30% 25%,rgba(30,217,138,.28),rgba(255,255,255,.03) 70%);border-color:rgba(30,217,138,.35);box-shadow:0 10px 26px -10px rgba(30,217,138,.55)}
 .rc-green .reward-link{background:rgba(30,217,138,.08);border-color:rgba(30,217,138,.32)}
 .wn-sub{color:var(--text2);margin:.9rem 0 0;min-height:1.6em}
@@ -244,7 +230,6 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
   .hy .hero-btns{width:100%;flex-direction:column}.hy .hero-btns .btn-primary{justify-content:center}.hx-code{justify-content:space-between}
   .wn-list li{grid-template-columns:28px 1fr auto;gap:.2rem .7rem;padding:.7rem .9rem}.wn-list small{grid-column:2;grid-row:2}.wn-list b{grid-row:1/3;grid-column:3}
 }
-@media (prefers-reduced-motion:reduce){.hy-art span,.hy-art img{animation:none;opacity:1}}
 .reward-card .reward-icon.art{width:104px;height:104px;background:none;border:0;box-shadow:none;border-radius:0;margin-bottom:.9rem}
 .reward-icon.art img{width:104px;height:104px;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 </style>
@@ -326,10 +311,6 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
       <button type="button" class="hx-code code-copy-btn" onclick="copyCode()" aria-label="Copy code JAKE"><b>JAKE</b><span>Copy code</span></button>
     </div>
     <a href="rewards.html" class="hx-more">See every reward</a>
-  </div>
-  <div class="hy-art" id="hyArt" aria-hidden="true">
-    <span class="a1" data-z="26"><img src="art-trophy.webp" alt=""></span><span class="a2" data-z="14"><img src="art-gift.webp" alt=""></span><span class="a3" data-z="34"><img src="art-cash.webp" alt=""></span>
-    <span class="a4" data-z="30"><img src="art-rocket.webp" alt=""></span><span class="a5" data-z="16"><img src="art-safe.webp" alt=""></span><span class="a6" data-z="22"><img src="art-handshake.webp" alt=""></span>
   </div>
 </section>
 
@@ -663,11 +644,6 @@ async function loadHomeLiveSheet(){
     initHomePodium();
   }else document.getElementById('winners').style.display='none';
 }
-/* floating art follows the mouse a little */
-(function(){ const h=document.querySelector('.hero'), A=[...document.querySelectorAll('#hyArt span')];
-  if(!h||!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return; let q=0;
-  h.addEventListener('pointermove',e=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; A.forEach(a=>{ a.style.translate=(-x*a.dataset.z)+'px '+(-y*a.dataset.z)+'px'; }); }); });
-})();
 async function _homeBoard(csvUrl,wantPrev){
   try{
     const res=await fetch(csvUrl);
