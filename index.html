@@ -635,8 +635,8 @@ function initHomePodium(){
   });
 }
 // Fetch live sheet data for homepage podium
-const HOME_PREV_CSV='/data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
-const HOME_SHEET_CSV='/data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
+const HOME_PREV_CSV='data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
+const HOME_SHEET_CSV='data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
 /* same rule as the leaderboard page: the race ends at noon US Eastern on the last day of the month */
 function _homeNoonET(ms){ const d=new Date(ms), g=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,17);
   const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(g); return g-(h-12)*36e5; }
