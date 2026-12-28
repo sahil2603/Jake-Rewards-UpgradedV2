@@ -12,9 +12,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Refer a Friend — JakeRewards</title>
-  <meta name="description" content="Refer friends to Jake&#39;s community and get paid every time your referral ranks up on Stake: $25 at Bronze up to $1,000 at Platinum 4, up to $2,000 per referral."/>
+  <meta name="description" content="Refer friends to Jake&#39;s community and earn $500 when your referral hits Gold on Stake, plus a $1,500 High Roller Bounty. Up to $2,000 per referral."/>
   <meta property="og:title" content="Refer a Friend — JakeRewards"/>
-  <meta property="og:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
+  <meta property="og:description" content="$500 when your referral hits Gold, plus a $1,500 High Roller Bounty. They get a $25 welcome bonus."/>
   <meta property="og:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
@@ -22,11 +22,11 @@
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Refer a Friend — JakeRewards"/>
-  <meta name="twitter:description" content="Get paid every time your referral ranks up: up to $2,000 per referral. December 2026 at JakeRewards."/>
+  <meta name="twitter:description" content="$500 when your referral hits Gold, plus a $1,500 High Roller Bounty. They get a $25 welcome bonus."/>
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="style.css?v=23"/>
   <link rel="stylesheet" href="motion.css?v=13"/>
   <style>
     .refer-wrap{max-width:1000px;margin:0 auto;padding:2rem 2.5rem 6rem;}
@@ -476,7 +476,7 @@
 .rfc-total b{display:block;font-family:var(--font-display);font-size:3rem;letter-spacing:1px;color:var(--gold);text-shadow:0 0 28px rgba(252,194,0,.45);font-variant-numeric:tabular-nums;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 .rfc-total b.bump{transform:scale(1.14)}
 .rfc-total small{font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.45)}
-.rfc-stairs{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;align-items:end;height:370px;padding-top:44px}
+.rfc-stairs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:.6rem;align-items:end;height:370px;padding-top:44px}
 .rfc-step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%}
 .rfc-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.55rem .3rem .5rem;margin-bottom:.45rem;border-radius:14px;
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);transition:background .4s,border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.2,1.4,.4,1)}
@@ -517,6 +517,13 @@
 }
 @media (prefers-reduced-motion:reduce){.rfc-step .rfc-card,.rfc-step .rfc-ico{transition:none}}
 </style>
+<style>
+/* two-step payout: bigger cards */
+.rfc-stairs{gap:1.4rem}
+.rfc-ico{width:76px;height:76px;display:grid;place-items:center}.rfc-emo{font-size:3.4rem;line-height:1}
+.rfc-amt{font-size:2.4rem}.rfc-rank{font-size:.68rem}.rfc-card{padding:1rem .6rem .9rem}
+@media (max-width:640px){.rfc-stairs{height:330px;gap:.8rem}.rfc-ico{width:56px;height:56px}.rfc-emo{font-size:2.6rem}.rfc-amt{font-size:1.9rem}.rfc-rank{font-size:.6rem;white-space:normal;letter-spacing:.8px}.rfc-rank::after{content:none}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -551,12 +558,12 @@
 </div>
 
 <div class="page-hero">
-  <div class="section-tag">Community Program · December</div>
+  <div class="section-tag">Community Program</div>
   <h1>REFER A FRIEND</h1>
   <p>Bring your friends, family, or anyone into Jake's community and stack up some serious rewards.</p>
   <div class="pg-strip">
     <div class="pg-stat"><b>$2,000</b><span>Per referral, up to</span></div><i></i>
-    <div class="pg-stat"><b>100%</b><span>First deposit match for them, up to $50</span></div>
+    <div class="pg-stat"><b>$25</b><span>Welcome bonus for them</span></div>
   </div>
   <a class="pg-code pg-code-link" href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener"><span class="pg-code-k">Start in</span><b>DISCORD</b><span class="pg-code-c">Join now →</span></a>
 </div>
@@ -565,7 +572,7 @@
 
   <!-- Update Banner -->
   <div class="refer-update-banner">
-    <span><strong>December 2026 Program</strong> · Get paid <strong>every time your referral ranks up</strong>, from <strong>$25 at Bronze</strong> to <strong>$1,000 at Platinum 4</strong>. That&#39;s up to <strong>$2,000</strong> per referral.</span>
+    <span>Get <strong>$500</strong> when your referral hits <strong>Gold</strong>, plus a <strong>$1,500 High Roller Bounty</strong>. That&#39;s up to <strong>$2,000</strong> per referral.</span>
   </div>
 
   <!-- Hero Cards -->
@@ -575,7 +582,7 @@
       <span class="rh-icon">🎉</span>
       <div class="rh-title">BRING ANYONE IN</div>
       <p class="rh-desc">Bring your <strong>friends, family, or anyone</strong> into Jake's Discord server and stack up serious rewards. Every referral counts.</p>
-      <div class="rh-badge">Active Now · December 2026</div>
+      <div class="rh-badge">Active now</div>
     </div>
     <div class="refer-hero-card purple">
       <h3>Requirements</h3>
@@ -592,7 +599,7 @@
     <div class="rf-node" style="--n:0"><span class="rf-ico">🏷️</span><b>Code Jake Role</b><small>You hold the role</small></div>
     <div class="rf-node" style="--n:1"><span class="rf-ico">🤝</span><b>Friend joins</b><small>Through your invite</small></div>
     <div class="rf-node" style="--n:2"><span class="rf-ico">🎫</span><b>They mention you</b><small>In their first ticket</small></div>
-    <div class="rf-node" style="--n:3"><span class="rf-ico">💰</span><b>You get paid</b><small>At every rank they hit</small></div>
+    <div class="rf-node" style="--n:3"><span class="rf-ico">💰</span><b>You get paid</b><small>$500 at Gold + $1,500 bounty</small></div>
   </div>
 
   <div class="refer-section-label">What your referral receives</div>
@@ -600,8 +607,8 @@
     <div class="rg-card">
       <span class="rg-icon">🎁</span>
       <div class="rg-text">
-        <div class="rg-label">First-Time Deposit Match</div>
-        <div class="rg-val">100% up to $50</div>
+        <div class="rg-label">Welcome Bonus</div>
+        <div class="rg-val">$25</div>
       </div>
     </div>
     <div class="rg-card">
@@ -613,15 +620,15 @@
     </div>
   </div>
 
-  <!-- What You Receive (December 2026): a payout at every rank the referral reaches -->
-  <div class="refer-section-label">What you receive · every time your referral ranks up</div>
-  <div class="rfc" id="rfc" aria-label="Payouts per rank: Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500, Platinum 4 $1,000. Up to $2,000 per referral.">
+  <!-- What you receive: $500 at Gold + the $1,500 High Roller Bounty -->
+  <div class="refer-section-label">What you receive</div>
+  <div class="rfc" id="rfc" aria-label="Payouts: $500 when your referral reaches Gold, plus a $1,500 High Roller Bounty. Up to $2,000 per referral.">
     <div class="rfc-head">
-      <p>Your referral climbs. <b>You get paid at every rank.</b></p>
+      <p>Your referral climbs. <b>You get paid twice.</b></p>
       <div class="rfc-total"><span>You&#39;ve earned</span><b id="rfcTotal">$0</b><small>of up to $2,000</small></div>
     </div>
     <div class="rfc-stairs" id="rfcStairs">
-      <div class="rfc-step r-bronze" style="--k:0" data-v="25"><div class="rfc-card"><span class="rfc-ico"><img src="rank-bronze.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$25</b><span class="rfc-rank" data-s="Bronze">Bronze</span></div><i class="rfc-block"></i></div><div class="rfc-step r-silver" style="--k:1" data-v="50"><div class="rfc-card"><span class="rfc-ico"><img src="rank-silver.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$50</b><span class="rfc-rank" data-s="Silver">Silver</span></div><i class="rfc-block"></i></div><div class="rfc-step r-gold" style="--k:2" data-v="75"><div class="rfc-card"><span class="rfc-ico"><img src="rank-gold.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$75</b><span class="rfc-rank" data-s="Gold">Gold</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:3" data-v="150"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>1</em></span><b class="rfc-amt">$150</b><span class="rfc-rank" data-s="Plat 1">Platinum 1</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:4" data-v="200"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>2</em></span><b class="rfc-amt">$200</b><span class="rfc-rank" data-s="Plat 2">Platinum 2</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:5" data-v="500"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>3</em></span><b class="rfc-amt">$500</b><span class="rfc-rank" data-s="Plat 3">Platinum 3</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:6" data-v="1000"><div class="rfc-card"><span class="rfc-ico"><img src="rank-plat.webp" alt="" width="64" height="64" loading="lazy"><em>4</em></span><b class="rfc-amt">$1,000</b><span class="rfc-rank" data-s="Plat 4">Platinum 4</span></div><i class="rfc-block"></i></div>
+      <div class="rfc-step r-gold" style="--k:1" data-v="500"><div class="rfc-card"><span class="rfc-ico"><img src="rank-gold.webp" alt="" width="64" height="64" loading="lazy"></span><b class="rfc-amt">$500</b><span class="rfc-rank" data-s="Hits Gold">Referral hits Gold</span></div><i class="rfc-block"></i></div><div class="rfc-step r-plat" style="--k:4" data-v="1500"><div class="rfc-card"><span class="rfc-ico"><span class="rfc-emo">💰</span></span><b class="rfc-amt">$1,500</b><span class="rfc-rank" data-s="High Roller Bounty">High Roller Bounty</span></div><i class="rfc-block"></i></div>
       <div class="rfc-runner" id="rfcRunner" aria-hidden="true"><span class="rfc-tag">Your referral</span><i></i></div>
     </div>
     <div class="rfc-done" id="rfcDone" aria-hidden="true">Up to <b>$2,000</b> per referral</div>
@@ -658,8 +665,8 @@
     <div class="ref-step">
       <div class="ref-step-num">4</div>
       <div class="ref-step-text">
-        <div class="hs-title">Get paid every time they rank up</div>
-        <div class="hs-desc">Bronze $25, Silver $50, Gold $75, Platinum 1 $150, Platinum 2 $200, Platinum 3 $500 and Platinum 4 $1,000.</div>
+        <div class="hs-title">Get paid</div>
+        <div class="hs-desc">You get $500 when your referral hits Gold, plus a $1,500 High Roller Bounty. Ask in the Discord for the bounty requirements.</div>
       </div>
     </div>
   </div>
@@ -853,7 +860,7 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
 })();
 </script>
 <script>
-/* December payout ladder: the referral hops up the ranks, each rank lights up and its payout flies into the total */
+/* Payout steps: the referral hops up, each step lights up and its payout flies into the total */
 (function(){
   var root = document.getElementById('rfc'); if(!root) return;
   var stairs = document.getElementById('rfcStairs'), runner = document.getElementById('rfcRunner'), totalEl = document.getElementById('rfcTotal'), done = document.getElementById('rfcDone');
@@ -882,7 +889,7 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
     runner.animate([{transform:'translate(' + from.x + 'px,' + from.y + 'px)'}, {transform:'translate(' + mid.x + 'px,' + mid.y + 'px)', offset:.5, easing:'cubic-bezier(.3,0,.7,1)'}, {transform:'translate(' + to.x + 'px,' + to.y + 'px)'}],
       {duration:520, easing:'cubic-bezier(.4,0,.6,1)'}).onfinish = function(){
         place(to); st.classList.add('paid', 'hit'); setTimeout(function(){ st.classList.remove('hit'); }, 560); pop(st);
-        timer = setTimeout(function(){ hop(i + 1); }, i < 3 ? 650 : 900);
+        timer = setTimeout(function(){ hop(i + 1); }, 1800);
       };
     place(to);
   }
@@ -898,6 +905,6 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
   addEventListener('resize', function(){ if(idx >= 0) place(spot(steps[idx])); });
 })();
 </script>
-<script src="motion.js?v=12"></script>
+<script src="motion.js?v=13"></script>
 </body>
 </html>

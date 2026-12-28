@@ -11,22 +11,22 @@
   </script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>$75,000 Leaderboard — JakeRewards</title>
-  <meta name="description" content="Compete in Jake's $75,000 monthly leaderboard on Stake. Track top grinders, prizes and your position. Use code JAKE to enter."/>
-  <meta property="og:title" content="$75,000 Leaderboard — JakeRewards"/>
-  <meta property="og:description" content="Compete in Jake's $75,000 monthly leaderboard on Stake. Use code JAKE."/>
+  <title>$85,000 Leaderboard — JakeRewards</title>
+  <meta name="description" content="Compete in Jake's $85,000 monthly leaderboard on Stake. Track top grinders, prizes and your position. Use code JAKE to enter."/>
+  <meta property="og:title" content="$85,000 Leaderboard — JakeRewards"/>
+  <meta property="og:description" content="Compete in Jake's $85,000 monthly leaderboard on Stake. Use code JAKE."/>
   <meta property="og:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="$75,000 Leaderboard — JakeRewards"/>
-  <meta name="twitter:description" content="Compete in Jake's $75,000 monthly leaderboard on Stake. Use code JAKE."/>
+  <meta name="twitter:title" content="$85,000 Leaderboard — JakeRewards"/>
+  <meta name="twitter:description" content="Compete in Jake's $85,000 monthly leaderboard on Stake. Use code JAKE."/>
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=20"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=22"/>
+  <link rel="stylesheet" href="style.css?v=23"/>
   <link rel="stylesheet" href="motion.css?v=13"/>
   <style>
     .lb-wrap{max-width:900px;margin:0 auto;padding:2rem 2.5rem 6rem;}
@@ -606,6 +606,30 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
 </script>
+<style>
+/* top 20 first, then everything */
+.lb-table:not(.show-all) .lb-more{display:none!important}
+.lb-all-wrap{text-align:center;margin:1.2rem 0 2.4rem}
+.lb-all{font-family:var(--font-head);font-weight:700;font-size:.9rem;color:#fff;background:rgba(252,194,0,.08);border:1px solid rgba(252,194,0,.45);border-radius:12px;padding:.85rem 1.8rem;cursor:pointer;transition:background .2s}
+.lb-all:hover{background:rgba(252,194,0,.18)}
+/* find my rank */
+.fr{position:relative;z-index:1;margin:0 0 1.8rem;padding:1.3rem 1.4rem;border-radius:16px;background:linear-gradient(120deg,rgba(0,212,255,.10),rgba(13,17,24,.9) 55%);border:1px solid rgba(0,212,255,.32);display:grid;grid-template-columns:1fr minmax(280px,380px);gap:1rem 1.6rem;align-items:center}
+.fr-txt b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.7rem;letter-spacing:1px;line-height:1.1;color:#fff}
+.fr-txt span{font-size:.9rem;color:var(--text2)}
+.fr-row{display:flex;gap:.5rem}
+.fr-row input{flex:1;min-width:0;font:500 1rem var(--font-body);color:#fff;background:#0a0e14;border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:.8rem 1rem}
+.fr-row input::placeholder{color:#8b9bb0}
+.fr-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fr-row button{font-family:var(--font-head);font-weight:800;font-size:.9rem;color:#001318;background:var(--accent);border:0;border-radius:11px;padding:0 1.4rem;cursor:pointer}
+.fr-out{grid-column:1/-1;display:grid;gap:.6rem}.fr-out:empty{display:none}
+.fr-out p{margin:0;font-size:.92rem;color:#dbe4ef}
+.fr-card{display:grid;grid-template-columns:auto 1fr auto auto;gap:.4rem 1.2rem;align-items:center;padding:.85rem 1.1rem;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.fr-rank{font-family:var(--font-display);font-size:2rem;line-height:1;color:var(--gold);letter-spacing:1px}
+.fr-name{font-weight:600;color:#fff}.fr-name small{display:block;font-weight:400;color:var(--text2);font-size:.82rem}
+.fr-prize{font-family:var(--font-display);font-size:1.4rem;color:var(--gold);letter-spacing:.5px}
+.fr-tip{font-size:.88rem;color:#cfe9f2}.fr-tip b{color:#fff}
+@media(max-width:700px){.fr{grid-template-columns:1fr;padding:1.1rem}.fr-card{grid-template-columns:auto 1fr auto}.fr-tip{grid-column:1/-1}.fr-row input{font-size:16px}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -643,7 +667,7 @@
 
 <div class="page-hero">
   <div class="section-tag">Monthly Race</div>
-  <h1>$75,000 LEADERBOARD</h1>
+  <h1>$85,000 LEADERBOARD</h1>
   <p>Track the top grinders across Jake's community. Top players win serious prizes every month.</p>
   <div class="pg-live"><span class="live-dot"></span>Live standings · updated daily</div>
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
@@ -670,9 +694,9 @@
 
 
   <div class="lb-pool-strip">
-    <div class="lb-pool-card"><span class="pc-ico">💰</span><div class="pc-label">Prize Pool</div><div class="pc-val">$75,000</div></div>
+    <div class="lb-pool-card"><span class="pc-ico">💰</span><div class="pc-label">Prize Pool</div><div class="pc-val" id="lb-pool">$85,000</div></div>
     <div class="lb-pool-card"><span class="pc-ico">🎯</span><div class="pc-label">Paid Places</div><div class="pc-val">100</div></div>
-    <div class="lb-pool-card pc-first"><span class="pc-ico">👑</span><div class="pc-label">1st Place</div><div class="pc-val">$20,000</div></div>
+    <div class="lb-pool-card pc-first"><span class="pc-ico">👑</span><div class="pc-label">1st Place</div><div class="pc-val" id="lb-first">$22,000</div></div>
     <div class="lb-pool-card"><span class="pc-ico">🔥</span><div class="pc-label">Players Competing</div><div class="pc-val" id="lb-playercount">—</div><span class="pc-live"><i></i>live</span></div>
   </div>
 
@@ -681,6 +705,11 @@
     <div class="rank-ticker-track-wrap"><div class="rank-ticker-track" id="rank-ticker-track"></div></div>
   </div>
   <div class="cutoff-banner" id="cutoff-banner"></div>
+  <form class="fr" id="findRank" onsubmit="return findRank(event)" role="search">
+    <div class="fr-txt"><b>Find my rank</b><span>Type your Stake username, or just its last 3 characters.</span></div>
+    <div class="fr-row"><input id="frIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Stake username" aria-label="Your Stake username"><button type="submit">Find</button></div>
+    <div class="fr-out" id="frOut" aria-live="polite"></div>
+  </form>
   <div class="lb-podium-wrap"><div class="podium" id="lb-podium"></div></div>
 
   <div class="lb-table-wrap">
@@ -705,6 +734,7 @@
   </table>
   </div>
 
+  <div class="lb-all-wrap"><button type="button" class="lb-all" id="lbAll" onclick="lbToggleAll()" aria-expanded="false" hidden>Show all 100 places</button></div>
   <div class="wager-rules">
     <h4>⚡ Weighted Wager System</h4>
     <p class="wr-sub">How much of each bet counts toward your position, based on the game's RTP.</p>
@@ -770,7 +800,21 @@
 const SHEET_CSV = 'data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
 const SHEET_CSV_PREV = 'data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
 const DISPLAY_ROWS = 100;
-/* Prize table from the November 2026 board onwards (set by Jake): cash only, no lossback for any place. */
+/* Prize table from the January 2027 board onwards: $85,000 pool, top 100 paid. */
+const _LB_PRIZES_85 = [
+  22000,11000,6000,4500,4000,3500,3000,2600,2300,2000,
+  1525,1425,1375,1250,1125,1075,1000,875,825,800,
+  725,675,625,525,475,425,400,375,350,325,
+  275,250,250,245,235,230,225,220,215,210,
+  205,200,195,190,185,180,175,170,165,155,
+  100,100,100,100,100,100,100,100,100,100,
+  90,90,90,90,90,90,90,90,90,90,
+  75,75,75,75,75,75,75,75,75,75,
+  60,60,60,60,60,60,60,60,60,60,
+  50,50,50,50,50,50,50,50,50,50
+];
+const _LB_85_FROM = Date.UTC(2027, 0, 1);
+/* November and December 2026 boards: $75,000 pool, cash only, no lossback for any place. */
 const _LB_PRIZES = [
   20000,10000,5000,
   4000,3500,3000,2500,2250,2000,1650,
@@ -825,6 +869,7 @@ function _prizeTable(){
   return t;
 }
 function _prizeTable0(){
+  if((_currentTab==='previous' ? _prevStart() : _raceWindow().start) >= _LB_85_FROM) return _LB_PRIZES_85;
   if(_currentTab !== 'previous') return _LB_PRIZES;
   try{
     const w = _raceWindow(); /* the Previous Month tab is the board before the sheet's current one */
@@ -840,7 +885,40 @@ let _liveCount=0, _prevCount=0, _prevFinal=false;
 function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('open');}
 function fmtShort(n){if(n>=1e6)return '$'+(n/1e6).toFixed(2)+'M';if(n>=1e3)return '$'+(n/1e3).toFixed(1)+'K';return '$'+Math.round(n);}
 function _getPrizeLabel(idx){const p=_prizeTable()[idx];if(!p)return '—';if(typeof p==='object')return '$'+p.cash.toLocaleString()+' + '+p.lb+' lossback';return '$'+p.toLocaleString();}
-function maskUser(n){if(!n)return '—';if(n.length<=5)return '*'.repeat(n.length);return '*'.repeat(5)+n.slice(5);}
+function lbToggleAll(open){
+  const t=document.querySelector('.lb-table'), b=document.getElementById('lbAll');
+  const on=open===undefined ? !t.classList.contains('show-all') : open;
+  t.classList.toggle('show-all',on); b.setAttribute('aria-expanded',on);
+  b.textContent=on?'Show top 20 only':'Show all 100 places';
+  if(!on) document.querySelector('.lb-table-wrap').scrollIntoView({block:'start'});
+}
+/* Find my rank: the public file only holds the first letter and the last 3 characters of each name, so match on those */
+function findRank(e){
+  if(e) e.preventDefault();
+  const out=document.getElementById('frOut'), prev=_currentTab==='previous', all=(prev?_prevAll:_liveAll)||[];
+  const q=document.getElementById('frIn').value.trim().toLowerCase();
+  if(q.length<3){ out.innerHTML='<p>Type at least the last 3 characters of your username.</p>'; return false; }
+  if(!all.length){ out.innerHTML='<p>Standings are not in yet. Please check back soon.</p>'; return false; }
+  const chars=Array.from(q), end=chars.slice(-3).join('');
+  let hit=all.filter(p=>p.user.replace(/^\*+/,'').toLowerCase()===end);
+  if(chars.length>3){ const f=hit.filter(p=>(p.initial||'').toLowerCase()===chars[0]); hit=f; }
+  if(!hit.length){ out.innerHTML='<p>No match on this board. Check the spelling, and that you are playing under code JAKE. Standings update once a day.</p>'; return false; }
+  const table=_prizeTable(), cash=i=>{ const x=table[i]; return x ? (typeof x==='object'?x.cash:x) : 0; };
+  const more=hit.length>5;
+  out.innerHTML=(hit.length>1?'<p>'+hit.length+' players match. Find yours by the wagered amount'+(more?' (showing the top 5)':'')+'.</p>':'')+hit.slice(0,5).map(p=>{
+    const above=all[p.rank-2], next=p.rank>100?all[99]:above, prize=cash(p.rank-1);
+    let tip='';
+    if(prev) tip='Final position';
+    else if(p.rank===1) tip='You are leading the race';
+    else if(p.rank>100) tip='The top 100 starts at <b>'+fmtShort(next.wagered)+'</b> right now';
+    else if(next) tip='<b>'+fmtShort(Math.max(1,next.wagered-p.wagered))+'</b> behind #'+(p.rank-1)+(cash(p.rank-2)>prize?', which pays <b>$'+cash(p.rank-2).toLocaleString()+'</b>':'');
+    return '<div class="fr-card"><span class="fr-rank">#'+p.rank.toLocaleString()+'</span><span class="fr-name">'+maskUser(p.user,p.initial)+'<small>'+fmtShort(p.wagered)+' wagered</small></span><span class="fr-prize">'+(prize?'$'+prize.toLocaleString():'No prize yet')+'</span><span class="fr-tip">'+tip+'</span></div>';
+  }).join('');
+  return false;
+}
+let _liveAll=null, _prevAll=null;
+function maskUser(n,ini){ if(n&&/^\*+$/.test(n)&&ini) return ini.toUpperCase()+n;
+if(!n)return '—';if(n.length<=5)return '*'.repeat(n.length);return '*'.repeat(5)+n.slice(5);}
 
 // Store prev ranks for change indicators
 let _prevRanks={};
@@ -855,8 +933,8 @@ function buildTicker(data){
   data.slice(0,20).forEach(p=>{
     const chg=getRankChange(p.user, p.rank);
     if(chg===null) return;
-    if(chg>0) items.push(`<span class="ticker-item"><span class="ti-name">${maskUser(p.user)}</span><span class="ti-up">↑${chg}</span></span>`);
-    else if(chg<0) items.push(`<span class="ticker-item"><span class="ti-name">${maskUser(p.user)}</span><span class="ti-dn">↓${Math.abs(chg)}</span></span>`);
+    if(chg>0) items.push(`<span class="ticker-item"><span class="ti-name">${maskUser(p.user,p.initial)}</span><span class="ti-up">↑${chg}</span></span>`);
+    else if(chg<0) items.push(`<span class="ticker-item"><span class="ti-name">${maskUser(p.user,p.initial)}</span><span class="ti-dn">↓${Math.abs(chg)}</span></span>`);
   });
   const ticker=document.getElementById('rank-ticker');
   const track=document.getElementById('rank-ticker-track');
@@ -925,7 +1003,7 @@ function renderBoard(){
       (rank===1?'<div class="podium-crown">\u{1F451}</div>':'')+
       '<div class="podium-rank">'+rank+'</div>'+
       '<div class="podium-avatar">'+(p.initial||p.user.charAt(0)).toUpperCase()+'</div>'+
-      '<div class="podium-name">'+maskUser(p.user)+'</div>'+
+      '<div class="podium-name">'+maskUser(p.user,p.initial)+'</div>'+
       '<div class="podium-wager">Wagered: <span class="pw-pill r'+rank+'">'+fmtShort(p.wagered)+'</span></div>'+
       '<div class="podium-prize">'+_getPrizeLabel(idx)+'</div>'+
       '<div class="podium-flip-hint">tap for stats ⟳</div>'+
@@ -972,19 +1050,20 @@ function renderBoard(){
     tr.className='lb-row'
       +(rank<=3?' top'+rank:'')
       +(rank>3&&rank<=10?' top-10':'')
-      +(rank>3&&rank<=5?' top-5':'');
+      +(rank>3&&rank<=5?' top-5':'')
+      +(rank>20?' lb-more':'');
 
     tr.dataset.idx=i;
 
     tr.innerHTML=`
       <td><span class="lb-rank">#${rank}</span>${rankChgHtml}</td>
-      <td><div class="lb-userwrap"><div class="lb-avatar">${(p.initial||p.user.charAt(0)).toUpperCase()}</div><span class="lb-user">${maskUser(p.user)}</span>${heatHtml}</div></td>
+      <td><div class="lb-userwrap"><div class="lb-avatar">${(p.initial||p.user.charAt(0)).toUpperCase()}</div><span class="lb-user">${maskUser(p.user,p.initial)}</span>${heatHtml}</div></td>
       <td><div class="lb-wagered"><span class="lb-wagered-num" data-target="${p.wagered}">$0</span><div class="lb-bar"><div class="lb-bar-fill" data-pct="${(p.wagered/max*100).toFixed(1)}"></div></div></div></td>
       <td><span class="lb-prize">${prizeLabel}</span></td>`;
 
     // Expandable detail row
     const exp=document.createElement('tr');
-    exp.className='lb-expand';
+    exp.className='lb-expand'+(rank>20?' lb-more':'');
     const nextCutoff=data[i+1]?data[i+1].wagered:0;
     const gapToNext=nextCutoff>0?p.wagered-nextCutoff:0;
     const gapAbove=i>0?data[i-1].wagered-p.wagered:0;
@@ -1012,6 +1091,8 @@ function renderBoard(){
     body.appendChild(exp);
   }
 
+  const tbl=document.querySelector('.lb-table'), allBtn=document.getElementById('lbAll');
+  if(allBtn) allBtn.hidden=data.length<=20;
   // ── Ticker + Cutoff ──
   buildTicker(data);
   buildCutoff(data);
@@ -1064,8 +1145,8 @@ async function _board(start,urls){
   for(const u of urls){ const rows=await _csvRows(u); if(rows.length && _sheetDate(rows[0]['start_date_utc'])===start) return rows; }
   return [];
 }
-function _toPlayers(rows){
-  return rows.slice(0,DISPLAY_ROWS).map((r,i)=>({
+function _toPlayers(rows,all){
+  return rows.slice(0,all?rows.length:DISPLAY_ROWS).map((r,i)=>({
     user: r['user_name']||('Player '+(i+1)),
     initial: r['initial']||'',
     wagered: parseFloat((r['wagered']||'0').replace(/[$,]/g,''))||0,
@@ -1080,23 +1161,29 @@ function _lbNotice(m){
 async function loadLiveSheet(){
   const w=_raceWindow(), rows=await _board(w.start,[SHEET_CSV]);
   if(w.start!==_raceWindow().start) return;
-  _liveCount=rows.length; _liveData=_toPlayers(rows); _liveMode=true;
+  _liveCount=rows.length; _liveData=_toPlayers(rows); _liveAll=_toPlayers(rows,true); _liveMode=true;
   if(_currentTab==='current') _showBoard();
 }
 
 async function loadPrevSheet(){
   const start=_prevStart(), rows=await _board(start,[SHEET_CSV_PREV,SHEET_CSV]);
   if(start!==_prevStart()) return;
-  _prevCount=rows.length; _prevData=_toPlayers(rows); _prevMode=true;
+  _prevCount=rows.length; _prevData=_toPlayers(rows); _prevAll=_toPlayers(rows,true); _prevMode=true;
   /* final once Stake has refreshed after the month closed (00:00 UTC on the 1st), so the last day is in */
   const closed=_nextMonth(start), upd=Date.parse((rows[0]||{})['updated']||'');
   _prevFinal=rows.length>0 && (upd ? upd>=closed : Date.now()>closed+54*36e5);
   if(_currentTab==='previous') _showBoard();
 }
 
+function _poolCards(){ /* also updates the value motion.js counts up to */
+  const pt=_prizeTable(), first=typeof pt[0]==='object'?pt[0].cash:pt[0];
+  [['lb-pool',pt===_LB_PRIZES_85?85000:75000],['lb-first',first]].forEach(function(x){ const e=document.getElementById(x[0]), t='$'+x[1].toLocaleString('en-US'); e.textContent=t; if(e.hasAttribute('data-jm-orig')) e.setAttribute('data-jm-orig',t); });
+}
 function _showBoard(){
   const prev=_currentTab==='previous', data=prev?_prevData:_liveData, n=prev?_prevCount:_liveCount;
   renderBoard(); updateCountdown();
+  _poolCards();
+  document.getElementById('frOut').innerHTML='';
   document.getElementById('lb-playercount').textContent=n?n+'+':'—';
   if(data && !data.length){
     const s=_raceWindow().start, fresh=Date.now()<s+4*864e5;
@@ -1203,6 +1290,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 renderBoard();
+_poolCards();
 loadLiveSheet();
 
 // ── SHOOTING STARS (hero + podium area only) ──
@@ -1383,7 +1471,7 @@ scheduleUTCMidnightRefresh();
   }
 })();
 </script>
-<script src="motion.js?v=12"></script>
+<script src="motion.js?v=13"></script>
 <style>
 /* ═════════ Leaderboard v3 · tabs, countdown, stat cards, rules, payouts ═════════ */
 /* sliding tab pill */
