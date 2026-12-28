@@ -137,6 +137,22 @@
 }
 
   </style>
+<style>
+/* big gold ticket */
+.tk{position:relative;z-index:1;max-width:940px;margin:1.3rem auto 0;display:grid;grid-template-columns:1fr 220px;color:#241800;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(252,194,0,.28))}
+.tk>*{background:linear-gradient(120deg,#ffe88f,#fcc200 45%,#e9a400);--h:18px}
+.tk-main{padding:2.4rem 2.6rem 2.1rem;text-align:left;border-radius:22px 0 0 22px;-webkit-mask:radial-gradient(circle var(--h) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--h) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--h) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--h) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk-stub{border:0;font:inherit;color:#241800;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;border-radius:0 22px 22px 0;background:linear-gradient(120deg,#f0ae00,#ffd33d)!important;-webkit-mask:radial-gradient(circle var(--h) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--h) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--h) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--h) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk-stub::before{content:"";position:absolute;left:-1px;top:26px;bottom:26px;border-left:3px dashed rgba(60,40,0,.45)}
+.tk-stub small{font-size:1rem}.tk-stub b{font:400 4.2rem/1 var(--font-display);letter-spacing:5px;margin-right:-5px}.tk-stub span{margin-top:.5rem;font:700 .9rem var(--font-head);background:#241800;color:#ffd84a;border-radius:9px;padding:.55rem 1.2rem}
+.fx-hero .tk h1{font-size:clamp(4rem,10.5vw,8.4rem);line-height:.86;letter-spacing:1px;color:#241800;margin:0}
+.fx-hero .tk h1 .jm-wi{background:none;color:#241800;-webkit-text-fill-color:#241800;animation:none}
+.fx-hero .tk .fx-lede{color:#3b2900!important;margin:.9rem 0 0!important;max-width:500px!important}.tk .fx-lede b{color:#241800}
+.tk-steps{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.tk-steps li{background:rgba(36,24,0,.12);border-radius:10px;padding:.5rem .9rem;font-size:.92rem;font-weight:500}
+.tk-steps b{font:400 1.45rem/1 var(--font-display);margin-right:.4rem;letter-spacing:.5px}
+@media (max-width:700px){.tk{grid-template-columns:1fr}.tk-main{padding:1.7rem 1.3rem 1.5rem;border-radius:20px 20px 0 0;-webkit-mask:none;mask:none;text-align:center}.fx-hero .tk h1{font-size:4.6rem}.fx-hero .tk .fx-lede{margin:.7rem auto 0!important;font-size:1rem!important}.tk-steps{justify-content:center;gap:.4rem}.tk-steps li{padding:.45rem .65rem;font-size:.82rem}.tk-stub{flex-direction:row;gap:1rem;padding:1rem;border-radius:0 0 20px 20px;-webkit-mask:none;mask:none}.tk-stub::before{left:20px;right:20px;top:-1px;bottom:auto;border-left:0;border-top:3px dashed rgba(60,40,0,.45)}.tk-stub b{font-size:2.5rem}.tk-stub span{margin:0}}
+</style>
 </head>
 <body class="pg-free100">
 <div id="jm-veil" aria-hidden="true"></div>
@@ -172,11 +188,13 @@
 
 <div class="page-hero fx-hero">
   <div class="section-tag">New players only</div>
-  <h1>FREE $100</h1>
-  <p class="fx-lede">Sign up to Stake with code <b>JAKE</b> and unlock your <b>$100</b> first sign-up bonus</p>
-  <div class="fx-tiles">
-    <div class="fx-tile"><b>$100</b><span>Sign-up bonus*</span></div>
-    <div class="fx-tile"><b>$20</b><span>Minimum deposit</span></div>
+  <div class="tk">
+    <div class="tk-main">
+      <h1>FREE $100</h1>
+      <p class="fx-lede">Sign up to Stake with code <b>JAKE</b> and unlock your $100* first sign-up bonus</p>
+      <ol class="tk-steps"><li><b>$20</b>deposit</li><li><b>$500</b>weighted wager</li><li><b>$100</b>is yours</li></ol>
+    </div>
+    <button type="button" class="tk-stub" onclick="tkCopy(this)" aria-label="Copy code JAKE"><small>Code</small><b>JAKE</b><span>Copy</span></button>
   </div>
   <p class="fx-hint fx-disclaimer"><b>*</b> Maximum claimable is halved if we provide your account.</p>
   <div class="fx-btns">
@@ -264,6 +282,7 @@
   <div class="footer-bottom">© 2026 JakeRewards — All rights reserved.</div>
 </footer>
 <script>
+function tkCopy(b){try{navigator.clipboard.writeText("JAKE")}catch(e){}var c=b.querySelector("span");c.textContent="Copied";setTimeout(function(){c.textContent="Copy"},1600)}
 function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.classList.toggle('open');var b=document.querySelector('.nav-hamburger');if(b){b.setAttribute('aria-expanded',o);b.textContent=o?'\u2715':'\u2630';}}
 </script>
 <!-- GA4 conversion event tracking -->
@@ -379,6 +398,6 @@ function fxCopy(btn){
 })();
 
 </script>
-<script src="motion.js?v=13"></script>
+<script src="motion.js?v=14"></script>
 </body>
 </html>

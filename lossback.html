@@ -156,6 +156,26 @@
 .lx-receipt svg{width:100%;height:100%;display:block;overflow:visible}
 .lr-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
+<style>
+/* two-column page top: text left, art right */
+.page-hero.ph2{display:grid;grid-template-columns:minmax(0,560px) minmax(0,470px);justify-content:center;align-items:center;gap:3.5rem;text-align:left;padding-top:120px}
+.ph2 .ph-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.ph2 p{margin-left:0;margin-right:0}.ph2 .pg-strip,.ph2 .pg-code{margin-left:0;margin-right:0}.ph2 .lx-btns{justify-content:flex-start}
+.ph-art{position:relative;z-index:1}
+@media (max-width:960px){.page-hero.ph2{grid-template-columns:minmax(0,560px);gap:1.6rem;text-align:center}.ph2 .ph-txt{align-items:center}.ph2 .lx-btns{justify-content:center}.ph2 .ph-art{justify-self:center}}
+.vault{width:min(380px,78vw);aspect-ratio:1;perspective:1500px;perspective-origin:12% 50%;margin:0 0 0 auto}.ph2 .ph-txt>p{max-width:430px}.ph2 .tg-note-c{margin-left:0}
+.v-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:14%;background:radial-gradient(circle at 50% 45%,#6b4a00 0,#2c1f02 48%,#0b0904 100%);border:12px solid #2a3446;box-shadow:inset 0 0 60px #000,0 0 0 4px #b58a10,0 0 80px -10px rgba(252,194,0,.6)}
+.v-in b{font:400 clamp(4rem,19vw,6.4rem)/1 var(--font-display);letter-spacing:1px;color:#ffd84a;text-shadow:0 0 34px rgba(252,194,0,.75);position:relative;z-index:1}
+.v-in span{font:600 1.08rem var(--font-body);color:#fff;position:relative;z-index:1}
+.v-in i{position:absolute;bottom:0;width:21%;height:19%;border-radius:7px 7px 0 0;background:repeating-linear-gradient(180deg,#ffe27a 0 4px,#c98d00 4px 9px);left:12%}
+.v-in i:nth-of-type(2){left:31%;height:15%}.v-in i:nth-of-type(3){left:46%;height:23%}.v-in i:nth-of-type(4){left:62%;height:14%}.v-in i:nth-of-type(5){left:76%;height:20%}
+.v-door{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:2% 50%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));animation:vOpen 1.7s cubic-bezier(.6,0,.2,1) 1.9s forwards}
+.v-wheel{transform-origin:200px 200px;animation:vSpin 1.3s cubic-bezier(.5,0,.2,1) .7s both}
+@keyframes vSpin{from{transform:rotate(0)}to{transform:rotate(300deg)}}
+@keyframes vOpen{to{transform:rotateY(-108deg)}}
+@media (max-width:960px){.vault{width:min(280px,68vw);margin:0 auto}.ph2 .tg-note-c{margin-left:auto}.lx-hero.ph2{padding-bottom:50px}.v-in b{font-size:4.2rem}}
+@media (prefers-reduced-motion:reduce){.v-door{animation:none;transform:rotateY(-108deg)}.v-wheel{animation:none}}
+</style>
 </head>
 <body class="pg-lossback">
 <div id="jm-veil" aria-hidden="true"></div>
@@ -189,13 +209,10 @@
   <a href="https://discord.com/invite/jakethedegen" target="_blank" rel="noopener" style="--i:7"><span>Contact (Discord)</span></a>
 </div>
 
-<div class="page-hero lx-hero">
+<div class="page-hero lx-hero ph2">
+  <div class="ph-txt">
   <div class="section-tag">Exclusive rewards</div>
   <h1>LOSSBACK</h1>
-  <div class="lx-stub" id="lxStub" role="img" aria-label="Up to 10% lossback every month">
-    <span class="lx-stub-pct" aria-hidden="true"><span class="lx-odo"><span class="lx-col lx-c1"><i>1</i><i>0</i></span><span class="lx-col lx-c2"><i>0</i><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i></span></span>%</span>
-    <span class="lx-stub-txt" aria-hidden="true"><small>Up to</small>lossback,<br>every month</span>
-  </div>
   <p>Get 5% to 10% lossback, claimable on the last day of every month!</p>
   <div class="lx-btns">
     <a href="https://discord.com/channels/1291278858125049877/1304974006478180372" target="_blank" rel="noopener" class="btn-primary">Apply for lossback</a>
@@ -203,6 +220,19 @@
   </div>
   <a class="tg-note tg-note-c" data-tg>Not a fan of Discord? <b>Message me on Telegram!</b></a>
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
+  </div>
+  <div class="ph-art vault" id="vault" role="img" aria-label="An opening vault: 5% to 10% lossback every month">
+    <div class="v-in" aria-hidden="true"><b>5–10%</b><span>back every month</span><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="v-door" viewBox="0 0 400 400" aria-hidden="true">
+      <defs><linearGradient id="vSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56657d"/><stop offset=".45" stop-color="#2a3446"/><stop offset="1" stop-color="#141b27"/></linearGradient>
+      <linearGradient id="vGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#fcc200"/><stop offset="1" stop-color="#8f6400"/></linearGradient>
+      <radialGradient id="vBolt" cx=".35" cy=".3"><stop offset="0" stop-color="#e8eef7"/><stop offset="1" stop-color="#5a6880"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="196" fill="url(#vSteel)" stroke="url(#vGold)" stroke-width="7"/>
+      <circle cx="372.0" cy="200.0" r="8" fill="url(#vBolt)"/><circle cx="349.0" cy="286.0" r="8" fill="url(#vBolt)"/><circle cx="286.0" cy="349.0" r="8" fill="url(#vBolt)"/><circle cx="200.0" cy="372.0" r="8" fill="url(#vBolt)"/><circle cx="114.0" cy="349.0" r="8" fill="url(#vBolt)"/><circle cx="51.0" cy="286.0" r="8" fill="url(#vBolt)"/><circle cx="28.0" cy="200.0" r="8" fill="url(#vBolt)"/><circle cx="51.0" cy="114.0" r="8" fill="url(#vBolt)"/><circle cx="114.0" cy="51.0" r="8" fill="url(#vBolt)"/><circle cx="200.0" cy="28.0" r="8" fill="url(#vBolt)"/><circle cx="286.0" cy="51.0" r="8" fill="url(#vBolt)"/><circle cx="349.0" cy="114.0" r="8" fill="url(#vBolt)"/>
+      <circle cx="200" cy="200" r="146" fill="none" stroke="#0c121b" stroke-width="5"/><circle cx="200" cy="200" r="140" fill="url(#vSteel)" stroke="#6d7f9a" stroke-width="1.5"/>
+      <g class="v-wheel"><circle cx="200" cy="200" r="66" fill="none" stroke="url(#vGold)" stroke-width="12"/><g transform="rotate(0 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><g transform="rotate(60 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><g transform="rotate(120 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><g transform="rotate(180 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><g transform="rotate(240 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><g transform="rotate(300 200 200)"><rect x="193" y="118" width="14" height="82" rx="7" fill="url(#vGold)"/><circle cx="200" cy="114" r="13" fill="url(#vGold)"/></g><circle cx="200" cy="200" r="26" fill="url(#vGold)"/><circle cx="200" cy="200" r="13" fill="#2a1d00"/></g>
+    </svg>
+  </div>
 </div>
 
 <main class="lx-wrap">
@@ -455,7 +485,7 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
 })();
 
 </script>
-<script src="motion.js?v=13"></script>
+<script src="motion.js?v=14"></script>
 <script>
 /* Payout Receipt: prints line by line, gets stamped, tears off, repeats */
 (function(){

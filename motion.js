@@ -140,6 +140,7 @@
       else{ c.classList.add('jm-hin'); c.style.setProperty('--jm-d', d + 's'); if(c.classList.contains('section-tag')) c.classList.add('jm-sweep'); }
       d += 0.12;
     });
+    var hh = ph.querySelector('h1'); if(hh) setTimeout(function(){ hh.classList.add('jm-in'); }, 30);
     au.setAttribute('data-jm-par', '0.35');
   });
 
