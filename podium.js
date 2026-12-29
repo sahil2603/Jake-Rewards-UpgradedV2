@@ -1,5 +1,5 @@
 /* Crystal podium. jmPodium(el, [{name,wagered,prize}, x3], {tap:true})
-   The island lights up, 3rd / 2nd / 1st are drawn upwards, rings spin down with the trophies, the diamond lands, confetti. Layers shift with the mouse for depth. */
+   The island lights up, 3rd / 2nd / 1st are drawn upwards, the trophies spin down and land on them, confetti. Layers shift with the mouse for depth. */
 function jmPodium(el, top, opt){
   opt = opt || {};
   if(el._pdStop) el._pdStop();
@@ -11,14 +11,13 @@ function jmPodium(el, top, opt){
   function place(i){ var p = top[i], k = K[i]; if(!p) return ''; var t = opt.tap ? 'button type="button"' : 'div';
     return '<div class="pd-l" data-z="'+[13,9,9][i]+'" style="z-index:'+[4,3,3][i]+'"><div class="pd-p '+k+'">'+
       '<div class="pd-bk" style="--m:url(pd-b-'+k+'.webp)"><img src="pd-b-'+k+'.webp" alt=""></div><i class="pd-star"></i>'+
-      '<div class="pd-ring"><img src="pd-r-'+k+'.webp" alt=""><div class="in"><img src="'+IMG[i]+'" alt=""></div></div>'+
+      '<div class="pd-tro"><img src="'+IMG[i]+'" alt=""></div>'+
       '<'+t+' class="pd-t" data-i="'+i+'" aria-label="'+P[i]+' place, '+short(p.wagered)+' wagered, wins '+money(p.prize)+'"><b></b><div class="pd-cash" data-v="'+p.prize+'">'+money(p.prize)+'</div><span>'+short(p.wagered)+' wagered</span></'+(opt.tap ? 'button' : 'div')+'></div></div>'; }
   el.className = 'pd';
   el.innerHTML = '<div class="pd-scene"><div class="pd-hov">'+
     '<div class="pd-l pd-isl" data-z="4"><img src="pd-base.webp" alt="" width="1672" height="941"></div>'+
     '<div class="pd-l" data-z="2"><i class="pd-beam l"></i><i class="pd-beam r"></i><i class="pd-rays"></i></div>'+
     place(1)+place(2)+place(0)+
-    '<div class="pd-l" data-z="20" style="z-index:5"><div class="pd-orb"><i></i></div><div class="pd-gem"><img src="pd-gem.webp" alt=""></div></div>'+
     '</div><canvas class="pd-cv" aria-hidden="true"></canvas></div>'+
     '<div class="pd-names">'+[1,0,2].map(function(i){ return top[i] ? '<div data-n="'+i+'"><b></b><span>'+short(top[i].wagered)+' wagered</span></div>' : '<div></div>'; }).join('')+'</div>'+
     (opt.tap ? '<p class="pd-info" aria-live="polite">Tap a player for the exact numbers</p>' : '');
@@ -50,7 +49,7 @@ function jmPodium(el, top, opt){
   var L = [].slice.call(el.querySelectorAll('.pd-l')), raf = 0;
   function move(e){ if(raf || !vis) return; raf = requestAnimationFrame(function(){ raf = 0; var r = el.getBoundingClientRect(), nx = Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(innerWidth/2))), ny = Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(innerHeight/2))); L.forEach(function(l){ var z = +l.dataset.z; l.style.transform = 'translate3d('+(-nx*z).toFixed(1)+'px,'+(-ny*z*.45).toFixed(1)+'px,0)'; }); }); }
   if(!RM && matchMedia('(pointer:fine)').matches) window.addEventListener('pointermove', move, {passive:true});
-  function play(){ on = true; init(); el.classList.add('on'); countUp(); tm.push(setTimeout(burst, 3500)); if(!RM) requestAnimationFrame(frame); }
+  function play(){ on = true; init(); el.classList.add('on'); countUp(); tm.push(setTimeout(burst, 3150)); if(!RM) requestAnimationFrame(frame); }
   var played = false, io = null;
   if(!('IntersectionObserver' in window)){ vis = true; el.classList.add('vis'); play(); }
   else{ io = new IntersectionObserver(function(es){ es.forEach(function(e){ vis = e.isIntersecting; el.classList.toggle('vis', vis); if(e.intersectionRatio > .3 && !played){ played = true; play(); } }); }, {threshold:[0,.31]}); io.observe(el); }
