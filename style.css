@@ -232,8 +232,8 @@ img{max-width:100%;}
 .stream-badge.b-gold svg{color:var(--gold);}
 .stream-badge.b-gold:hover{background:rgba(169,102,255,0.08);border-color:rgba(169,102,255,0.3);}
 .btn-shine{position:relative;overflow:hidden;}
-.btn-shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(115deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-18deg);animation:btnShine 3.2s ease-in-out infinite;}
-@keyframes btnShine{0%{left:-60%;}35%{left:130%;}100%{left:130%;}}
+.btn-shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(115deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-18deg);--bs:475%;animation:btnShine 3.2s ease-in-out infinite;}
+@keyframes btnShine{0%{translate:0;}35%,100%{translate:var(--bs,475%) 0;}} /* moves by translate, so no layout work */
 .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00ff88;animation:livePulse 1.4s infinite;}
 @keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,0.4)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(0,255,136,0)}}
 .stream-card{flex:1;min-width:280px;max-width:380px;}
@@ -490,7 +490,7 @@ img{max-width:100%;}
 .stream-footer-id .stream-platform{font-size:.72rem;color:var(--muted);}
 .stream-footer .stream-watch-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;background:#53FC18;color:#0a0d0e;font-family:var(--font-head);font-weight:800;font-size:.82rem;padding:.6rem 1.1rem;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s;box-shadow:0 0 24px rgba(83,252,24,0.18);}
 .stream-footer .stream-watch-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(83,252,24,0.35);}
-.stream-footer .stream-watch-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(115deg,transparent,rgba(255,255,255,0.6),transparent);transform:skewX(-18deg);animation:btnShine 3.6s ease-in-out infinite;}
+.stream-footer .stream-watch-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(115deg,transparent,rgba(255,255,255,0.6),transparent);transform:skewX(-18deg);--bs:543%;animation:btnShine 3.6s ease-in-out infinite;}
 
 
 /* ── MOBILE: hero stats band (drop dividers, clean 3-up) ──────────────── */
@@ -575,7 +575,6 @@ img{max-width:100%;}
     position:fixed;bottom:0;left:0;right:0;
     background:rgba(13,17,24,0.97);
     border-top:1px solid rgba(255,255,255,0.08);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     z-index:999;padding:6px 0 env(safe-area-inset-bottom,6px);
     justify-content:space-around;align-items:stretch;
   }
@@ -832,3 +831,9 @@ img{max-width:100%;}
 .footer-responsible .responsible-badge{display:flex;align-items:center;gap:.5rem;color:#c9a0ff!important;}
 .footer-responsible .responsible-badge svg{width:19px;height:19px;flex:none;}
 .footer-responsible a{color:#c9a0ff!important;}.footer-responsible a:hover{color:#fff!important;}
+
+/* small phones: links that can wrap, a bottom bar that always fits, comfortable tap areas */
+@media (max-width:440px){.tg-inline{white-space:normal}.asb-content{min-width:0!important}.asb-cta{box-sizing:border-box}}
+@media (max-width:900px){.tg-inline{padding-block:.55rem}.tg-note{padding-top:.35rem;padding-bottom:.35rem}.tg-note:not(.tg-note-c)::before{top:.5em}}
+@media (max-width:560px){.mbn-item{flex:1 1 auto;font-size:.61rem;letter-spacing:.2px;padding:6px 3px}}
+@media (max-width:365px){.mbn-item{font-size:.56rem;letter-spacing:0;padding:6px 1px}}

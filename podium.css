@@ -25,8 +25,9 @@
 .pd-bk::before{content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 18px 6px rgba(var(--c),1);opacity:0;z-index:2}
 .pd.on .pd-bk::before{animation:pdScan .85s cubic-bezier(.3,.7,.2,1) var(--d)}@keyframes pdScan{0%{bottom:0;opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
 /* shine that crosses the crystal now and then */
-.pd-bk::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) no-repeat -130% 0/60% 100%}
-.pd.on .pd-bk::after{animation:pdShine 6.5s ease-in-out calc(var(--d) + 2.2s) infinite}@keyframes pdShine{0%{background-position:-130% 0}26%,100%{background-position:280% 0}}
+.pd-sh{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%}
+.pd-sh u{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-110%)}
+.pd.on .pd-sh u{animation:pdShine 6.5s ease-in-out calc(var(--d) + 2.2s) infinite}@keyframes pdShine{0%{transform:translateX(-110%)}26%,100%{transform:translateX(180%)}}
 /* star of light at the foot of each block, breathing */
 .pd-star{position:absolute;width:15%;aspect-ratio:2.6;translate:-50% -50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(var(--c),.55) 30%,transparent);mix-blend-mode:screen}
 .g .pd-star{left:49.9%;top:60.6%;width:19%}.s .pd-star{left:30.4%;top:60.4%}.b .pd-star{left:69.4%;top:60.6%}

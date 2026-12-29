@@ -26,8 +26,8 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=28"/>
-  <link rel="stylesheet" href="motion.css?v=17"/>
+  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="motion.css?v=19"/>
   <style>
     .bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:1.5rem;max-width:1400px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .bonus-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset,0 10px 30px -18px rgba(0,0,0,0.7);}
@@ -301,9 +301,14 @@ function makeCoinRain(canvasId, palette){
     if(coins.length>=MAX_COINS)return;
     coins.push({x:Math.random()*W,y:-20,vy:0.25+Math.random()*0.55,vx:(Math.random()-.5)*0.4,rot:Math.random()*360,rotV:(Math.random()-.5)*4,sym:syms[(Math.random()*syms.length)|0],col:palette[(Math.random()*palette.length)|0],size:10+Math.random()*7,alpha:0.55+Math.random()*0.3});
   }
+  /* each symbol is drawn once into a small picture; writing text on every frame is slow on weak phones */
+  const pics={};
+  function pic(sym,col){const k=sym+col;if(pics[k])return pics[k];const p=document.createElement('canvas');p.width=p.height=64;const q=p.getContext('2d');q.font='bold 40px monospace';q.textAlign='center';q.textBaseline='middle';q.fillStyle=col;q.fillText(sym,32,32);return pics[k]=p;}
   let t=0, running=true, rafId=null;
-  function draw(){
+  let lt=0;
+  function draw(now){
     if(!running){rafId=null;return;}
+    if(now&&now-lt<14){rafId=requestAnimationFrame(draw);return;} lt=now||0;   // same speed on 120 Hz screens
     ctx.clearRect(0,0,W,H);
     if((++t%SPAWN_EVERY)===0)spawn();
     for(let i=coins.length-1;i>=0;i--){
@@ -314,11 +319,8 @@ function makeCoinRain(canvasId, palette){
       ctx.globalAlpha=c.alpha*(1-c.y/H*0.5);
       ctx.translate(c.x,c.y);
       ctx.rotate(c.rot*0.01745329);
-      ctx.font='bold '+c.size+'px monospace';
-      ctx.fillStyle=c.col+'0.85)';
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.fillText(c.sym,0,0);   // no shadowBlur — the single biggest perf win
+      const z=c.size*1.6;
+      ctx.drawImage(pic(c.sym,c.col+'0.85)'),-z/2,-z/2,z,z);
       ctx.restore();
     }
     rafId=requestAnimationFrame(draw);
@@ -439,6 +441,6 @@ watchCard('.bonus-card:not(.giveaway):not(.deposit-match)','help-coins',['rgba(1
   }
 })();
 </script>
-<script src="motion.js?v=15"></script>
+<script src="motion.js?v=18"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ function jmPodium(el, top, opt){
   var K = ['g','s','b'], IMG = ['art-trophy.webp','art-trophy-silver.webp','art-trophy-bronze.webp'], P = ['1st','2nd','3rd'];
   function place(i){ var p = top[i], k = K[i]; if(!p) return ''; var t = opt.tap ? 'button type="button"' : 'div';
     return '<div class="pd-l" data-z="'+[13,9,9][i]+'" style="z-index:'+[4,3,3][i]+'"><div class="pd-p '+k+'">'+
-      '<div class="pd-bk" style="--m:url(pd-b-'+k+'.webp)"><img src="pd-b-'+k+'.webp" alt=""></div><i class="pd-star"></i>'+
+      '<div class="pd-bk" style="--m:url(pd-b-'+k+'.webp)"><img src="pd-b-'+k+'.webp" alt=""><i class="pd-sh"><u></u></i></div><i class="pd-star"></i>'+
       '<div class="pd-tro"><img src="'+IMG[i]+'" alt=""></div>'+
       '<'+t+' class="pd-t" data-i="'+i+'" aria-label="'+P[i]+' place, '+short(p.wagered)+' wagered, wins '+money(p.prize)+'"><b></b><div class="pd-cash" data-v="'+p.prize+'">'+money(p.prize)+'</div><span>'+short(p.wagered)+' wagered</span></'+(opt.tap ? 'button' : 'div')+'></div></div>'; }
   el.className = 'pd';
@@ -31,15 +31,19 @@ function jmPodium(el, top, opt){
   /* sparks rising off the island + twinkling stars, and one confetti burst */
   var cv = el.querySelector('canvas'), x = cv.getContext('2d'), tm = [], dead = false, vis = false, on = false, S = [], Q = [], W, H, d, last = 0, burstAt = 0;
   function size(){ d = Math.min(devicePixelRatio||1,1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; }
+  /* one ready-made glowing dot per colour instead of drawing two circles per spark on every frame */
+  var D = {}; function dot(c){ if(D[c]) return D[c]; var p = document.createElement('canvas'); p.width = p.height = 48; var q = p.getContext('2d'); q.fillStyle = 'rgba('+c+',.25)'; q.beginPath(); q.arc(24,24,24,0,7); q.fill(); q.fillStyle = 'rgba('+c+',1)'; q.beginPath(); q.arc(24,24,7.5,0,7); q.fill(); return D[c] = p; }
   function spark(any){ var k = Math.random(), c = k < .33 ? ['255,196,70',.42,.58] : k < .66 ? ['205,185,255',.22,.39] : ['255,150,105',.61,.78]; if(Math.random() < .3) c = ['170,110,255',.2,.8]; return {x:(c[1]+Math.random()*(c[2]-c[1]))*W, y:(any?.15+Math.random()*.48:.62)*H, v:.25+Math.random()*.7, a:Math.random()*6.28, r:.7+Math.random()*1.7, l:any?Math.random():1, c:c[0]}; }
   var T = []; 
   function init(){ size(); S = []; for(var i = 0; i < (W < 800 ? 26 : 54); i++) S.push(spark(true)); T = []; for(i = 0; i < 16; i++) T.push({x:(Math.random()<.5?.08+Math.random()*.2:.72+Math.random()*.2)*W,y:(.05+Math.random()*.5)*H,p:Math.random()*6.28,s:3+Math.random()*7}); }
   function burst(){ if(RM || dead) return; var C = ['#FCC200','#FFE9A0','#B06BFF','#D9B8FF','#ffffff'], n = W < 800 ? 70 : 130; burstAt = performance.now();
     for(var i=0;i<n;i++){ var a = Math.random()*6.283, v = 3+Math.random()*9; Q.push({x:W/2,y:H*.22,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,w:4+Math.random()*5,h:7+Math.random()*7,r:a,vr:(Math.random()-.5)*.3,f:a,c:C[i%5]}); } }
+  var fc = 0;
   function frame(t){ if(dead) return; requestAnimationFrame(frame); if(!vis || !on || document.hidden){ last = t; return; } var k = Math.min(2.5,Math.max(0,(t-last)/16.7)); last = t;
-    if(cv.clientWidth !== W) init();
+    if(!(fc = (fc+1)%40) && cv.clientWidth !== W) init(); /* measuring every frame made weak phones stutter */
     x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H); x.globalCompositeOperation = 'lighter';
-    for(var i=0;i<S.length;i++){ var p = S[i]; p.y -= p.v*k; p.x += Math.sin(t/900+p.a)*.25*k; p.l -= .0032*k; if(p.l <= 0){ S[i] = spark(false); continue; } var al = Math.sin(Math.min(1,p.l)*3.14)*(.55+.45*Math.sin(t/160+p.a)); x.fillStyle = 'rgba('+p.c+','+Math.max(0,al*.25).toFixed(3)+')'; x.beginPath(); x.arc(p.x,p.y,p.r*3.2,0,7); x.fill(); x.fillStyle = 'rgba('+p.c+','+Math.max(0,al).toFixed(3)+')'; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); }
+    for(var i=0;i<S.length;i++){ var p = S[i]; p.y -= p.v*k; p.x += Math.sin(t/900+p.a)*.25*k; p.l -= .0032*k; if(p.l <= 0){ S[i] = spark(false); continue; } var al = Math.sin(Math.min(1,p.l)*3.14)*(.55+.45*Math.sin(t/160+p.a)); var z = p.r*6.4; x.globalAlpha = Math.max(0,al); x.drawImage(dot(p.c),p.x-z/2,p.y-z/2,z,z); }
+    x.globalAlpha = 1;
     T.forEach(function(s){ var b = Math.pow(Math.max(0,Math.sin(t/1100+s.p)),6); if(b < .02) return; x.strokeStyle = 'rgba(235,220,255,'+(b*.9).toFixed(3)+')'; x.lineWidth = 1; var z = s.s*b; x.beginPath(); x.moveTo(s.x-z,s.y); x.lineTo(s.x+z,s.y); x.moveTo(s.x,s.y-z); x.lineTo(s.x,s.y+z); x.stroke(); });
     x.globalCompositeOperation = 'source-over';
     if(Q.length){ var age = t-burstAt; x.globalAlpha = age > 2600 ? Math.max(0,1-(age-2600)/900) : 1; Q.forEach(function(p){ p.vx *= Math.pow(.97,k); p.vy = Math.min(2.8,p.vy+.24*k); p.x += p.vx*k; p.y += p.vy*k; p.r += p.vr*k; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.scale(1,Math.cos(age/150+p.f)); x.fillStyle = p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); }); x.globalAlpha = 1; if(age > 3500) Q = []; }

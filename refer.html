@@ -26,8 +26,8 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=28"/>
-  <link rel="stylesheet" href="motion.css?v=17"/>
+  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="motion.css?v=19"/>
   <style>
     .refer-wrap{max-width:1000px;margin:0 auto;padding:2rem 2.5rem 6rem;}
 
@@ -540,8 +540,8 @@
 @keyframes hsRing{0%{transform:scale(.55);opacity:0}30%{opacity:1}100%{transform:scale(1.08);opacity:0}}
 .hs-o{position:absolute;left:50%;top:50%;width:0;height:0;animation:hsOrb 15s linear infinite}.hs-o.o2{animation-delay:-5s}.hs-o.o3{animation-delay:-10s}
 .hs-o img{position:absolute;width:86px;left:-43px;top:-43px;max-width:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.6))}.hs-o.o3 img{width:74px}
-@keyframes hsOrb{from{transform:rotate(0) translateX(min(190px,37vw)) rotate(0)}to{transform:rotate(360deg) translateX(min(190px,37vw)) rotate(-360deg)}}
-@media (max-width:960px){.hs{width:min(320px,80vw);margin:0 auto}.hs-o img{width:62px;left:-31px;top:-31px}.hs-o.o3 img{width:54px}}
+@keyframes hsOrb{from{transform:rotate(0) translateX(var(--or,min(190px,37vw))) rotate(0)}to{transform:rotate(360deg) translateX(var(--or,min(190px,37vw))) rotate(-360deg)}}
+@media (max-width:960px){.hs{width:min(320px,80vw);margin:1.4rem auto 0;--or:min(150px,34vw)}.hs-o img{width:62px;left:-31px;top:-31px}.hs-o.o3 img{width:54px}}
 /* the referral journey */
 .rj{position:relative;height:440px;margin:0 0 1rem;border-radius:22px;overflow:hidden;background:radial-gradient(70% 90% at 80% 0,rgba(130,70,255,.26),transparent),linear-gradient(180deg,#15102a,#0c0a16);border:1px solid rgba(176,107,255,.35)}
 .rj svg#rjS{position:absolute;inset:0;width:100%;height:100%}
@@ -591,6 +591,7 @@
 .ac-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}.ac-b>div{overflow:hidden;visibility:hidden;transition:visibility .38s}.open .ac-b{grid-template-rows:1fr}.open .ac-b>div{visibility:visible}
 .ac-b p{margin:0;padding:0 1.5rem 1.4rem 4.55rem;color:#c9bfdc;font-size:1.04rem;line-height:1.6;max-width:75ch}
 @media (max-width:800px){.rc-two,.rc-gets{grid-template-columns:1fr}.rc-sum{grid-template-columns:1fr;gap:.2rem;padding:1.1rem 1.3rem}.rc-sum>i{padding-left:30px;font-size:1.8rem}.rc-sum img{width:68px;height:68px}.rc-sum .tot{justify-content:flex-start}.rc-card{padding:1.5rem;min-height:0}.rc-a{min-height:350px}.rc-a img{width:190px;height:190px}.rc-live{left:1.5rem;bottom:1.5rem}.rc-gets img{width:88px;height:88px}.rc-gets div{padding:.8rem 1.1rem}.ac button{padding:1rem 1.1rem;font-size:1.03rem}.ac-b p{padding:0 1.1rem 1.2rem 4.35rem}}
+.rc-live{z-index:2}@media (max-width:400px){.rc-live{left:1.2rem;bottom:1.2rem;font-size:.86rem;padding:.55rem .8rem}.rc-a img{width:150px!important;height:auto!important}}
 </style>
 </head>
 <body>
@@ -888,12 +889,12 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
 (function(){
   var R=document.getElementById('rj'); if(!R) return;
   var svg=document.getElementById('rjS'), bg=svg.querySelector('.rj-bg'), fg=svg.querySelector('.rj-fg'), F=document.getElementById('rjF'), T=document.getElementById('rjT'), Wl=document.getElementById('rjW');
-  var S=[].slice.call(R.querySelectorAll('.rj-stop')), PAY=[0,0,500,1500], AT, len, W, H, RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var S=[].slice.call(R.querySelectorAll('.rj-stop')), PAY=[0,0,500,1500], AT, PT, len, W, H, RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function lay(){
     W=R.clientWidth; H=R.clientHeight; var P = W<700 ? [[.24,.15],[.70,.36],[.28,.60],[.70,.82]] : [[.12,.66],[.37,.74],[.63,.52],[.86,.30]];
     P=P.map(function(p){ return [p[0]*W,p[1]*H]; }); var d='M'+P[0];
     for(var i=1;i<4;i++){ var a=P[i-1], b=P[i]; d += W<700 ? 'C'+a[0]+' '+(a[1]+(b[1]-a[1])*.75)+' '+b[0]+' '+(b[1]-(b[1]-a[1])*.75)+' '+b[0]+' '+b[1] : 'C'+(a[0]+(b[0]-a[0])*.5)+' '+a[1]+' '+(a[0]+(b[0]-a[0])*.5)+' '+b[1]+' '+b[0]+' '+b[1]; }
-    bg.setAttribute('d',d); fg.setAttribute('d',d); len=fg.getTotalLength(); fg.style.strokeDasharray=len;
+    bg.setAttribute('d',d); fg.setAttribute('d',d); len=fg.getTotalLength(); fg.style.strokeDasharray=len; PT=[]; lastL=-1; for(var n=0;n<=len+4;n+=4){ var q0=fg.getPointAtLength(Math.min(len,n)); PT.push({x:q0.x,y:q0.y}); } /* read the path once, not on every frame */
     AT=P.map(function(p,i){ if(!i) return 0; var best=0,bd=1e9; for(var l=0;l<=len;l+=4){ var q=fg.getPointAtLength(l), z=Math.hypot(q.x-p[0],q.y-p[1]); if(z<bd){ bd=z; best=l; } } return best; });
     S.forEach(function(s,i){ s.style.left=P[i][0]+'px'; s.style.top=P[i][1]+'px'; });
   }
@@ -909,18 +910,18 @@ function toggleMobile(){document.getElementById('mobile-nav').classList.toggle('
     if(i===1) coins(q.x,q.y-60,q.x,q.y,5);
     if(PAY[i]) coins(q.x,q.y-40,Wl.offsetLeft+Wl.offsetWidth/2,Wl.offsetTop+Wl.offsetHeight/2,i===3?16:8,function(){ if(run!==me) return; count(total+PAY[i]); Wl.classList.remove('got'); void Wl.offsetWidth; Wl.classList.add('got'); }); }
   var me=0, raf=0, on=false;
-  function play(){ var id=++me, i=0, t0=0, phase=0, from=0; S.forEach(function(s){ s.classList.remove('on','pop'); }); total=shown=0; T.textContent='$0'; fg.style.strokeDashoffset=len; F.style.opacity=0;
+  function play(){ var id=++me, i=0, t0=0, phase=0, from=0; S.forEach(function(s){ s.classList.remove('on','pop'); }); total=shown=0; T.textContent='$0'; lastL=-1; fg.style.strokeDashoffset=len; F.style.opacity=0;
     stop(0);
     (function go(t){ if(id!==me) return; if(!t0) t0=t; var e=t-t0, MOVE=1050, HOLD=[700,900,1300,3600];
       if(phase===0){ F.style.opacity=Math.min(1,e/300); put(AT[i]); if(e>HOLD[i]){ if(i===3){ play(); return; } phase=1; t0=t; from=AT[i]; i++; } }
       else{ var k=Math.min(1,e/MOVE), z=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; put(from+(AT[i]-from)*z); if(k>=1){ stop(i); phase=0; t0=t; } }
       raf=requestAnimationFrame(go); })(0); }
-  function put(l){ var q=fg.getPointAtLength(l); F.style.transform='translate('+q.x+'px,'+q.y+'px)'; fg.style.strokeDashoffset=len-l; }
+  var lastL=-1; function put(l){ if(l===lastL) return; lastL=l; var j=Math.min(PT.length-1,l/4), a=PT[j|0], b=PT[Math.min(PT.length-1,(j|0)+1)], z=j-(j|0), q={x:a.x+(b.x-a.x)*z,y:a.y+(b.y-a.y)*z}; F.style.transform='translate('+q.x+'px,'+q.y+'px)'; fg.style.strokeDashoffset=len-l; }
   new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!on){ on=true; play(); } else if(!v&&on){ on=false; me++; [].forEach.call(R.querySelectorAll('.rj-coin'),function(c){ c.remove(); }); } },{threshold:.3}).observe(R);
   var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(R.clientWidth!==W){ lay(); if(on) play(); } },200); });
 })();
 </script>
-<script src="motion.js?v=15"></script>
+<script src="motion.js?v=18"></script>
 <script>
 document.querySelectorAll('.ac button').forEach(function(b){ b.addEventListener('click',function(){ var it=b.parentNode, was=it.classList.contains('open'); document.querySelectorAll('.ac-i').forEach(function(x){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); }); if(!was){ it.classList.add('open'); b.setAttribute('aria-expanded','true'); } }); });
 </script>

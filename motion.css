@@ -19,7 +19,8 @@ html.lenis{scroll-behavior:auto!important}
 
 /* ---- page veil: soft fade between pages ---- */
 #jm-veil{position:fixed;inset:0;z-index:10000;pointer-events:none;background:#080b10;display:grid;place-items:center;animation:jmVeilOut .55s var(--jm-ease) .08s forwards}
-#jm-veil::after{content:"";width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#a966ff,transparent);background-size:200% 100%;animation:jmVeilBar .9s ease-in-out infinite;opacity:.9}
+#jm-veil::after{content:"";width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#a966ff,transparent);background-size:200% 100%;animation:jmVeilBar .9s ease-in-out 1;opacity:.9}
+html.jm-leaving #jm-veil::after{animation:jmVeilBar .9s ease-in-out infinite}
 html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 @keyframes jmVeilOut{to{opacity:0;visibility:hidden}}
 @keyframes jmVeilIn{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}
@@ -254,3 +255,12 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 /* keep the closing CTA off the screen edges on tablets */
 .pg-start{max-width:min(1100px,calc(100% - 2rem))}
 @media (max-width:480px){.pg-strip{gap:.3rem;padding:.8rem .6rem}.pg-stat span{font-size:.72rem;letter-spacing:-.2px}}
+
+/* ---- small phones: nothing may stick out, tiny labels a little bigger ---- */
+@media (max-width:370px){.pg-strip{gap:.2rem;padding:.8rem .5rem}.pg-stat{flex:1;min-width:0}.pg-stat span{white-space:normal;text-wrap:balance;text-align:center;line-height:1.2}}
+@media (max-width:560px){.tier-card .tier-name{font-size:.72rem!important;letter-spacing:1px!important}}
+/* weak devices (set by motion.js): background drift stands still */
+.jm-lite .lb-sky i{animation:none;will-change:auto}.jm-lite .lb-sky b{animation:none;will-change:auto;opacity:.6}
+.jm-lite .jm-dust i,.jm-lite .jm-aurora *{animation-play-state:paused!important}
+.jm-lite #star-canvas{display:none}
+.jm-lite .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,11,16,.96)}

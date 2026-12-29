@@ -4,12 +4,11 @@
   var hero = document.querySelector('.hero'), box = document.querySelector('.hero .hero-content'); if(!hero || !box) return;
   var RM = matchMedia('(prefers-reduced-motion:reduce)').matches, small = innerWidth < 760;
   var el = document.createElement('div'); el.className = 'rl'; el.setAttribute('aria-hidden','true');
-  var m = small ? '-m' : '';
-  el.innerHTML = '<div class="rl-p"><div class="rl-hub"></div><img class="rl-bowl" src="wheel-bowl'+m+'.webp" alt=""><img class="rl-rot" src="wheel-rotor'+m+'.webp" alt=""><div class="rl-lit"></div></div><i class="rl-ball"></i><div class="rl-sh"></div>';
+  el.innerHTML = '<div class="rl-p"><div class="rl-hub"></div>'+(small ? '' : '<img class="rl-bowl" src="wheel-bowl'+(devicePixelRatio > 1.4 ? '-x' : '')+'.webp" alt="">')+'<img class="rl-rot" src="wheel-rotor'+(small && devicePixelRatio < 1.6 ? '-m' : '')+'.webp" alt=""><div class="rl-lit"></div></div><i class="rl-ball"></i><div class="rl-sh"></div>';
   hero.insertBefore(el, hero.firstChild); hero.classList.add('rlt');
   var plane = el.querySelector('.rl-p'), rot = el.querySelector('.rl-rot'), ball = el.querySelector('.rl-ball'), u = 80, cy = 400, W = 0, th = 0.81, navH = 78;
   function size(){
-    W = hero.clientWidth; var H = hero.clientHeight - navH, tall = W < 760 || W/H < 1.15;
+    W = hero.clientWidth; var H = hero.clientHeight - navH, tall = W < 760 || W/(innerHeight - navH) < 1.15 || innerHeight < 500; /* from the window, never from the hero itself, so it cannot flip back and forth */
     hero.classList.toggle('rl-tall', tall);
     if(!tall){ u = Math.min(W/17.15, H/8.85); th = .81; hero.style.setProperty('--u', u.toFixed(2)+'px'); hero.style.setProperty('--un', u.toFixed(1)); }
     var r = box.getBoundingClientRect(), h = hero.getBoundingClientRect(); cy = r.top - h.top + r.height/2;
@@ -33,7 +32,7 @@
   }
   function frame(t){ requestAnimationFrame(frame); if(!vis || document.hidden){ last = 0; return; } if(!last) last = t; var dt = Math.min(.05,(t-last)/1000); last = t; step(dt); }
   size(); addEventListener('resize', size); addEventListener('load', size); if(document.fonts && document.fonts.ready) document.fonts.ready.then(size); setTimeout(size,1200);
-  if(window.ResizeObserver) new ResizeObserver(size).observe(box);
+  var rq = 0; if(window.ResizeObserver) new ResizeObserver(function(){ if(!rq) rq = requestAnimationFrame(function(){ rq = 0; size(); }); }).observe(box);
   if(RM){ b.m = 'ride'; b.r = 6.74; b.fr = b.off = .31 + 9*P; b.t = 1; step(0); }
   else { if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(hero); requestAnimationFrame(frame); }
   Promise.all([].map.call(el.querySelectorAll('img'), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; })).then(function(){ el.classList.add('on'); });

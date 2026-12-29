@@ -26,9 +26,9 @@
   <meta name="twitter:image" content="https://jakerewards.com/og-image.png?v=21"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=28"/>
-  <link rel="stylesheet" href="motion.css?v=17"/>
-  <link rel="stylesheet" href="podium.css?v=9"/>
+  <link rel="stylesheet" href="style.css?v=30"/>
+  <link rel="stylesheet" href="motion.css?v=19"/>
+  <link rel="stylesheet" href="podium.css?v=10"/>
   <style>
     .lb-wrap{max-width:900px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .lb-tabs{display:flex;gap:.5rem;margin-bottom:2rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.4rem;width:fit-content;}
@@ -617,7 +617,7 @@
 .fr{position:relative;z-index:1;margin:0 0 1.8rem;padding:1.3rem 1.4rem;border-radius:16px;background:linear-gradient(120deg,rgba(0,212,255,.10),rgba(13,17,24,.9) 55%);border:1px solid rgba(0,212,255,.32);display:grid;grid-template-columns:1fr minmax(280px,380px);gap:1rem 1.6rem;align-items:center}
 .fr-txt b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.7rem;letter-spacing:1px;line-height:1.1;color:#fff}
 .fr-txt span{font-size:.9rem;color:var(--text2)}
-.fr-row{display:flex;gap:.5rem}
+.fr>*{min-width:0}.fr-row{display:flex;gap:.5rem}@media (max-width:420px){.fr{grid-template-columns:minmax(0,1fr)!important;padding:1.2rem 1.1rem}.fr-row button{padding:0 1.1rem}}
 .fr-row input{flex:1;min-width:0;font:500 1rem var(--font-body);color:#fff;background:#0a0e14;border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:.8rem 1rem}
 .fr-row input::placeholder{color:#8b9bb0}
 .fr-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -810,7 +810,7 @@
   <div class="footer-bottom">© 2026 JakeRewards — All rights reserved.</div>
 </footer>
 
-<script src="podium.js?v=7"></script>
+<script src="podium.js?v=9"></script>
 <script>
 const SHEET_CSV = 'data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
 const SHEET_CSV_PREV = 'data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
@@ -1278,7 +1278,9 @@ loadLiveSheet();
   }
 
   let frame=0;
-  function draw(){
+  let lt=0;
+  function draw(now){
+    if(document.hidden||(now&&now-lt<14)){ requestAnimationFrame(draw); return; } lt=now||0; /* same speed on 120 Hz screens */
     ctx.clearRect(0,0,W,H);
     frame++;
     // Spawn 1 star every ~80 frames
@@ -1424,7 +1426,7 @@ scheduleUTCMidnightRefresh();
   }
 })();
 </script>
-<script src="motion.js?v=15"></script>
+<script src="motion.js?v=18"></script>
 <style>
 /* ═════════ Leaderboard v3 · tabs, countdown, stat cards, rules, payouts ═════════ */
 /* sliding tab pill */
@@ -1451,7 +1453,7 @@ scheduleUTCMidnightRefresh();
 .jm-cd-seg b.tick{animation:v3Flip .55s cubic-bezier(.2,1.2,.4,1)!important}
 @keyframes v3Flip{0%{transform:rotateX(-90deg);opacity:.2}60%{transform:rotateX(12deg);opacity:1}100%{transform:rotateX(0)}}
 .jm-cd-seg.sec{border-color:rgba(169,102,255,.4)}
-.jm-cd-seg.sec::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--sp,0) * 1%);background:linear-gradient(90deg,#a966ff,#e6d0ff);box-shadow:0 0 8px #a966ff;transition:width .95s linear}
+.jm-cd-seg.sec::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(calc(var(--sp,0) / 100));background:linear-gradient(90deg,#a966ff,#e6d0ff);box-shadow:0 0 8px #a966ff;transition:transform .95s linear}
 .countdown-bar:hover .jm-cd-seg{border-color:rgba(169,102,255,.45);box-shadow:0 0 18px -6px rgba(169,102,255,.6)}
 .cd-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(30px);opacity:.5;z-index:0}
 .cd-orb.o1{width:180px;height:120px;left:12%;top:-50px;background:rgba(169,102,255,.22);animation:v3Drift 9s ease-in-out infinite}

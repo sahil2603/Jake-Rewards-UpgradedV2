@@ -284,12 +284,13 @@
       }
     }
     if(bands.length && bands[0].w){
-      var br = bands.wrap.getBoundingClientRect();
-      if(br.bottom > -40 && br.top < vh + 40){
+      if(bands.on === undefined){ bands.on = true; if('IntersectionObserver' in window) new IntersectionObserver(function(e){ bands.on = e[0].isIntersecting; }, { rootMargin: '40px' }).observe(bands.wrap); }
+      var fr = Math.min(3, (t - (bands.t || t)) / 16.7) || 0; bands.t = t; /* same speed on 60 and 120 Hz screens */
+      if(bands.on){
         var sp = 0.6 + Math.min(Math.abs(vel) * 0.3, 12);
         skew += ((Math.max(-7, Math.min(7, -vel * 0.3))) - skew) * 0.12;
         bands.forEach(function(b){
-          b.x += sp * b.dir;
+          b.x += sp * b.dir * fr;
           if(b.x <= -b.w) b.x += b.w; if(b.x > 0) b.x -= b.w;
           b.el.style.transform = 'translate3d(' + b.x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
         });
@@ -350,6 +351,62 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
   window.addEventListener('load', arm);
+})();
+
+/* ── Performance 2: looping animations only run while they can be seen ──
+   Checks every loop on the page (also ones outside the sections above) and pauses those out of view. */
+(function(){
+  if(!document.getAnimations || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var held = typeof WeakSet === 'function' ? new WeakSet() : null, q = 0; if(!held) return;
+  function sweep(){
+    q = 0; if(document.hidden) return; var vh = innerHeight, seen = new Map();
+    document.getAnimations().forEach(function(a){
+      var ef = a.effect, el = ef && ef.target; if(!el || !a.animationName) return;
+      if(ef.getTiming().iterations !== Infinity) return;
+      var on = seen.get(el); if(on === undefined){ var r = el.getBoundingClientRect(); on = r.bottom > -260 && r.top < vh + 260; seen.set(el, on); }
+      if(!on && a.playState === 'running'){ a.pause(); held.add(a); }
+      else if(on && held.has(a)){ held.delete(a); a.play(); }
+    });
+  }
+  function ask(){ if(!q) q = setTimeout(sweep, 160); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', function(){ setTimeout(sweep, 1500); }); setInterval(function(){ if(!document.hidden) ask(); }, 3000);
+})();
+
+/* ── Weak devices only: if the page stays under about 34 frames a second, the slow background drift
+   (galaxy, dust, soft light) stands still. Everything stays on screen; all other motion carries on. ── */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = 0, t0 = 0, low = 0, tries = 0;
+  function f(t){
+    if(document.hidden){ t0 = 0; return requestAnimationFrame(f); }
+    if(!t0 || t - t0 > 4000){ t0 = t; n = 0; }
+    n++;
+    if(t - t0 >= 1500){ low = n / (t - t0) * 1000 < 34 ? low + 1 : 0; tries++; t0 = 0; if(low >= 2){ document.documentElement.classList.add('jm-lite'); return; } if(tries > 60) return; }
+    requestAnimationFrame(f);
+  }
+  addEventListener('load', function(){ setTimeout(function(){ requestAnimationFrame(f); }, 2500); });
+})();
+
+/* ── Safety net: a very quick flick on a slow phone can jump past a block before it is told to appear.
+   Shortly after each scroll, everything at or above the bottom of the screen is shown. ── */
+(function(){
+  var SEL = '.jm-rv:not(.jm-in),.jm-split:not(.jm-in)', OWN = '.rh-card,.reward-card,.social-card,.how-step,.faq-item,.hub-card,.tier-card,.bonus-card,.refer-hero-card', q = 0;
+  function show(){
+    q = 0; var b = innerHeight * 0.92;
+    document.querySelectorAll(SEL).forEach(function(e){ if(e.getBoundingClientRect().top < b){ e.classList.add('jm-in'); var h = e.querySelector('.jm-split'); if(h) h.classList.add('jm-in'); if(e.classList.contains('jm-rv')) setTimeout(function(){ e.classList.remove('jm-rv', 'jm-rv-l', 'jm-rv-r', 'jm-in'); }, 1500); } });
+    document.querySelectorAll(OWN).forEach(function(e){ if(e.getBoundingClientRect().top < b){ var c = e.classList.contains('rh-card') ? 'rh-in' : 'visible'; if(!e.classList.contains(c)) e.classList.add(c); } });
+  }
+  addEventListener('scroll', function(){ clearTimeout(q); q = setTimeout(show, 220); }, { passive: true });
+})();
+
+/* ── Copy code: browsers inside apps (Discord, Telegram, Instagram) often block copying. Then use the old way, which they allow. ── */
+(function(){
+  function old(t){ return new Promise(function(ok){ var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); try{ document.execCommand('copy'); }catch(e){} a.remove(); ok(); }); }
+  try{
+    var c = navigator.clipboard;
+    if(c && c.writeText){ var w = c.writeText.bind(c); c.writeText = function(t){ return w(t).catch(function(){ return old(t); }); }; }
+    else Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: old } });
+  }catch(e){}
 })();
 
 /* Telegram: every [data-tg] link (footer note + icon) opens Jake's Telegram */
