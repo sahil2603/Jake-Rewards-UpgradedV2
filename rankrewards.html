@@ -200,18 +200,6 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
 @media (prefers-reduced-motion:reduce){.ladder li{animation:none;opacity:1}}
 </style>
 <style>
-/* the ranks light up and pay one by one, bottom to top */
-.ladder li{transition:filter .4s}
-.ladder.play li{filter:brightness(.5) saturate(.55)}.ladder.play li.hit{filter:none}
-.ladder li.now img{animation:ldPop .7s cubic-bezier(.2,1.8,.4,1)}.ladder li.now b{animation:ldAmt .7s cubic-bezier(.2,1.8,.4,1)}
-.ladder li b{transform-origin:0 50%}
-.ladder li::before{content:"";position:absolute;left:33px;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #fff;opacity:0}
-.ladder li.now::before{animation:ldRing .8s ease-out}
-@keyframes ldPop{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-12deg)}100%{transform:none}}
-@keyframes ldAmt{35%{transform:scale(1.35);color:#fff}}
-@keyframes ldRing{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-#ldFx{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);pointer-events:none;z-index:2}
-@media (max-width:560px){.ladder li::before{left:30px}}
 /* reward cards: flip in one after another, then a light runs along the ranks */
 .tiers-grid{perspective:1400px}
 .tiers-grid .tier-card{transform:rotateX(-58deg) translateY(60px) scale(.9);transform-origin:50% 0;transition:opacity .5s,transform .85s cubic-bezier(.2,1.35,.4,1),border-color .3s,box-shadow .3s!important}
@@ -222,7 +210,7 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
 @keyframes rkWave{0%,18%,100%{filter:none}8%{filter:brightness(1.55)}}
 .tiers-grid .tier-card:hover{transform:translateY(-8px) scale(1.04)!important}
 .tiers-grid .tier-card:hover .rk-ic{animation-duration:2.4s;animation-delay:0s}
-@media (prefers-reduced-motion:reduce){.tiers-grid .tier-card{transform:none!important;animation:none!important}.tiers-grid .rk-ic,.ladder li *{animation:none!important}#ldFx{display:none}}
+@media (prefers-reduced-motion:reduce){.tiers-grid .tier-card{transform:none!important;animation:none!important}.tiers-grid .rk-ic,.ladder li *{animation:none!important}}
 </style>
 <style>
 
@@ -292,7 +280,6 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
   <div class="ph-art ladder">
     <video id="ldV" muted playsinline preload="auto" poster="ladder-0.webp" width="660" height="990"><source src="ladder.mp4" type="video/mp4"></video><img class="ld-still" src="ladder-end.webp" alt="" width="1020" height="1530">
     <ol aria-label="Rank-up rewards from Bronze to Obsidian"><li class="bronze" style="--n:0"><img src="rank-bronze.webp?v=1" alt="" width="66" height="66"><span>Bronze<b>$25</b></span></li><li class="silver" style="--n:1"><img src="rank-silver.webp?v=1" alt="" width="66" height="66"><span>Silver<b>$50</b></span></li><li class="gold" style="--n:2"><img src="rank-gold.webp?v=1" alt="" width="66" height="66"><span>Gold<b>$100</b></span></li><li class="plat" style="--n:3"><img src="rank-plat.webp?v=1" alt="" width="66" height="66"><span>Platinum<b>$200 – $5,750</b></span></li><li class="diamond" style="--n:4"><img src="rank-diamond.webp?v=1" alt="" width="66" height="66"><span>Diamond<b>$11,500 – $184,000</b></span></li><li class="obsidian" style="--n:5"><img src="rank-obsidian.webp?v=1" alt="" width="66" height="66"><span>Obsidian<b>$450,000</b></span></li></ol>
-    <canvas id="ldFx" aria-hidden="true"></canvas>
   </div>
 </div>
 
@@ -522,29 +509,6 @@ document.querySelectorAll('.tier-card').forEach(el=>clearDelay.observe(el,{attri
 </script>
 <script>
 document.querySelectorAll('.tiers-grid .tier-card').forEach(function(c,i){ c.style.setProperty('--i',i); });
-(function(){
-  var L=document.querySelector('.ladder'), cv=document.getElementById('ldFx'); if(!L||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var li=[].slice.call(L.querySelectorAll('li')), x=cv.getContext('2d'), COL=['#e79a5c','#dfe7f2','#ffd23f','#59e0ee','#8fd2ff','#c084ff'], P=[], vis=false, t0=0, idx=-1, W,H,d, last=0;
-  function size(){ d=Math.min(devicePixelRatio||1,1.5); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*d; cv.height=H*d; }
-  size(); addEventListener('resize',size);
-  var cvw=function(){ return parseFloat(getComputedStyle(L).getPropertyValue('--w'))||410; }, BW=cvw(); addEventListener('resize',function(){ BW=cvw(); });
-  function spark(X,Y,n,c,v){ for(var i=0;i<n;i++){ var a=Math.random()*6.283,s=v*(.3+Math.random()); P.push({x:X+40,y:Y+40,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:c,r:1.5+Math.random()*2.5}); } }
-  function hit(i){ li.forEach(function(e,k){ e.classList.toggle('now',k===i); if(k<=i) e.classList.add('hit'); }); var X=li[i].offsetLeft; spark(X,li[i].offsetTop-BW*.07,i===5?70:22,COL[i],i===5?7:4); }
-  var STEP=620, START=500, END=5200;
-  function frame(t){
-    requestAnimationFrame(frame); if(!vis||document.hidden||!L.classList.contains('ready')){ last=0; return; }
-    if(!last){ last=t; } var dt=Math.min(40,t-last); last=t; t0+=dt; var k=dt/16.7, T=t0-1700;
-    if(T>0){
-      L.classList.add('play'); var u=T%(START+STEP*6+END), n=Math.min(5,Math.floor((u-START)/STEP));
-      if(u<30&&idx!==-1){ idx=-1; li.forEach(function(e){ e.classList.remove('hit','now'); }); }
-      if(n>idx){ idx++; hit(idx); }
-    }
-    x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H); x.globalCompositeOperation='lighter';
-    for(var i=P.length-1;i>=0;i--){ var p=P[i]; p.x+=p.vx*k; p.y+=p.vy*k; p.vx*=.96; p.vy=p.vy*.96+.04*k; p.l-=.022*k; if(p.l<=0){ P.splice(i,1); continue; } x.globalAlpha=p.l; x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,p.r*p.l+.4,0,6.283); x.fill(); }
-    x.globalAlpha=1;
-  }
-  new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(L); requestAnimationFrame(frame);
-})();
 </script>
 <script src="motion.js?v=15"></script>
 <script>
