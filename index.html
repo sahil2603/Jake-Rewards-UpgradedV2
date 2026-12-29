@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
   <link rel="stylesheet" href="style.css?v=30"/>
-  <link rel="stylesheet" href="motion.css?v=19"/>
+  <link rel="stylesheet" href="motion.css?v=20"/>
   <link rel="stylesheet" href="podium.css?v=10"/>
 <style>
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -324,6 +324,14 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
+<script>/* page transition: the old page closed into a roulette wheel, this one opens out of it (see motion.css / motion.js) */
+(function(d,w){var r=d.documentElement.classList,v=d.getElementById('jm-veil'),T;
+w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.18*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0018*D);c.setProperty('--h1',.0136*D);c.setProperty('--p',.15*D+'px');if(!v.firstChild)v.innerHTML='<b></b><u><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u><i></i>';},
+open:function(){r.remove('jm-close','jm-shut');r.add('jm-w','jm-open');clearTimeout(T);T=setTimeout(function(){r.add('jm-vd');r.remove('jm-w','jm-open');},480);},
+close:function(){w.jmWheel.build();clearTimeout(T);r.remove('jm-vd','jm-open');r.add('jm-w','jm-close');}};
+try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
+if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=function(){if(!o){o=1;requestAnimationFrame(function(){requestAnimationFrame(w.jmWheel.open);});setTimeout(function(){if(r.contains('jm-shut'))w.jmWheel.open();},200);}};d.addEventListener('DOMContentLoaded',go);setTimeout(go,700);}}catch(e){}
+})(document,window);</script>
 <!-- Scroll progress bar -->
 <div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#ac84ff,var(--accent));z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(169,102,255,0.6);pointer-events:none;"></div>
 
@@ -1236,6 +1244,6 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
 <script>window.JM_STORM=true;</script>
 <script src="roulette.js?v=3"></script>
 <script src="newyear.js?v=2"></script>
-<script src="motion.js?v=18"></script>
+<script src="motion.js?v=19"></script>
 </body>
 </html>

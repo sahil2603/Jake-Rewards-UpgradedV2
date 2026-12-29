@@ -4,7 +4,7 @@
 /* =====================================================================
    JakeRewards motion layer (site-wide) — see motion.css
    1. Smooth scrolling (Lenis, inlined above; mouse wheel only, phones keep native scroll)
-   2. Soft fade between pages
+   2. Roulette wheel between pages (soft fade on weak devices)
    3. Scroll reveals + word-by-word heading reveals
    4. Nav tightens on scroll, hides going down, returns going up
    5. Desktop only: card tilt + magnetic buttons (no cursor glow)
@@ -46,6 +46,11 @@
   /* ---------- 2. page transitions ---------- */
   var veil = document.getElementById('jm-veil');
   if(veil && !RM){
+    /* the wheel picture is fetched quietly once the page is done; until it is ready (or on weak devices) the simple fade is used */
+    var wheelPic = null, leaving = 0, W = window.jmWheel;
+    var lite = function(){ try{ return root.classList.contains('jm-lite') || sessionStorage.getItem('jmLite') === '1'; }catch(e){ return true; } };
+    var getPic = function(){ setTimeout(function(){ if(lite()) return; wheelPic = new Image(); wheelPic.src = 'wheel-rotor-m.webp'; }, 600); };
+    if(document.readyState === 'complete') getPic(); else window.addEventListener('load', getPic);
     document.addEventListener('click', function(e){
       if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
@@ -56,10 +61,15 @@
       if(url.origin !== location.origin) return;
       if(url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
-      root.classList.add('jm-leaving');
-      setTimeout(function(){ location.href = url.href; }, 280);
+      if(leaving) return; leaving = 1;
+      var wheel = W && !lite() && wheelPic && wheelPic.complete && wheelPic.naturalWidth;
+      if(wheel){ try{ sessionStorage.setItem('jmTr', Date.now()); }catch(err){ wheel = false; } }
+      if(wheel) W.close(); else { root.classList.remove('jm-vd'); root.classList.add('jm-leaving'); }
+      setTimeout(function(){ location.href = url.href; }, wheel ? 370 : 280);
+      setTimeout(back, 9000); /* the page never came (download, lost connection): give this one back */
     });
-    window.addEventListener('pageshow', function(e){ if(e.persisted) root.classList.remove('jm-leaving'); });
+    var back = function(){ if(!leaving) return; leaving = 0; root.classList.remove('jm-leaving'); try{ sessionStorage.removeItem('jmTr'); }catch(e){} if(root.classList.contains('jm-close')) W.open(); };
+    window.addEventListener('pageshow', function(e){ if(e.persisted) back(); });
   }
 
   /* entrance animations step aside once finished, so the site's own looping animations resume */
@@ -381,7 +391,7 @@
     if(document.hidden){ t0 = 0; return requestAnimationFrame(f); }
     if(!t0 || t - t0 > 4000){ t0 = t; n = 0; }
     n++;
-    if(t - t0 >= 1500){ low = n / (t - t0) * 1000 < 34 ? low + 1 : 0; tries++; t0 = 0; if(low >= 2){ document.documentElement.classList.add('jm-lite'); return; } if(tries > 60) return; }
+    if(t - t0 >= 1500){ low = n / (t - t0) * 1000 < 34 ? low + 1 : 0; tries++; t0 = 0; if(low >= 2){ document.documentElement.classList.add('jm-lite'); try{ sessionStorage.setItem('jmLite', '1'); }catch(e){} return; } if(tries > 60) return; }
     requestAnimationFrame(f);
   }
   addEventListener('load', function(){ setTimeout(function(){ requestAnimationFrame(f); }, 2500); });

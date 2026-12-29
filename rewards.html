@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=30"/>
-  <link rel="stylesheet" href="motion.css?v=19"/>
+  <link rel="stylesheet" href="motion.css?v=20"/>
   <style>
     .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem;max-width:1040px;margin:0 auto;padding:2rem 2.5rem 6rem;}
     .hub-card{position:relative;overflow:hidden;background:linear-gradient(165deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012) 60%);border:1px solid var(--border);border-radius:20px;padding:2.6rem 2rem 2.2rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s;opacity:0;transform:translateY(22px);}
@@ -174,6 +174,14 @@
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
+<script>/* page transition: the old page closed into a roulette wheel, this one opens out of it (see motion.css / motion.js) */
+(function(d,w){var r=d.documentElement.classList,v=d.getElementById('jm-veil'),T;
+w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.18*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0018*D);c.setProperty('--h1',.0136*D);c.setProperty('--p',.15*D+'px');if(!v.firstChild)v.innerHTML='<b></b><u><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u><i></i>';},
+open:function(){r.remove('jm-close','jm-shut');r.add('jm-w','jm-open');clearTimeout(T);T=setTimeout(function(){r.add('jm-vd');r.remove('jm-w','jm-open');},480);},
+close:function(){w.jmWheel.build();clearTimeout(T);r.remove('jm-vd','jm-open');r.add('jm-w','jm-close');}};
+try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
+if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=function(){if(!o){o=1;requestAnimationFrame(function(){requestAnimationFrame(w.jmWheel.open);});setTimeout(function(){if(r.contains('jm-shut'))w.jmWheel.open();},200);}};d.addEventListener('DOMContentLoaded',go);setTimeout(go,700);}}catch(e){}
+})(document,window);</script>
 <div id="scroll-bar"></div>
 <nav class="nav">
   <a href="index.html" class="nav-logo">
@@ -455,7 +463,7 @@ function rhCopy(btn){
   cards.forEach(function(c){ io.observe(c); });
 })();
 </script>
-<script src="motion.js?v=18"></script>
+<script src="motion.js?v=19"></script>
 <script>
 /* Rewards Hub scenes: rank carousel + gift that bursts open. Both stop when off screen. */
 (function(){
