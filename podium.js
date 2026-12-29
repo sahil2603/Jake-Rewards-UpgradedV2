@@ -15,7 +15,7 @@ function jmPodium(el, top, opt){
       '<'+t+' class="pd-t" data-i="'+i+'" aria-label="'+P[i]+' place, '+short(p.wagered)+' wagered, wins '+money(p.prize)+'"><b></b><div class="pd-cash" data-v="'+p.prize+'">'+money(p.prize)+'</div><span>'+short(p.wagered)+' wagered</span></'+(opt.tap ? 'button' : 'div')+'></div></div>'; }
   el.className = 'pd';
   el.innerHTML = '<div class="pd-scene"><div class="pd-hov">'+
-    '<div class="pd-l pd-isl" data-z="4"><img src="pd-base.webp" alt="" width="1672" height="941"></div>'+
+    '<div class="pd-l pd-isl" data-z="4"><img src="'+(opt&&opt.free?'pd-isle.webp':'pd-base.webp')+'" alt="" width="1672" height="941"></div>'+
     '<div class="pd-l" data-z="2"><i class="pd-beam l"></i><i class="pd-beam r"></i><i class="pd-rays"></i></div>'+
     place(1)+place(2)+place(0)+
     '</div><canvas class="pd-cv" aria-hidden="true"></canvas></div>'+

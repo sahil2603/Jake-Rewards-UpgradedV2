@@ -632,6 +632,15 @@
 @media(max-width:700px){.fr{grid-template-columns:1fr;padding:1.1rem}.fr-card{grid-template-columns:auto 1fr auto}.fr-tip{grid-column:1/-1}.fr-row input{font-size:16px}}
 </style>
 <style>#lb-podium{min-height:0!important;display:block}.lb-podium-wrap{min-height:720px;margin:0 0 1.6rem!important}@media(max-width:640px){.lb-podium-wrap{min-height:415px;margin-bottom:.6rem!important}}</style>
+<style>
+/* ===== galaxy behind the whole page; it drifts slowly as you scroll ===== */
+.lb-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#06030f;pointer-events:none}
+.lb-sky i{position:absolute;inset:-4% -3%;background:url(galaxy.webp) 50% 50%/cover;animation:lbSky 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes lbSky{from{transform:translate(-1.4%,-1.6%)}to{transform:translate(1.4%,1.6%)}}
+.lb-table-wrap{background:rgba(9,6,20,.86);border-radius:16px}
+@media (max-width:700px) and (orientation:portrait){.lb-sky i{background-image:url(galaxy-m.webp)}}
+@media (prefers-reduced-motion:reduce){.lb-sky i{animation:none}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -655,7 +664,7 @@
   <a href="https://discord.com/invite/jakethedegen" target="_blank" class="nav-cta" aria-label="Discord"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.444.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.249.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.369a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
   <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Open menu" aria-controls="mobile-nav">☰</button>
 </nav>
-<div class="lb-beam"></div><div class="lb-beam-2"></div>
+<div class="lb-sky" aria-hidden="true"><i></i></div>
 <div class="mobile-nav" id="mobile-nav">
   <a href="index.html" style="--i:0"><span>Home</span></a>
   <a href="leaderboard.html" class="active" aria-current="page" style="--i:1"><span>Leaderboard</span></a>
@@ -798,7 +807,7 @@
   <div class="footer-bottom">© 2026 JakeRewards — All rights reserved.</div>
 </footer>
 
-<script src="podium.js?v=4"></script>
+<script src="podium.js?v=5"></script>
 <script>
 const SHEET_CSV = 'data/leaderboard-current.csv'+'?t='+Math.floor(Date.now()/18e5);
 const SHEET_CSV_PREV = 'data/leaderboard-previous.csv'+'?t='+Math.floor(Date.now()/18e5);
@@ -968,7 +977,7 @@ function renderBoard(){
   // ── Podium ──
   const podium=document.getElementById('lb-podium');
   const _pt=_prizeTable();
-  jmPodium(podium,data.slice(0,3).map((p,i)=>({name:maskUser(p.user,p.initial),wagered:p.wagered,prize:typeof _pt[i]==='object'?_pt[i].cash:_pt[i]})),{tap:true});
+  jmPodium(podium,data.slice(0,3).map((p,i)=>({name:maskUser(p.user,p.initial),wagered:p.wagered,prize:typeof _pt[i]==='object'?_pt[i].cash:_pt[i]})),{tap:true,free:true});
 
   // ── Table ──
   const body=document.getElementById('lb-body');

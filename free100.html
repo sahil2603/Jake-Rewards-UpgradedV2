@@ -82,24 +82,44 @@
 
 /* unlock path */
 .fx-h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:2px;color:#fff;margin:0 0 1.2rem}
-.fx-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:.8rem;overflow-x:clip}
-.fx-steps::before{content:"";position:absolute;left:23px;top:30px;bottom:30px;width:2px;background:rgba(255,255,255,.08)}
-.fx-steps::after{content:"";position:absolute;left:23px;top:30px;width:2px;height:var(--fxp,0%);max-height:calc(100% - 60px);background:linear-gradient(180deg,var(--gold),#1ed98a);box-shadow:0 0 12px rgba(169,102,255,.6);transition:height .7s cubic-bezier(.6,0,.2,1)}
-.fx-step{position:relative;display:grid;grid-template-columns:48px 1fr;gap:1rem;align-items:start;padding:1rem 1.1rem 1rem .1rem;border-radius:16px;transition:background .4s}
-.fx-step i{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:400 1.4rem/1 var(--font-display);font-style:normal;color:var(--text2);background:var(--card2);border:1px solid rgba(255,255,255,.12);transition:background .4s,color .4s,box-shadow .4s,border-color .4s}
-.fx-step h3{margin:.2rem 0 .25rem;font-family:var(--font-head);font-weight:800;font-size:1.02rem;color:#fff}
-.fx-step p{margin:0;font-size:.88rem;line-height:1.5;color:var(--text2)}
-.fx-step p b{color:var(--gold)}
-.fx-step.lit{background:rgba(169,102,255,.045)}
-.fx-step.lit i{background:var(--gold);color:#000;border-color:var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 24px -4px rgba(169,102,255,.8)}
-.fx-step[data-s="3"].lit i{background:#1ed98a;border-color:#1ed98a;box-shadow:0 0 0 5px var(--bg),0 0 24px -4px rgba(30,217,138,.9)}
-.fx-meter{display:flex;align-items:center;gap:.8rem;margin-top:.7rem}
-.fx-bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
-.fx-bar s{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9a59ff,var(--gold),#d3b0ff);box-shadow:0 0 12px rgba(169,102,255,.6)}
-.fx-meter span{flex:none;min-width:92px;text-align:right;font-size:.8rem;color:var(--muted)}
-.fx-meter b{font-family:var(--font-display);font-weight:400;font-size:1.15rem;letter-spacing:1px;color:#fff}
-.fx-unlocked{position:absolute;right:1rem;top:50%;translate:0 -50%;padding:.45rem .8rem;border-radius:8px;font:400 1.15rem/1 var(--font-display);letter-spacing:1.5px;color:#062915;background:#1ed98a;rotate:-6deg;opacity:0;scale:1.6;pointer-events:none;box-shadow:0 10px 30px -10px rgba(30,217,138,.9)}
-.fx-step.lit .fx-unlocked{animation:fxStamp .5s cubic-bezier(.2,1.6,.4,1) .35s forwards}
+.fx-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fx-step{position:relative;display:grid;grid-template-columns:92px 1fr auto;gap:1.2rem;align-items:center;min-height:116px;padding:12px 1.5rem 12px 12px;border-radius:20px;background:linear-gradient(100deg,#1a1230,#10121c 62%);border:1px solid rgba(169,102,255,.16);opacity:.5;transition:opacity .5s,border-color .5s,background .5s}
+.fx-step.lit{opacity:1;border-color:rgba(169,102,255,.42)}
+/* picture tile; a lit link runs down to the next one */
+.fx-pic{position:relative;width:92px;height:92px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#5a2fa0,#24133f 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.fx-pic>img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.fx-pic>img.fx-face{width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:none}
+.fx-step.lit .fx-pic{animation:fxPop .6s cubic-bezier(.2,1.7,.4,1)}@keyframes fxPop{40%{scale:1.13}}
+.fx-step:not(:last-child)::after{content:"";position:absolute;z-index:1;left:56px;top:calc(100% - 13px);width:4px;height:0;border-radius:4px;background:linear-gradient(#a966ff,#d9bcff);box-shadow:0 0 12px #a966ff;transition:height .35s}
+.fx-step.done:not(:last-child)::after{height:40px}
+.fx-pic i{position:absolute;z-index:2;left:-7px;top:-7px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:400 1.15rem/1 var(--font-display);font-style:normal;color:#12051f;background:#c9a0ff;box-shadow:0 0 0 4px #0c0d16}
+.fx-step h3{margin:0 0 .3rem;font-family:var(--font-head);font-weight:700;font-size:1.12rem;line-height:1.25;color:#fff}
+.fx-step p{margin:0;font-size:.93rem;line-height:1.5;color:#b9c4d6}
+.fx-step p b{color:#c9a0ff}
+/* right-hand value */
+.fx-val{min-width:104px;text-align:right;font:400 2.7rem/1 var(--font-display);letter-spacing:.5px;color:#fff;white-space:nowrap}
+.fx-type{display:inline-block;color:#c9a0ff;letter-spacing:4px;overflow:hidden;width:0;vertical-align:bottom;border-right:3px solid #c9a0ff}
+.fx-step.lit .fx-type{animation:fxType .7s steps(4) .25s forwards,fxCaret .8s steps(1) 6}@keyframes fxType{to{width:5.1rem}}@keyframes fxCaret{50%{border-color:transparent}}
+.fx-step.done .fx-type{border-color:transparent}
+/* progress runs along the bottom of the card */
+.fx-bar{position:absolute;left:118px;right:1.5rem;bottom:13px;height:6px;border-radius:6px;background:rgba(255,255,255,.09)}
+.fx-bar s{position:relative;display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#7a35e0,#d3b0ff)}
+.fx-bar s::after{content:"";position:absolute;right:-6px;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px #a966ff}
+.fx-step.has-bar{padding-bottom:12px}.fx-step.has-bar .fx-tx{padding-bottom:16px}.fx-step.has-bar .fx-val{padding-bottom:14px}
+/* little slot machine */
+.fx-slot{display:flex;gap:3px;padding:6px 5px;border-radius:10px;background:linear-gradient(#ffd97a,#b9761a);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+.fx-slot span{width:21px;height:42px;overflow:hidden;border-radius:4px;background:linear-gradient(#cfc4e4,#fff 40%,#fff 60%,#cfc4e4)}
+.fx-slot em{display:block;font:400 2rem/42px var(--font-display);font-style:normal;text-align:center;color:#d61f3c;translate:0 -336px}
+.fx-slot em::before{content:"7\A ♦\A J\A ♣\A 7\A ♥\A J\A ♠\A 7";white-space:pre}
+.fx-step.lit .fx-slot em{animation:fxReel 1.1s cubic-bezier(.2,.7,.2,1) both}.fx-step.lit .fx-slot span:nth-child(2) em{animation-duration:1.5s}.fx-step.lit .fx-slot span:nth-child(3) em{animation-duration:1.9s}
+@keyframes fxReel{from{translate:0 0}}
+/* the payout */
+.fx-step.win.lit{background:linear-gradient(100deg,#0e4a35,#0d1c1c 65%);border-color:rgba(30,217,138,.6);box-shadow:0 18px 50px -26px #1ed98a}
+.win .fx-pic{background:radial-gradient(circle at 50% 38%,#1c9a68,#0a3526 72%)}.win .fx-pic i{background:#4df0ab}
+.win .fx-val{color:#4df0ab;font-size:3.5rem;opacity:0}.win .fx-val small{display:block;font:600 .8rem/1 var(--font-body);letter-spacing:0;color:#c9f5e0;margin-top:.15rem}
+.win.lit .fx-val{animation:fxWin .6s cubic-bezier(.2,1.6,.4,1) .3s forwards}@keyframes fxWin{from{opacity:0;scale:1.8}to{opacity:1;scale:1}}
+.fx-cn{position:absolute;right:70px;top:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc93c 45%,#b8790f);opacity:0;pointer-events:none}
+.win.lit .fx-cn{animation:fxCn 1.1s cubic-bezier(.2,.7,.5,1) .45s}@keyframes fxCn{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) rotateY(720deg)}}
 
 /* the deny box */
 .fx-deny{position:relative;max-width:1100px;margin:1rem auto 3rem;padding:1.8rem 2rem;display:flex;gap:1.5rem;align-items:flex-start;border-radius:20px;background:repeating-linear-gradient(-45deg,rgba(255,80,80,.07) 0 14px,rgba(255,80,80,.02) 14px 28px),#160f12;border:1.5px solid rgba(255,96,96,.55);box-shadow:0 0 50px -25px rgba(255,80,80,.7)}
@@ -127,13 +147,18 @@
   .fx-v-amt{font-size:3.6rem}
   .fx-stamp{width:70px;height:70px}
   .fx-perf{margin:16px -1.5rem 1.1rem}
-  .fx-unlocked{position:static;translate:none;display:inline-block;margin-top:.7rem;grid-column:2;justify-self:start;scale:.5}
-  .fx-meter span{min-width:80px}
+  .fx-step{grid-template-columns:72px 1fr;gap:.35rem 1rem;padding:12px 14px 14px 12px}
+  .fx-pic{width:72px;height:72px;align-self:start}.fx-pic>img{width:68px;height:68px}.fx-slot{scale:.82}
+  .fx-step h3{font-size:1rem}.fx-step p{font-size:.88rem}
+  .fx-val,.win .fx-val{grid-column:2;text-align:left;font-size:2rem;min-width:0}.win .fx-val{font-size:2.6rem;transform-origin:0 50%}.win .fx-val small{display:inline;margin-left:.5rem}
+  .fx-type{height:2rem}@keyframes fxType{to{width:4.2rem}}
+  .fx-step.has-bar .fx-tx{padding-bottom:0}.fx-step.has-bar .fx-val{padding-bottom:16px}.fx-bar{left:100px;right:18px}
+  .fx-step:not(:last-child)::after{left:46px}.fx-step.done:not(:last-child)::after{top:92px;height:calc(100% - 64px)}
 }
 @media(prefers-reduced-motion:reduce){
   .fx-hero h1 .jm-wi,.fx-tile::before,.fx-foil{animation:none}
-  .fx-stamp,.fx-unlocked{opacity:1;scale:1;animation:none!important}
-  .fx-steps::after{transition:none}
+  .fx-stamp,.win .fx-val{opacity:1;scale:1;animation:none!important}
+  .fx-type{width:5.1rem;border:0;animation:none!important}.fx-step *{animation:none!important}
 }
 
   </style>
@@ -246,13 +271,10 @@
   <section class="fx-path" aria-labelledby="fxPT">
     <h2 id="fxPT" class="fx-h2 jr-rv">How to unlock it</h2>
     <ol class="fx-steps" id="fxSteps">
-      <li class="fx-step" data-s="0"><i>1</i><div><h3>Sign up with code JAKE</h3><p>Create a brand-new Stake account under code <b>JAKE</b>.</p></div></li>
-      <li class="fx-step" data-s="1"><i>2</i><div><h3>Deposit $20 or more</h3><p>Your first deposit needs to be at least $20.</p>
-        <div class="fx-meter" aria-hidden="true"><div class="fx-bar"><s data-max="20"></s></div><span><b data-v="dep">$0</b> / $20</span></div></div></li>
-      <li class="fx-step" data-s="2"><i>3</i><div><h3>Wager $500</h3><p>Hit $500 of weighted wager on the account.</p>
-        <div class="fx-meter" aria-hidden="true"><div class="fx-bar"><s data-max="500"></s></div><span><b data-v="wag">$0</b> / $500</span></div></div></li>
-      <li class="fx-step" data-s="3"><i>4</i><div><h3>Open a Discord ticket</h3><p>Create a ticket in the Discord and we'll check your account and send the $100.</p></div>
-        <div class="fx-unlocked" aria-hidden="true">$100 unlocked</div></li>
+      <li class="fx-step" data-s="0"><div class="fx-pic" aria-hidden="true"><img class="fx-face" src="logo.png" alt=""><i>1</i></div><div class="fx-tx"><h3>Sign up with code JAKE</h3><p>Create a brand-new Stake account under code <b>JAKE</b>.</p></div><div class="fx-val" aria-hidden="true"><span class="fx-type">JAKE</span></div></li>
+      <li class="fx-step has-bar" data-s="1"><div class="fx-pic" aria-hidden="true"><img src="art-cash.webp" alt=""><i>2</i></div><div class="fx-tx"><h3>Deposit $20 or more</h3><p>Your first deposit needs to be at least $20.</p></div><div class="fx-val" aria-hidden="true"><span class="fx-num">$0</span></div><div class="fx-bar" aria-hidden="true"><s data-max="20"></s></div></li>
+      <li class="fx-step has-bar" data-s="2"><div class="fx-pic" aria-hidden="true"><div class="fx-slot"><span><em></em></span><span><em></em></span><span><em></em></span></div><i>3</i></div><div class="fx-tx"><h3>Wager $500</h3><p>Hit $500 of weighted wager on the account.</p></div><div class="fx-val" aria-hidden="true"><span class="fx-num">$0</span></div><div class="fx-bar" aria-hidden="true"><s data-max="500"></s></div></li>
+      <li class="fx-step win" data-s="3"><div class="fx-pic" aria-hidden="true"><img src="art-gift.webp" alt=""><i>4</i></div><div class="fx-tx"><h3>Open a Discord ticket</h3><p>Create a ticket in the Discord and we'll check your account and send the $100.</p></div><div class="fx-val" aria-hidden="true">$100<small>unlocked</small></div><u class="fx-cn" style="--x:-90px;--y:-50px"></u><u class="fx-cn" style="--x:-50px;--y:-85px"></u><u class="fx-cn" style="--x:0px;--y:-95px"></u><u class="fx-cn" style="--x:45px;--y:-70px"></u><u class="fx-cn" style="--x:60px;--y:-25px"></u><u class="fx-cn" style="--x:-100px;--y:10px"></u><u class="fx-cn" style="--x:-60px;--y:60px"></u><u class="fx-cn" style="--x:20px;--y:65px"></u></li>
     </ol>
   </section>
 </main>
@@ -375,7 +397,7 @@ function fxCopy(btn){
 
   function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
   function fill(step, dur, done){
-    var bar = step.querySelector('.fx-bar s'), lab = step.querySelector('.fx-meter b');
+    var bar = step.querySelector('.fx-bar s'), lab = step.querySelector('.fx-num');
     if(!bar){ done && done(); return; }
     var max = +bar.getAttribute('data-max'), t0 = performance.now();
     (function f(t){
@@ -386,12 +408,11 @@ function fxCopy(btn){
   }
   function light(i){
     steps[i].classList.add('lit');
-    var p = steps.length > 1 ? (i / (steps.length - 1)) * 100 : 100;
-    list.style.setProperty('--fxp', p + '%');
+    if(i) steps[i-1].classList.add('done');
   }
   function finalState(){
-    steps.forEach(function(s){ s.classList.add('lit'); var b = s.querySelector('.fx-bar s'), l = s.querySelector('.fx-meter b'); if(b){ b.style.width = '100%'; l.textContent = money(+b.getAttribute('data-max')); } });
-    list.style.setProperty('--fxp', '100%');
+    steps.forEach(function(s){ s.classList.add('lit'); var b = s.querySelector('.fx-bar s'), l = s.querySelector('.fx-num'); if(b){ b.style.width = '100%'; l.textContent = money(+b.getAttribute('data-max')); } });
+    steps.forEach(function(s){ s.classList.add('done'); });
   }
   function play(){
     if(RM){ finalState(); return; }

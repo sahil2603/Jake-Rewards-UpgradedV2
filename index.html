@@ -257,6 +257,35 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 .lr:hover .wins-track{animation-play-state:paused!important}
 @media (max-width:640px){.lr{flex-direction:column;height:auto}.lr-tag{padding:.7rem 1.1rem;clip-path:none}.lr-tag span{display:flex;align-items:baseline;justify-content:space-between;flex:1}.lr-tag b{font-size:1.6rem}.lr .wins-track-wrap{margin:0;padding:.9rem 0;flex:none}.lr-p,.lr-f{padding:0 1.15rem;gap:.7rem;height:52px}.lr-p img{width:44px;height:44px}.lr-p strong,.lr-f b{font-size:1.6rem}.lr-p em{font-size:1.9rem;min-width:26px}}
 </style>
+<style>
+/* ===== Watch Jake live: big screen, light spilling onto the floor ===== */
+.wl{padding:5rem 2.5rem 5.5rem;background:#0a0b14;border:0}
+.wl::before{inset:0;width:auto;height:auto;border-radius:0;filter:none;background:radial-gradient(60% 80% at 74% 46%,rgba(120,60,220,.34),transparent 70%),radial-gradient(34% 40% at 74% 96%,rgba(83,252,24,.13),transparent 75%)}
+.wl::after{display:none}
+.wl .stream-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:3.6rem;max-width:1240px}
+.wl .stream-info,.wl .stream-card{min-width:0;max-width:none}
+.wl .stream-info h2{font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.95;letter-spacing:1.5px;margin:1rem 0;text-shadow:none}
+.wl .stream-info p{font-size:1.05rem;color:#c0cbdc;margin-bottom:1.6rem}
+.wl-perks{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.wl-perks li{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.8rem .4rem .9rem;border-radius:16px;text-align:center;font-weight:600;font-size:.88rem;line-height:1.25;color:#fff;background:linear-gradient(#241540,#12111f);border:1px solid rgba(169,102,255,.28)}
+.wl-perks img{width:58px;height:58px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:wlBob 4.5s ease-in-out infinite}
+.wl-perks li:nth-child(2) img{animation-delay:-1.5s}.wl-perks li:nth-child(3) img{animation-delay:-3s}@keyframes wlBob{50%{transform:translateY(-6px) rotate(4deg)}}
+.wl .stream-info .btn-primary{padding:1rem 2.2rem;font-size:1rem}
+/* the screen */
+.wl .stream-card{position:relative;border-radius:24px;padding:12px 12px 0;background:linear-gradient(160deg,#3a2460,#171226 45%,#1b2a1a);box-shadow:0 0 0 1px rgba(200,160,255,.28),0 40px 80px -30px #000}
+.wl .stream-card::before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:3px;background:conic-gradient(from var(--jm-a),#a966ff,#e3cbff 12%,#a966ff 25%,#53fc18 50%,#d4ffc4 58%,#53fc18 66%,#a966ff 88%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:jmSpinA 9s linear infinite;pointer-events:none}
+.wl-amb{position:absolute;inset:-30px;border-radius:60px;background:conic-gradient(from var(--jm-a),#7a35e0,#a966ff,#53fc18,#7a35e0);filter:blur(46px);opacity:.42;animation:jmSpinA 9s linear infinite}
+.wl .stream-frame{border:0;border-radius:14px;box-shadow:none}
+.wl .stream-frame-wrap .hm-ring{display:none}
+.wl .stream-footer{position:relative;z-index:2;margin:0;padding:.9rem .5rem 1rem;border:0;flex-wrap:nowrap}
+.wl .stream-avatar-sm{width:48px;height:48px}.wl .stream-footer-id .stream-name{font-size:1.05rem}.wl .stream-footer-id .stream-platform{font-size:.86rem;color:#b9c4d6}
+.wl .stream-footer .stream-watch-btn{flex:none;margin:0;padding:.75rem 1.25rem;font-size:.88rem;font-weight:700}
+/* light on the floor under the screen */
+.wl .stream-card::after{content:"";position:absolute;left:4%;right:4%;top:calc(100% + 14px);height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(169,102,255,.6),rgba(83,252,24,.16) 60%,transparent);filter:blur(8px)}
+@property --jm-a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes jmSpinA{to{--jm-a:360deg}}
+@media (max-width:900px){.wl{padding:3.6rem 1.1rem 4.4rem}.wl .stream-inner{grid-template-columns:minmax(0,1fr);gap:2.2rem}.wl .stream-card{padding:8px 8px 0}.wl-amb{inset:-12px;filter:blur(30px)}.wl .stream-info .btn-primary{width:100%;justify-content:center}.wl .stream-footer-id .stream-platform{font-size:.8rem;line-height:1.35}.wl .stream-footer .stream-watch-btn{padding:.7rem .9rem}}
+@media (prefers-reduced-motion:reduce){.wl *,.wl .stream-card::before{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -450,22 +479,22 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 </section>
 
 <!-- LIVE STREAM -->
-<section class="stream-section">
+<section class="stream-section wl">
   <div class="stream-inner">
     <div class="stream-info">
       <div class="tag-kick">Stream</div>
       <h2>WATCH JAKE LIVE</h2>
       <p>Join Jake's live streams for real-time giveaways, challenges, bonus hunts and leaderboard hype. Active viewers get extra rewards.</p>
-      <div class="stream-badges">
-        <div class="stream-badge b-green"><span class="live-dot"></span> Live giveaways</div>
-        <div class="stream-badge b-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Bonus drops</div>
-        <div class="stream-badge b-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg> Community events</div>
-      </div>
+      <ul class="wl-perks">
+        <li><img src="art-gift.webp" alt="" width="58" height="58" loading="lazy">Live giveaways</li>
+        <li><img src="art-cash.webp" alt="" width="58" height="58" loading="lazy">Bonus drops</li>
+        <li><img src="art-trophy.webp" alt="" width="58" height="58" loading="lazy">Community events</li>
+      </ul>
       <a href="https://kick.com/itsjakeuwu" target="_blank" class="btn-primary btn-shine">Watch on Kick</a>
     </div>
     <div class="stream-card">
       <div class="stream-frame-wrap">
-        <div class="stream-card-glow"></div>
+        <div class="wl-amb" aria-hidden="true"></div>
         <div class="stream-frame">
           
           <iframe class="stream-iframe" src="https://player.kick.com/itsjakeuwu"
@@ -614,7 +643,7 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 
 <div id="copy-toast" class="copy-toast">Code Copied! 🎉</div>
 
-<script src="podium.js?v=4"></script>
+<script src="podium.js?v=5"></script>
 <script>
 function toggleMobile(){
   const m=document.getElementById('mobile-nav');
