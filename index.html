@@ -292,6 +292,30 @@ a.wins-ticker-tag{padding:.45rem .85rem;border-radius:999px;background:rgba(0,25
 @media (max-width:900px){.wl{padding:3.6rem 1.1rem 4.4rem}.wl .stream-inner{grid-template-columns:minmax(0,1fr);gap:2.2rem}.wl .stream-card{padding:8px 8px 0}.wl-amb{inset:-12px;filter:blur(30px)}.wl .stream-info .btn-primary{width:100%;justify-content:center}.wl .stream-footer-id .stream-platform{font-size:.8rem;line-height:1.35}.wl .stream-footer .stream-watch-btn{padding:.7rem .9rem}}
 @media (prefers-reduced-motion:reduce){.wl *,.wl .stream-card::before{animation:none!important}}
 </style>
+<style>
+/* ===== Home hero: inside the roulette wheel (roulette.js). Remove = git tag before-roulette ===== */
+.hero.rlt{background:#07030f;padding-top:110px;padding-bottom:40px}
+.rlt #particles,.rlt .hero-cards,.rlt .hero-bg,.rlt .hm-cue,.rlt .jm-storm-cv{display:none!important}
+.rl{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s}.rl.on{opacity:1}
+.rl-p{position:absolute;left:50%;width:0;height:0;transform-style:preserve-3d}
+.rl-p>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%);max-width:none}
+.rl-bowl{width:calc(var(--u,80px)*21.9);height:auto}.rl-rot{width:calc(var(--u,80px)*16.68);height:auto;will-change:transform}
+.rl-hub{width:calc(var(--u,80px)*17);aspect-ratio:1;border-radius:50%;background:#0a0516}
+.rl-lit{width:calc(var(--u,80px)*21.5);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) translateZ(2px)!important;background:conic-gradient(from 20deg,transparent,rgba(255,240,255,.20) 18deg,transparent 40deg 150deg,rgba(190,150,255,.16) 172deg,transparent 200deg 268deg,rgba(255,225,190,.16) 292deg,transparent 318deg);-webkit-mask:radial-gradient(closest-side,transparent 57.5%,#000 58.5%);mask:radial-gradient(closest-side,transparent 57.5%,#000 58.5%)}
+.rl-ball{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 18%,#e9e2f7 46%,#a493c9 78%,#5e4c86);box-shadow:0 16px 14px -4px rgba(0,0,0,.65);will-change:transform}
+.rl-sh{position:absolute;inset:0;background:linear-gradient(rgba(7,3,15,.55),transparent 24% 80%,#07030f)}
+.rlt .hero-content.hy{z-index:3;max-width:min(94vw,calc(var(--u,80px)*11.4))}
+.rlt .hm-badges{margin-bottom:calc(var(--u,80px)*.15)}.rlt.hero:not(.rl-tall) .hm-badges{zoom:clamp(.72,calc(var(--un,80)/98),1.1)}
+.rlt.hero:not(.rl-tall) .hero-title{font-size:calc(var(--u,80px)*.88);line-height:.95;margin-bottom:calc(var(--u,80px)*.17);text-wrap:nowrap;white-space:nowrap}
+.rlt .hero-title{text-shadow:0 4px 20px #000}
+.rlt .hero-title .hero-accent{font-size:1.6em;line-height:.92;letter-spacing:.04em;color:#fff;background:none;-webkit-text-fill-color:#fff;text-shadow:0 0 18px #a550ff,0 0 50px #8a2bff}
+.rlt.hero:not(.rl-tall) .hero-sub{font-size:max(1rem,calc(var(--u,80px)*.205));line-height:1.55;max-width:calc(var(--u,80px)*7.3);margin-bottom:calc(var(--u,80px)*.24);color:#e9e1fa}
+.rlt .hero-btns{margin-bottom:calc(var(--u,80px)*.13)!important}
+.rlt.rl-tall{padding-top:150px!important;padding-bottom:110px!important;min-height:0}
+.rlt.rl-tall .hero-content.hy{max-width:350px}.rlt.rl-tall .hero-title{font-size:min(11vw,2.9rem)!important}.rlt.rl-tall .hero-title .hero-accent{font-size:1.45em}
+.rlt.rl-tall .hero-badge{display:inline-flex;font-size:.56rem}
+@media (min-width:600px){.rlt.rl-tall .hero-content.hy{max-width:480px}.rlt.rl-tall .hero-title{font-size:3.7rem!important}}
+</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -1203,7 +1227,8 @@ document.querySelectorAll('.card-rain').forEach(initCardRain);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
-<script src="storm.js?v=15"></script>
+<script>window.JM_STORM=true;</script>
+<script src="roulette.js?v=2"></script>
 <script src="newyear.js?v=2"></script>
 <script src="motion.js?v=15"></script>
 </body>
