@@ -553,42 +553,28 @@ img{max-width:100%;}
 
 
 /* ════════════════════════════════════════
-   BACK TO TOP BUTTON — premium glass
+   BACK TO TOP BUTTON: purple crystal
 ════════════════════════════════════════ */
 #back-to-top{
-  position:fixed;bottom:90px;right:22px;
-  width:48px;height:48px;border-radius:14px;
-  background:rgba(17,23,32,0.85);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(169,102,255,0.35);
-  color:var(--gold);font-size:0;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;z-index:998;
-  opacity:0;transform:translateY(14px) scale(.92);
-  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease;
-  box-shadow:0 4px 20px rgba(0,0,0,0.5),0 0 0 0 rgba(169,102,255,0);
-  pointer-events:none;
+  position:fixed;bottom:90px;right:22px;z-index:998;width:60px;height:60px;padding:0;border:0;font-size:0;cursor:pointer;
+  background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 68 68%22%3E%3Cpath d=%22M34 2 60 18v32L34 66 8 50V18z%22 fill=%22%236a1ee0%22/%3E%3Cpath d=%22M34 2 60 18 46 25H22L8 18z%22 fill=%22%23d9b8ff%22/%3E%3Cpath d=%22M34 2 46 25H22z%22 fill=%22%23efe0ff%22/%3E%3Cpath d=%22M60 18v32L46 43V25z%22 fill=%22%238a3ff5%22/%3E%3Cpath d=%22M8 18v32l14-7V25z%22 fill=%22%23a966ff%22/%3E%3Cpath d=%22M8 50 22 43h24l14 7L34 66z%22 fill=%22%233d0f9e%22/%3E%3Cpath d=%22M34 66 22 43h24z%22 fill=%22%235316c4%22/%3E%3Cpath d=%22M22 25h24v18H22z%22 fill=%22%237125e8%22/%3E%3Cpath d=%22M34 2 60 18v32L34 66 8 50V18z%22 fill=%22none%22 stroke=%22%23ecdcff%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M25.5 38.5 34 30l8.500 8.500%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 0 8px rgba(122,53,255,.75)) drop-shadow(0 8px 10px rgba(0,0,0,.5));
+  opacity:0;pointer-events:none;transform:translateY(26px) scale(.5) rotate(-60deg);
+  transition:opacity .3s,transform .55s cubic-bezier(.2,1.5,.4,1),filter .25s;
 }
-/* SVG arrow — sharp, modern, perfectly centred */
+/* shine that runs across the crystal */
 #back-to-top::before{
-  content:"";
-  display:block;
-  width:14px;height:14px;
-  border-left:2.5px solid var(--gold);
-  border-top:2.5px solid var(--gold);
-  transform:rotate(45deg) translate(2px,2px);
-  border-radius:1px;
+  content:"";position:absolute;inset:0;clip-path:polygon(50% 3%,88% 26.5%,88% 73.500%,50% 97%,12% 73.500%,12% 26.500%);
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat -160% 0/70% 100%;
+  animation:bttShine 4.5s ease-in-out infinite;
 }
-#back-to-top.visible{
-  opacity:1;transform:translateY(0) scale(1);pointer-events:auto;
-}
-#back-to-top:hover{
-  border-color:rgba(169,102,255,0.8);
-  box-shadow:0 6px 30px rgba(0,0,0,0.6),0 0 22px rgba(169,102,255,0.3);
-  transform:translateY(-3px) scale(1.04);
-  background:rgba(22,30,42,0.92);
-}
-#back-to-top:active{transform:translateY(0) scale(.97);}
+@keyframes bttShine{0%,55%{background-position:-160% 0}85%,100%{background-position:290% 0}}
+#back-to-top.visible{opacity:1;pointer-events:auto;transform:none;}
+#back-to-top.visible:hover{transform:translateY(-6px) scale(1.1);filter:brightness(1.15) drop-shadow(0 0 16px rgba(150,80,255,1)) drop-shadow(0 12px 12px rgba(0,0,0,.5));}
+#back-to-top.visible:active{transform:scale(.88);transition-duration:.08s;}
+#back-to-top:focus-visible{outline:2px solid #ecdcff;outline-offset:4px;border-radius:14px;}
+@media(max-width:560px){#back-to-top{width:52px;height:52px;}}
+@media(prefers-reduced-motion:reduce){#back-to-top::before{animation:none;}}
 @media(min-width:561px){#back-to-top{bottom:32px;right:28px;}}
 
 /* ════════════════════════════════════════
@@ -852,3 +838,9 @@ img{max-width:100%;}
 .tg-note-c{padding-left:0}
 .tg-note-c::before{position:relative;display:inline-block;top:3px;margin-right:7px}
 .tg-note:not([href]),.tg-inline:not([href]),.fs-telegram:not([href]){cursor:default}
+
+/* GambleAware box in the site's purple */
+.footer-responsible{background:linear-gradient(140deg,rgba(169,102,255,.16),rgba(169,102,255,.05))!important;border:1px solid rgba(169,102,255,.38)!important;}
+.footer-responsible .responsible-badge{display:flex;align-items:center;gap:.5rem;color:#c9a0ff!important;}
+.footer-responsible .responsible-badge svg{width:19px;height:19px;flex:none;}
+.footer-responsible a{color:#c9a0ff!important;}.footer-responsible a:hover{color:#fff!important;}
