@@ -9,12 +9,11 @@
 @keyframes pdIsl{from{opacity:0;translate:0 7%;filter:brightness(2.2)}to{opacity:1;translate:0 0;filter:none}}
 .pd-hov{position:absolute;inset:0;animation:pdHov 8s ease-in-out infinite}@keyframes pdHov{50%{transform:translateY(.9cqw)}}
 /* light show */
-.pd-rays{position:absolute;left:50%;top:27%;width:64%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,205,90,.20) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,transparent 6%,#000 20%,transparent 90%);mask:radial-gradient(closest-side,transparent 6%,#000 20%,transparent 90%);animation:pdSpin 60s linear infinite;transition:opacity 1.4s 2.2s}
 .pd-beam{position:absolute;top:-4%;width:36%;height:70%;opacity:0;transform-origin:50% 0;background:conic-gradient(from 164deg at 50% 0,transparent,rgba(200,160,255,.40) 16deg,transparent 32deg);-webkit-mask:linear-gradient(transparent,#000 22%,transparent 96%);mask:linear-gradient(transparent,#000 22%,transparent 96%);transition:opacity .9s 1.2s}
 .pd-beam.l{left:14%;transform:rotate(-20deg)}.pd-beam.r{right:14%;transform:rotate(20deg)}
-.pd.on .pd-rays,.pd.on .pd-beam{opacity:1}
+.pd.on .pd-beam{opacity:1}
 .pd.on .pd-beam.l{animation:pdBeamL 7s ease-in-out 2s infinite}.pd.on .pd-beam.r{animation:pdBeamR 7s ease-in-out 2s infinite}
-@keyframes pdBeamL{50%{transform:rotate(-6deg)}}@keyframes pdBeamR{50%{transform:rotate(6deg)}}@keyframes pdSpin{to{transform:rotate(360deg)}}
+@keyframes pdBeamL{50%{transform:rotate(-6deg)}}@keyframes pdBeamR{50%{transform:rotate(6deg)}}
 /* one place = block + ring. --d is when it arrives */
 .pd-p{position:absolute;inset:0;--c:215,205,255}.pd-p.g{--c:255,190,40;--d:1.7s;z-index:3}.pd-p.s{--d:1.2s}.pd-p.b{--c:255,140,90;--d:.7s}
 .pd-bk{position:absolute;opacity:0;clip-path:inset(100% -4% 0 -4%);-webkit-tap-highlight-color:transparent}

@@ -16,7 +16,7 @@ function jmPodium(el, top, opt){
   el.className = 'pd';
   el.innerHTML = '<div class="pd-scene"><div class="pd-hov">'+
     '<div class="pd-l pd-isl" data-z="4"><img src="'+(opt&&opt.free?'pd-isle.webp?v=2':'pd-base.webp')+'" alt="" width="1672" height="941"></div>'+
-    '<div class="pd-l" data-z="2"><i class="pd-beam l"></i><i class="pd-beam r"></i><i class="pd-rays"></i></div>'+
+    '<div class="pd-l" data-z="2"><i class="pd-beam l"></i><i class="pd-beam r"></i></div>'+
     place(1)+place(2)+place(0)+
     '</div><canvas class="pd-cv" aria-hidden="true"></canvas></div>'+
     '<div class="pd-names">'+[1,0,2].map(function(i){ return top[i] ? '<div data-n="'+i+'"><b></b><span>'+short(top[i].wagered)+' wagered</span></div>' : '<div></div>'; }).join('')+'</div>'+
