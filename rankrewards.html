@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=25"/>
-  <link rel="stylesheet" href="motion.css?v=16"/>
+  <link rel="stylesheet" href="motion.css?v=17"/>
   <style>
     .tiers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:1100px;margin:0 auto;}
     .tier-card{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,0.045),rgba(255,255,255,0.01) 60%);border:1px solid var(--border);border-radius:18px;padding:1.8rem 1.2rem 1.5rem;text-align:center;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .25s;opacity:0;transform:translateY(16px);}
@@ -227,8 +227,23 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
 @media (prefers-reduced-motion:reduce){.tiers-grid .tier-card{transform:none!important;animation:none!important}.tiers-grid .rk-ic,.ladder li *{animation:none!important}.ld-rk,#ldFx{display:none}}
 </style>
 <style>
-.ladder .ld-img{position:absolute;left:-30px;top:-20px;width:360px;height:560px;max-width:none;filter:drop-shadow(0 0 22px rgba(170,90,255,.45)) drop-shadow(0 24px 30px rgba(0,0,0,.6))}
-@media (max-width:560px){.ladder .ld-img{left:-25px;top:-17px;width:298px;height:463px}}
+
+/* ===== 3D ice ladder (Blender render): builds itself, then the ranks drop onto the rungs ===== */
+.page-hero.ph2{background:#080b10}
+.ladder{--w:410px;width:560px!important;max-width:none!important;height:calc(var(--w)*1.5)!important;mix-blend-mode:lighten;justify-self:center;margin:-34px 0 -20px}
+.ladder video,.ladder .ld-still{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.5);max-width:none;display:block}
+.ladder .ld-still{opacity:0;transition:opacity .45s}.ladder.ready .ld-still{opacity:1}
+.ladder ol{position:absolute;left:0;top:0;width:var(--w);height:100%}
+.ladder li{left:var(--x)!important;top:var(--ly)!important;margin:0!important;width:0;height:0;display:block!important;animation:none!important;opacity:0}
+.ladder li img{max-width:none!important;position:absolute;left:-32px;bottom:-5px;width:64px!important;height:64px!important;margin:0!important}.ladder li.obsidian img{width:74px!important;height:74px!important;left:-37px}
+.ladder li span{position:absolute;left:calc(var(--w)*.245);bottom:-6px;text-align:left}
+.ladder li::before{left:0!important;top:-28px!important}
+.ladder.ready li{opacity:1;transition:opacity .3s calc(var(--n)*.13s),filter .4s}
+.ladder.ready:not(.play) li img{animation:ldDrop .6s cubic-bezier(.3,1.5,.5,1) calc(var(--n)*.13s) backwards}@keyframes ldDrop{from{opacity:0;transform:translateY(-70px) rotate(-30deg)}}
+.ladder b{color:#fff!important}.ladder .plat b,.ladder .diamond b{color:#a9e6ff!important}.ladder .obsidian b{color:#d9adff!important}.ladder .gold b{color:#ffd76a!important}
+.ladder li:nth-child(1){--x:50.32%;--ly:79.48%}.ladder li:nth-child(2){--x:51.91%;--ly:66.93%}.ladder li:nth-child(3){--x:53.43%;--ly:54.90%}.ladder li:nth-child(4){--x:54.89%;--ly:43.37%}.ladder li:nth-child(5){--x:56.3%;--ly:32.31%}.ladder li:nth-child(6){--x:57.64%;--ly:21.68%}
+@media (max-width:960px){.ladder{justify-self:center;margin:0}}
+@media (max-width:560px){.ladder{--w:262px;width:350px!important;margin:-8px auto 0;left:-14px}.ladder li img{left:-24px;bottom:-4px;width:48px!important;height:48px!important}.ladder li.obsidian img{width:56px!important;height:56px!important;left:-28px}.ladder li span{font-size:.85rem}.ladder li::before{top:-20px!important}}
 </style>
 </head>
 <body>
@@ -277,8 +292,8 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
   <button type="button" class="pg-code" onclick="pgCopy(this)" aria-label="Copy code JAKE"><span class="pg-code-k">Code</span><b>JAKE</b><span class="pg-code-c">Copy Code</span></button>
   </div>
   <div class="ph-art ladder">
-    <img class="ld-img" src="art-ladder.webp?v=2" alt="" width="360" height="560">
-    <ol aria-label="Rank-up rewards from Bronze to Obsidian"><li class="bronze" style="--y:89.62%;--n:0"><img src="rank-bronze.webp?v=1" alt="" width="66" height="66"><span>Bronze<b>$25</b></span></li><li class="silver" style="--y:73.85%;--n:1"><img src="rank-silver.webp?v=1" alt="" width="66" height="66"><span>Silver<b>$50</b></span></li><li class="gold" style="--y:58.46%;--n:2"><img src="rank-gold.webp?v=1" alt="" width="66" height="66"><span>Gold<b>$100</b></span></li><li class="plat" style="--y:43.46%;--n:3"><img src="rank-plat.webp?v=1" alt="" width="66" height="66"><span>Platinum<b>$200 – $5,750</b></span></li><li class="diamond" style="--y:28.85%;--n:4"><img src="rank-diamond.webp?v=1" alt="" width="66" height="66"><span>Diamond<b>$11,500 – $184,000</b></span></li><li class="obsidian" style="--y:14.23%;--n:5"><img src="rank-obsidian.webp?v=1" alt="" width="66" height="66"><span>Obsidian<b>$450,000</b></span></li></ol>
+    <video id="ldV" muted playsinline preload="auto" poster="ladder-0.webp" width="660" height="990"><source src="ladder.mp4" type="video/mp4"></video><img class="ld-still" src="ladder-end.webp" alt="" width="1020" height="1530">
+    <ol aria-label="Rank-up rewards from Bronze to Obsidian"><li class="bronze" style="--n:0"><img src="rank-bronze.webp?v=1" alt="" width="66" height="66"><span>Bronze<b>$25</b></span></li><li class="silver" style="--n:1"><img src="rank-silver.webp?v=1" alt="" width="66" height="66"><span>Silver<b>$50</b></span></li><li class="gold" style="--n:2"><img src="rank-gold.webp?v=1" alt="" width="66" height="66"><span>Gold<b>$100</b></span></li><li class="plat" style="--n:3"><img src="rank-plat.webp?v=1" alt="" width="66" height="66"><span>Platinum<b>$200 – $5,750</b></span></li><li class="diamond" style="--n:4"><img src="rank-diamond.webp?v=1" alt="" width="66" height="66"><span>Diamond<b>$11,500 – $184,000</b></span></li><li class="obsidian" style="--n:5"><img src="rank-obsidian.webp?v=1" alt="" width="66" height="66"><span>Obsidian<b>$450,000</b></span></li></ol>
     <div class="ld-rk" id="ldRk" aria-hidden="true"><img src="art-rocket.webp" alt=""><i></i></div>
     <canvas id="ldFx" aria-hidden="true"></canvas>
   </div>
@@ -515,18 +530,20 @@ document.querySelectorAll('.tiers-grid .tier-card').forEach(function(c,i){ c.sty
   var li=[].slice.call(L.querySelectorAll('li')), x=cv.getContext('2d'), COL=['#e79a5c','#dfe7f2','#ffd23f','#59e0ee','#8fd2ff','#c084ff'], P=[], vis=false, t0=0, idx=-1, W,H,d, last=0;
   function size(){ d=Math.min(devicePixelRatio||1,1.5); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*d; cv.height=H*d; }
   size(); addEventListener('resize',size);
-  var y=function(i){ return li[i].offsetTop+li[i].offsetHeight/2; }, small=function(){ return L.clientWidth<400; };
-  function px(yy){ var k=1-yy/L.clientHeight; return (small()?14:18)+k*(small()?34:42); }        /* follows the lean of the ladder */
+  var LP=[[35.83, 81.18], [37.68, 68.95], [39.46, 57.21], [41.16, 45.95], [42.79, 35.13], [44.37, 24.73]];   /* left end of every rung, % of the picture */
+  var bw=function(){ return cvw(); }, cvw=function(){ return parseFloat(getComputedStyle(L).getPropertyValue('--w'))||410; }, BW=cvw(); addEventListener('resize',function(){ BW=cvw(); });
+  var y=function(i){ return LP[i][1]/100*BW*1.5-BW*.05; }, small=function(){ return BW<330; };
+  function px(yy){ var p=(1-yy/(BW*1.5))*100, k=(p-18.82)/(75.27-18.82); return (35.83+k*(44.37-35.83))/100*BW-(small()?30:46); }
   function spark(X,Y,n,c,v){ for(var i=0;i<n;i++){ var a=Math.random()*6.283,s=v*(.3+Math.random()); P.push({x:X+40,y:Y+40,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:c,r:1.5+Math.random()*2.5}); } }
-  function hit(i){ li.forEach(function(e,k){ e.classList.toggle('now',k===i); if(k<=i) e.classList.add('hit'); }); var X=li[i].offsetLeft+33; spark(X,y(i),i===5?70:22,COL[i],i===5?7:4); }
+  function hit(i){ li.forEach(function(e,k){ e.classList.toggle('now',k===i); if(k<=i) e.classList.add('hit'); }); var X=li[i].offsetLeft; spark(X,li[i].offsetTop-BW*.07,i===5?70:22,COL[i],i===5?7:4); }
   var STEP=950, FLY=520, START=700, END=3200;
   function frame(t){
-    requestAnimationFrame(frame); if(!vis||document.hidden){ last=0; return; }
-    if(!last){ last=t; } var dt=Math.min(40,t-last); last=t; t0+=dt; var k=dt/16.7, T=t0-1900;
+    requestAnimationFrame(frame); if(!vis||document.hidden||!L.classList.contains('ready')){ last=0; return; }
+    if(!last){ last=t; } var dt=Math.min(40,t-last); last=t; t0+=dt; var k=dt/16.7, T=t0-1700;
     if(T>0){
       L.classList.add('play'); rk.style.opacity=1; var total=START+STEP*6+END, u=T%total;
       if(u<30&&idx!==-1){ idx=-1; li.forEach(function(e){ e.classList.remove('hit','now'); }); }
-      var bottom=L.clientHeight+30, cy, tilt=0;
+      var bottom=BW*1.5+10, cy, tilt=0;
       if(u<START){ cy=bottom; }
       else{ var s=Math.floor((u-START)/STEP), f=Math.min(1,((u-START)%STEP)/FLY);
         if(s<6){ var from=s?y(s-1):bottom, e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2; cy=from+(y(s)-from)*e; if(f>=1&&idx<s){ idx=s; hit(s); } if(f<1) for(var q=0;q<2;q++) P.push({x:px(cy)+40+(Math.random()-.5)*10,y:cy+40+(small()?22:34),vx:(Math.random()-.5)*1.2,vy:2+Math.random()*2.5,l:.8,c:Math.random()<.5?'#ffd23f':'#ff9d5c',r:2+Math.random()*3}); }
@@ -542,5 +559,12 @@ document.querySelectorAll('.tiers-grid .tier-card').forEach(function(c,i){ c.sty
 })();
 </script>
 <script src="motion.js?v=15"></script>
+<script>
+/* ladder film: plays once when seen, then a sharper still takes over and the ranks drop in */
+(function(){ var L=document.querySelector('.ladder'), v=document.getElementById('ldV'); if(!L||!v) return; var done=function(){ L.classList.add('ready'); };
+  v.addEventListener('ended',done); v.querySelector('source').addEventListener('error',done);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ done(); return; }
+  new IntersectionObserver(function(e,o){ if(!e[0].isIntersecting) return; o.disconnect(); setTimeout(function(){ var p=v.play(); if(p&&p.catch) p.catch(done); },350); setTimeout(done,7000); },{threshold:.2}).observe(L); })();
+</script>
 </body>
 </html>

@@ -253,4 +253,4 @@ html.jm-leaving #jm-veil{animation:jmVeilIn .3s ease forwards}
 
 /* keep the closing CTA off the screen edges on tablets */
 .pg-start{max-width:min(1100px,calc(100% - 2rem))}
-@media (max-width:480px){.pg-strip{gap:.5rem;padding:.8rem .7rem}.pg-stat span{font-size:.75rem;letter-spacing:-.1px}}
+@media (max-width:480px){.pg-strip{gap:.3rem;padding:.8rem .6rem}.pg-stat span{font-size:.72rem;letter-spacing:-.2px}}
