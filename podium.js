@@ -15,7 +15,7 @@ function jmPodium(el, top, opt){
       '<'+t+' class="pd-t" data-i="'+i+'" aria-label="'+P[i]+' place, '+short(p.wagered)+' wagered, wins '+money(p.prize)+'"><b></b><div class="pd-cash" data-v="'+p.prize+'">'+money(p.prize)+'</div><span>'+short(p.wagered)+' wagered</span></'+(opt.tap ? 'button' : 'div')+'></div></div>'; }
   el.className = 'pd';
   el.innerHTML = '<div class="pd-scene"><div class="pd-hov">'+
-    '<div class="pd-l pd-isl" data-z="4"><img src="'+(opt&&opt.free?'pd-isle.webp':'pd-base.webp')+'" alt="" width="1672" height="941"></div>'+
+    '<div class="pd-l pd-isl" data-z="4"><img src="'+(opt&&opt.free?'pd-isle.webp?v=2':'pd-base.webp')+'" alt="" width="1672" height="941"></div>'+
     '<div class="pd-l" data-z="2"><i class="pd-beam l"></i><i class="pd-beam r"></i><i class="pd-rays"></i></div>'+
     place(1)+place(2)+place(0)+
     '</div><canvas class="pd-cv" aria-hidden="true"></canvas></div>'+
@@ -23,8 +23,9 @@ function jmPodium(el, top, opt){
     (opt.tap ? '<p class="pd-info" aria-live="polite">Tap a player for the exact numbers</p>' : '');
   [].forEach.call(el.querySelectorAll('.pd-t'), function(c){ c.querySelector('b').textContent = top[+c.dataset.i].name; });
   [].forEach.call(el.querySelectorAll('.pd-names [data-n]'), function(c){ c.querySelector('b').textContent = top[+c.dataset.n].name; });
-  if(opt.tap) el.onclick = function(e){ var c = e.target.closest('.pd-t'); if(!c) return;
-    var i = +c.dataset.i, p = top[i], n = top[i+1], a = top[i-1], s = '<b>'+P[i]+' place</b> wagered <b>'+money(p.wagered)+'</b>. ';
+  if(opt.tap) el.onclick = function(e){ var c = e.target.closest('.pd-p,.pd-names [data-n]'); if(!c) return; if(c.dataset.n) c = el.querySelector('.pd-t[data-i="'+c.dataset.n+'"]').parentNode;
+    [].forEach.call(el.querySelectorAll('.pd-p'), function(q){ q.classList.remove('sel'); }); void c.offsetWidth; c.classList.add('sel');
+    var i = +c.querySelector('.pd-t').dataset.i, p = top[i], n = top[i+1], a = top[i-1], s = '<b>'+P[i]+' place</b> wagered <b>'+money(p.wagered)+'</b>. ';
     s += a ? '<b>'+short(a.wagered-p.wagered)+'</b> behind '+P[i-1]+'.' : (n ? '<b>'+short(p.wagered-n.wagered)+'</b> ahead of 2nd.' : '');
     el.querySelector('.pd-info').innerHTML = s; };
   /* sparks rising off the island + twinkling stars, and one confetti burst */

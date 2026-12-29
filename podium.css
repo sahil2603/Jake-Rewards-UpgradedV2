@@ -50,6 +50,9 @@
 .pd-t b{font:600 max(.95rem,1.32cqw)/1.15 var(--font-body)}.g .pd-t b{font-size:max(1.05rem,1.6cqw)}
 .pd-cash{font:400 2.85cqw/1.02 var(--font-display);letter-spacing:.5px;color:#fff}.g .pd-cash{font-size:4.5cqw;color:#ffe9a8}
 .pd-t span{font-size:max(.8rem,1.06cqw);line-height:1.15;color:#efe6ff}
+/* every place is a full-size layer, so only the block, trophy and words may catch the tap */
+.pd-l,.pd-p{pointer-events:none}.pd-bk,.pd-tro,.pd-t{pointer-events:auto}.pd-p:has(button) :is(.pd-bk,.pd-tro),.pd:has(button) .pd-names [data-n]{cursor:pointer}
+.pd-p.sel{animation:pdSel .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pdSel{40%{transform:translateY(-1.4cqw);filter:brightness(1.35)}}
 button.pd-t{cursor:pointer}button.pd-t:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
 .pd-names{display:none}
 .pd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
