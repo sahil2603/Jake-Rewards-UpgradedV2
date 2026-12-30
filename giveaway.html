@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=30"/>
-  <link rel="stylesheet" href="motion.css?v=20"/>
+  <link rel="stylesheet" href="motion.css?v=21"/>
   <style>
 .gx-hero{padding-bottom:36px}
 .gx-hero .pg-strip b{color:var(--accent)!important;text-shadow:0 0 18px rgba(0,212,255,.35)}
@@ -124,7 +124,7 @@
 <div id="jm-veil" aria-hidden="true"></div>
 <script>/* page transition: the old page closed into a roulette wheel, this one opens out of it (see motion.css / motion.js) */
 (function(d,w){var r=d.documentElement.classList,v=d.getElementById('jm-veil'),T;
-w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.18*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0018*D);c.setProperty('--h1',.0136*D);c.setProperty('--p',.15*D+'px');if(!v.firstChild)v.innerHTML='<b></b><u><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u><i></i>';},
+w.jmWheel={build:function(){var D=Math.hypot(innerWidth,innerHeight),S=Math.min(D,1200),c=v.style;c.setProperty('--s',S+'px');c.setProperty('--k0',.22*D/S);c.setProperty('--k1',1.36*D/S);c.setProperty('--h0',.0022*D);c.setProperty('--h1',.0136*D);if(!v.firstChild)v.innerHTML='<b></b><u><i><img src="wheel-hub.webp" alt="" decoding="sync"></i><img src="wheel-rotor-m.webp" alt="" decoding="sync"></u>';},
 open:function(){r.remove('jm-close','jm-shut');r.add('jm-w','jm-open');clearTimeout(T);T=setTimeout(function(){r.add('jm-vd');r.remove('jm-w','jm-open');},480);},
 close:function(){w.jmWheel.build();clearTimeout(T);r.remove('jm-vd','jm-open');r.add('jm-w','jm-close');}};
 try{var s=sessionStorage,t=+s.getItem('jmTr');s.removeItem('jmTr');
@@ -359,6 +359,6 @@ function toggleMobile(){var m=document.getElementById('mobile-nav');var o=m.clas
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():seen&&start(); });
 })();
 </script>
-<script src="motion.js?v=19"></script>
+<script src="motion.js?v=20"></script>
 </body>
 </html>

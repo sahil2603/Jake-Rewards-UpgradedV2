@@ -47,9 +47,9 @@
   var veil = document.getElementById('jm-veil');
   if(veil && !RM){
     /* the wheel picture is fetched quietly once the page is done; until it is ready (or on weak devices) the simple fade is used */
-    var wheelPic = null, leaving = 0, W = window.jmWheel;
+    var wheelPic = null, hubPic = null, leaving = 0, W = window.jmWheel;
     var lite = function(){ try{ return root.classList.contains('jm-lite') || sessionStorage.getItem('jmLite') === '1'; }catch(e){ return true; } };
-    var getPic = function(){ setTimeout(function(){ if(lite()) return; wheelPic = new Image(); wheelPic.src = 'wheel-rotor-m.webp'; }, 600); };
+    var getPic = function(){ setTimeout(function(){ if(lite()) return; wheelPic = new Image(); wheelPic.src = 'wheel-rotor-m.webp'; hubPic = new Image(); hubPic.src = 'wheel-hub.webp'; }, 600); };
     if(document.readyState === 'complete') getPic(); else window.addEventListener('load', getPic);
     document.addEventListener('click', function(e){
       if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -62,7 +62,7 @@
       if(url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
       if(leaving) return; leaving = 1;
-      var wheel = W && !lite() && wheelPic && wheelPic.complete && wheelPic.naturalWidth;
+      var wheel = W && !lite() && wheelPic && wheelPic.complete && wheelPic.naturalWidth && hubPic.complete && hubPic.naturalWidth;
       if(wheel){ try{ sessionStorage.setItem('jmTr', Date.now()); }catch(err){ wheel = false; } }
       if(wheel) W.close(); else { root.classList.remove('jm-vd'); root.classList.add('jm-leaving'); }
       setTimeout(function(){ location.href = url.href; }, wheel ? 370 : 280);

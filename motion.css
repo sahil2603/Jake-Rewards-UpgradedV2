@@ -29,14 +29,14 @@ html.jm-w #jm-veil::after{content:none}
 #jm-veil>*{position:absolute;left:50%;top:50%;will-change:transform}
 #jm-veil>b{width:600px;height:600px;margin:-300px 0 0 -300px;background:radial-gradient(circle,transparent 40px,#07030f 41px);transform:scale(var(--h0))}
 #jm-veil>u{width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform:scale(var(--k0))}
-#jm-veil>u>img{display:block;width:100%;height:100%;max-width:none;animation:jmWsp 1.2s linear infinite;will-change:transform}
-#jm-veil>i{width:var(--p);height:var(--p);margin:calc(var(--p)/-2) 0 0 calc(var(--p)/-2);border-radius:50%;background:radial-gradient(circle,#ffe9a6 0 5%,#e0a93a 6% 9%,#7a4a10 10% 11%,#4a1c9c 12%,#1c0b3d 48%,#0b0418 70%);will-change:opacity}
+#jm-veil>u img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;animation:jmWsp 1.2s linear infinite;will-change:transform}
+#jm-veil>u>i{position:absolute;inset:0;will-change:opacity} /* the 3D gold centre: closes the hole, sits under the number ring */
 html.jm-close #jm-veil>b{animation:jmWb .37s cubic-bezier(.55,0,.35,1) reverse both}
 html.jm-close #jm-veil>u{animation:jmWu .37s cubic-bezier(.55,0,.35,1) reverse both}
-html.jm-close #jm-veil>i{animation:jmWi .13s linear .24s reverse both}
+html.jm-close #jm-veil i{animation:jmWi .13s linear .24s reverse both}
 html.jm-open #jm-veil>b{animation:jmWb .46s cubic-bezier(.6,0,.4,1) both}
 html.jm-open #jm-veil>u{animation:jmWu .46s cubic-bezier(.6,0,.4,1) both}
-html.jm-open #jm-veil>i{animation:jmWi .14s linear both}
+html.jm-open #jm-veil i{animation:jmWi .14s linear both}
 @keyframes jmWb{from{transform:scale(var(--h0))}to{transform:scale(var(--h1))}}
 @keyframes jmWu{from{transform:scale(var(--k0))}to{transform:scale(var(--k1))}}
 @keyframes jmWi{from{opacity:1}to{opacity:0}}
