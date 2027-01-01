@@ -708,7 +708,7 @@ function _fmtShort(n){
 }
 /* prizes per board: $85,000 from January 2027, $75,000 for the boards before it (first 15 places are enough for this page) */
 function _homePrizes(start){ return start>=Date.UTC(2027,0,1)
-  ? {pool:85000,list:[22000,11000,6000,4500,4000,3500,3000,2600,2300,2000,1525,1425,1375,1250,1125]}
+  ? {pool:85000,list:[25000,12000,6000,4000,3500,3000,2500,2250,2100,1750,1500,1400,1250,1150,1100]}
   : {pool:75000,list:[20000,10000,5000,4000,3500,3000,2500,2250,2000,1650,1400,1300,1250,1125,1000]}; }
 function _money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
 function _maskUser(n,ini){if(!n)return '—';if(/^\*+$/.test(n)&&ini)return ini.toUpperCase()+n;return n.length<=5?'*'.repeat(n.length):'*'.repeat(5)+n.slice(5);}
