@@ -11,19 +11,19 @@
   </script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rank-Up Rewards — JakeRewards</title>
-  <meta name="description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus. Bronze $25 all the way to Obsidian $500,000."/>
-  <meta property="og:title" content="Rank-Up Rewards — JakeRewards"/>
-  <meta property="og:description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
-  <meta property="og:image" content="https://sahil2603.github.io/Jake-Rewards-UpgradedV2/share-85k.jpg"/>
+  <title>Double Rank Up Rewards — JakeRewards</title>
+  <meta name="description" content="Double rank up rewards: hit every Stake VIP rank under code JAKE and claim a one-time cash bonus. Bronze $25 all the way to Obsidian $500,000."/>
+  <meta property="og:title" content="Double Rank Up Rewards — JakeRewards"/>
+  <meta property="og:description" content="Double rank up rewards: hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
+  <meta property="og:image" content="https://sahil2603.github.io/Jake-Rewards-UpgradedV2/share-85k-double.jpg"/>
   <meta property="og:image:width" content="2400"/>
   <meta property="og:image:height" content="1260"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://jakerewards.com/"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Rank-Up Rewards — JakeRewards"/>
-  <meta name="twitter:description" content="Hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
-  <meta name="twitter:image" content="https://sahil2603.github.io/Jake-Rewards-UpgradedV2/share-85k.jpg"/>
+  <meta name="twitter:title" content="Double Rank Up Rewards — JakeRewards"/>
+  <meta name="twitter:description" content="Double rank up rewards: hit every Stake VIP rank under code JAKE and claim a one-time cash bonus."/>
+  <meta name="twitter:image" content="https://sahil2603.github.io/Jake-Rewards-UpgradedV2/share-85k-double.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=30"/>
@@ -234,6 +234,7 @@ document.addEventListener('DOMContentLoaded',function(){ var grid=document.query
 @media (max-width:560px){.ladder{--w:262px;width:350px!important;margin:-8px auto 0;left:-14px}.ladder li img{left:-24px;bottom:-4px;width:48px!important;height:48px!important}.ladder li.obsidian img{width:56px!important;height:56px!important;left:-28px}.ladder li span{font-size:.85rem}.ladder li::before{top:-20px!important}}
 @media (max-width:372px){.ladder{--w:222px;width:292px!important;left:-24px}.ladder li img{width:42px!important;height:42px!important;left:-21px}.ladder li.obsidian img{width:49px!important;height:49px!important;left:-24px}.ladder li span{font-size:.78rem}.ladder .diamond b,.ladder .plat b{font-size:.98rem!important}.ladder .obsidian b{font-size:1.4rem!important}}
 </style>
+<style>.page-hero .rr-h1{line-height:1}.rr-h1>*{color:#c79bff}.rr-h1>:first-child{display:block;color:#fff;font-size:1.5em;line-height:.98}.rr-h1>:first-child *{color:inherit}@media(max-width:480px){.page-hero .rr-h1{font-size:2.6rem}}</style>
 </head>
 <body>
 <div id="jm-veil" aria-hidden="true"></div>
@@ -279,8 +280,8 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
 <div class="page-hero ph2">
   <div class="ph-txt">
   <div class="section-tag">VIP Ladder</div>
-<h1>RANK-UP REWARDS</h1>
-  <p>Hit each Stake VIP rank while playing under code <strong style="color:var(--gold)">JAKE</strong> and claim a one-time cash bonus for every step you climb.</p>
+<h1 class="rr-h1">DOUBLE RANK UP REWARDS</h1>
+  <p>Hit each Stake VIP rank while playing under code <strong style="color:var(--gold)">JAKE</strong> and claim a one-time cash bonus for every step you climb, paid on top of Stake's own reward.</p>
   <div class="pg-strip">
     <div class="pg-stat"><b>15</b><span>VIP ranks paid</span></div><i></i>
     <div class="pg-stat"><b>$25</b><span>Your first rank-up</span></div><i></i>
@@ -521,7 +522,7 @@ document.querySelectorAll('.tier-card').forEach(el=>clearDelay.observe(el,{attri
 <script>
 document.querySelectorAll('.tiers-grid .tier-card').forEach(function(c,i){ c.style.setProperty('--i',i); });
 </script>
-<script src="motion.js?v=20"></script>
+<script src="motion.js?v=21"></script>
 <script>
 /* ladder film: plays once when seen, then a sharper still takes over and the ranks drop in */
 (function(){ var L=document.querySelector('.ladder'), v=document.getElementById('ldV'); if(!L||!v) return; var done=function(){ L.classList.add('ready'); };
