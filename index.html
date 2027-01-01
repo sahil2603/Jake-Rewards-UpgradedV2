@@ -447,7 +447,7 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
       <canvas class="card-rain" data-colors="#b464ff,#b285f0,#00d4ff" data-syms="🚀,◆,💎,$,Ξ"></canvas>
       <div style="position:relative;z-index:1;">
         <div class="reward-icon art"><img src="art-rocket.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
-        <div class="reward-amount">$25–$450K</div>
+        <div class="reward-amount">$25–$500K</div>
         <div class="reward-name">Rank-Up Rewards</div>
         <p class="reward-desc">Every time you hit a new Stake VIP rank, Jake pays you out — from Bronze all the way to Obsidian.</p>
         <a href="rankrewards.html" class="reward-link">See All Tiers</a>
@@ -479,7 +479,7 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
         <div class="reward-icon art"><img src="art-handshake.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></div>
         <div class="reward-amount">$2,000</div>
         <div class="reward-name">Refer a Friend</div>
-        <p class="reward-desc">$500 when your friend hits Gold, plus a $1,500 High Roller Bounty. They get a $25 welcome bonus.</p>
+        <p class="reward-desc">$500 when your friend hits Gold, plus $1,500 if they wager $500,000 in a month. They get $25 and a double Bronze reward.</p>
         <a href="refer.html" class="reward-link">Start referring</a>
       </div>
     </div>
@@ -806,7 +806,7 @@ else{window.addEventListener('load',loadHomeLiveSheet,{once:true});}
         if(i===4&&data[1]) out.push(fact(money(data[0].wagered-data[1].wagered),'between 1st and 2nd'));
         if(i===9&&data[10]) out.push(fact(money(data[9].wagered-data[10].wagered),'between 10th and 11th'));
       });
-    }else out.push(fact(pool,'monthly leaderboard'), fact('$500','daily giveaway'), fact('$100','sign-up bonus'), fact('$25–$450K','rank-up rewards'));
+    }else out.push(fact(pool,'monthly leaderboard'), fact('$500','daily giveaway'), fact('$100','sign-up bonus'), fact('$25–$500K','rank-up rewards'));
     out.push(fact('JAKE','use this code to join the race'));
     const html=out.join('');
     track.innerHTML=html+html;

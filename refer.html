@@ -590,6 +590,8 @@
 .ac button i{margin-left:auto;flex:none;width:12px;height:12px;border:solid #c9a0ff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s}.open button i{transform:rotate(225deg) translate(-3px,-3px)}
 .ac-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}.ac-b>div{overflow:hidden;visibility:hidden;transition:visibility .38s}.open .ac-b{grid-template-rows:1fr}.open .ac-b>div{visibility:visible}
 .ac-b p{margin:0;padding:0 1.5rem 1.4rem 4.55rem;color:#c9bfdc;font-size:1.04rem;line-height:1.6;max-width:75ch}
+.rc-gets{grid-template-columns:repeat(3,minmax(0,1fr))}.rj-stop span,.rc-gets p{text-wrap:balance}
+@media (min-width:801px){.rc-gets div{flex-direction:column;text-align:center;gap:.7rem;padding:1.4rem 1.2rem 1.5rem}}
 @media (max-width:800px){.rc-two,.rc-gets{grid-template-columns:1fr}.rc-sum{grid-template-columns:1fr;gap:.2rem;padding:1.1rem 1.3rem}.rc-sum>i{padding-left:30px;font-size:1.8rem}.rc-sum img{width:68px;height:68px}.rc-sum .tot{justify-content:flex-start}.rc-card{padding:1.5rem;min-height:0}.rc-a{min-height:350px}.rc-a img{width:190px;height:190px}.rc-live{left:1.5rem;bottom:1.5rem}.rc-gets img{width:88px;height:88px}.rc-gets div{padding:.8rem 1.1rem}.ac button{padding:1rem 1.1rem;font-size:1.03rem}.ac-b p{padding:0 1.1rem 1.2rem 4.35rem}}
 .rc-live{z-index:2}@media (max-width:400px){.rc-live{left:1.2rem;bottom:1.2rem;font-size:.86rem;padding:.55rem .8rem}.rc-a img{width:150px!important;height:auto!important}}
 </style>
@@ -677,20 +679,22 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
   <div class="rc-gets">
     <div><img src="art-gift.webp" alt="" width="112" height="112" loading="lazy"><p><b>$25</b>Welcome bonus</p></div>
     <div><img src="art-safe.webp" alt="" width="112" height="112" loading="lazy"><p><b>Safe access</b>to Stake.com</p></div>
+    <div><img src="rank-bronze.webp" alt="" width="112" height="112" loading="lazy"><p><b>$50 at Bronze</b>Double our usual $25 rank-up reward</p></div>
   </div>
+  <p class="rf-note" style="margin-top:-1.4rem">They get these when they open a ticket in the Discord. The Bronze reward is paid when they reach Bronze.</p>
 
   <!-- What you receive: $500 at Gold + the $1,500 High Roller Bounty -->
   <div class="refer-section-label">What you receive</div>
-  <div class="rj" id="rj" role="img" aria-label="Your friend joins and gets $25. When they hit Gold you get $500. The High Roller Bounty pays you $1,500. Up to $2,000 per referral.">
+  <div class="rj" id="rj" role="img" aria-label="Your friend joins and gets $25. When they hit Gold you get $500. If they wager $500,000 in any calendar month within 6 months of being referred, the High Roller Bounty pays you $1,500. Up to $2,000 per referral.">
     <div class="rj-wallet" id="rjW"><span>You earn</span><b id="rjT">$2,000</b></div>
     <svg id="rjS" aria-hidden="true"><defs><linearGradient id="rjG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3dff"/><stop offset="1" stop-color="#e0b8ff"/></linearGradient></defs><path class="rj-bg"/><path class="rj-fg" stroke="url(#rjG)"/></svg>
     <div class="rj-stop s0" aria-hidden="true"><i class="rj-inv">JAKE</i><b>Your friend joins</b><span>with your invite</span></div>
     <div class="rj-stop s1" aria-hidden="true"><img src="art-gift.webp" alt=""><b>They get $25</b><span>welcome bonus</span></div>
     <div class="rj-stop s2" aria-hidden="true"><img src="rank-gold.webp" alt=""><b>You get $500</b><span>when they hit Gold</span></div>
-    <div class="rj-stop s3" aria-hidden="true"><img src="art-cash.webp" alt=""><b>You get $1,500</b><span>High Roller Bounty</span></div>
+    <div class="rj-stop s3" aria-hidden="true"><img src="art-cash.webp" alt=""><b>You get $1,500</b><span>when they wager $500K in a month</span></div>
     <div class="rj-friend" id="rjF" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.8 21c.7-4.6 4-7 8.2-7s7.500 2.400 8.200 7z"/></svg></div>
   </div>
-  <p class="rf-note">Paid on top of anything your referral earns themselves.</p>
+  <p class="rf-note"><b>High Roller Bounty:</b> your referral must wager $500,000 in any calendar month within 6 months of being referred. Your payouts are on top of anything they earn themselves.</p>
 
 
 
@@ -701,7 +705,7 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
     <div class="ac-i open"><button type="button" aria-expanded="true" aria-controls="ac0"><span class="ac-n">1</span><span>Make sure you have the Code Jake Role</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac0"><div><p>Only verified Code Jake Role holders in the Discord are eligible to refer. Join the server and verify your status first.</p></div></div></div>
     <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac1"><span class="ac-n">2</span><span>Bring your referral into the Discord</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac1"><div><p>Invite your friend, family member, or anyone to Jake's Discord community. They must join through your invite.</p></div></div></div>
     <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac2"><span class="ac-n">3</span><span>They mention you in their first support ticket</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac2"><div><p>Your referral must mention your name in their initial support ticket, because this is how the referral gets tracked and credited to you.</p></div></div></div>
-    <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac3"><span class="ac-n">4</span><span>Get paid</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac3"><div><p>You get $500 when your referral hits Gold, plus a $1,500 High Roller Bounty. Ask in the Discord for the bounty requirements.</p></div></div></div>
+    <div class="ac-i"><button type="button" aria-expanded="false" aria-controls="ac3"><span class="ac-n">4</span><span>Get paid</span><i aria-hidden="true"></i></button><div class="ac-b" id="ac3"><div><p>You get $500 when your referral hits Gold, plus the $1,500 High Roller Bounty if they wager $500,000 in any calendar month within 6 months of being referred.</p></div></div></div>
   </div>
 
   <!-- CTA -->
@@ -716,7 +720,7 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
 
   <!-- Fine Print -->
   <div class="refer-fine">
-    <strong>Terms:</strong> Referred players must mention their referral in their initial ticket. Only Code Jake Role holders are eligible to refer. Payouts cannot exceed 20% of commission generated by referred player.
+    <strong>Terms:</strong> The High Roller Bounty is paid if your referral wagers $500,000 in any calendar month within 6 months of being referred. Referred players must mention their referral in their initial ticket. Only Code Jake Role holders are eligible to refer. Payouts cannot exceed 20% of commission generated by referred player.
   </div>
 
 </div>

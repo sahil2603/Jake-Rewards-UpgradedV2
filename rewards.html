@@ -221,7 +221,7 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
     <i></i>
     <div class="rh-stat"><b>$500</b><span>Daily giveaway</span></div>
     <i></i>
-    <div class="rh-stat"><b>$450K</b><span>Top rank-up reward</span></div>
+    <div class="rh-stat"><b>$500K</b><span>Top rank-up reward</span></div>
   </div>
   <button type="button" class="rh-code" onclick="rhCopy(this)" aria-label="Copy code JAKE"><span class="rh-code-k">Code</span><b>JAKE</b><span class="rh-code-c">Copy Code</span></button>
 </div>
@@ -247,11 +247,11 @@ if(t&&Date.now()-t<15000){w.jmWheel.build();r.add('jm-w','jm-shut');var o=0,go=f
   <!-- 02 · RANK-UP -->
   <a href="rankrewards.html" class="rh-card rh-purple">
     
-    <div class="rh-art hb2" id="hb2" aria-hidden="true"><i class="hb-floor"></i><img src="rank-bronze.webp?v=1" alt=""><img src="rank-silver.webp?v=1" alt=""><img src="rank-gold.webp?v=1" alt=""><img src="rank-plat.webp?v=1" alt=""><img src="rank-diamond.webp?v=1" alt=""><img src="rank-obsidian.webp?v=1" alt=""><div class="hb-lab"><span>Obsidian</span><b>$450,000</b></div></div>
+    <div class="rh-art hb2" id="hb2" aria-hidden="true"><i class="hb-floor"></i><img src="rank-bronze.webp?v=1" alt=""><img src="rank-silver.webp?v=1" alt=""><img src="rank-gold.webp?v=1" alt=""><img src="rank-plat.webp?v=1" alt=""><img src="rank-diamond.webp?v=1" alt=""><img src="rank-obsidian.webp?v=1" alt=""><div class="hb-lab"><span>Obsidian</span><b>$500,000</b></div></div>
     <div class="rh-body">
       <div class="rh-tag">VIP Ladder</div>
       <h3 class="rh-title">Rank-Up Rewards</h3>
-      <p class="rh-desc">View one-time cash bonuses for every Stake VIP rank from Bronze ($25) all the way up to Obsidian ($450,000). Hit a rank, claim your cash.</p>
+      <p class="rh-desc">View one-time cash bonuses for every Stake VIP rank from Bronze ($25) all the way up to Obsidian ($500,000). Hit a rank, claim your cash.</p>
       <ul class="rh-facts">
         <li><b>15</b> VIP ranks paid</li>
         <li>Paid <b>on top</b> of Stake's reward</li>
@@ -470,7 +470,7 @@ function rhCopy(btn){
   var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function run(el,fn){ var vis=false,last=0,T=0; new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(el); (function f(t){ if(!RM) requestAnimationFrame(f); var dt=Math.min(40,t-last); last=t; if(RM||(vis&&!document.hidden)){ T+=dt; fn(T,dt/16.7); } })(0); }
   var h=document.getElementById('hb2'); if(h){
-    var im=[].slice.call(h.querySelectorAll('img')), lab=h.querySelector('.hb-lab'), N=im.length, NM=['Bronze','Silver','Gold','Platinum','Diamond','Obsidian'], AM=['$25','$50','$100','up to $5,750','up to $184,000','$450,000'], cur=-1, HOLD=1500, MOVE=750;
+    var im=[].slice.call(h.querySelectorAll('img')), lab=h.querySelector('.hb-lab'), N=im.length, NM=['Bronze','Silver','Gold','Platinum','Diamond','Obsidian'], AM=['$25','$50','$100','up to $6,400','up to $204,800','$500,000'], cur=-1, HOLD=1500, MOVE=750;
     run(h,function(T){ if(RM) T=(N-1)*(HOLD+MOVE); var u=T/(HOLD+MOVE), i=Math.floor(u), f=(u-i)*(HOLD+MOVE), k=f<HOLD?0:(f-HOLD)/MOVE; k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; var p=i+k, R=Math.min(150,h.clientWidth*.36);
       im.forEach(function(m,j){ var a=(j-p)/N*6.2832, z=Math.cos(a), n=(z+1)/2, s=.34+.86*n*n; m.style.transform='translate('+(Math.sin(a)*R).toFixed(1)+'px,'+((1-n)*-34+(n>.97?Math.sin(T/420)*4:0)).toFixed(1)+'px) scale('+s.toFixed(3)+')'; m.style.zIndex=Math.round(n*4); m.style.filter='brightness('+(.38+.62*n).toFixed(2)+')'+(n>.9?' drop-shadow(0 0 '+((n-.9)*240).toFixed(0)+'px rgba(200,150,255,.9))':''); });
       var c=Math.round(p)%N; if(c!==cur){ cur=c; lab.firstChild.textContent=NM[c]; lab.lastChild.textContent=AM[c]; lab.classList.remove('in'); void lab.offsetWidth; lab.classList.add('in'); } });
