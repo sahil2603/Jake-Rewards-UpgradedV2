@@ -983,6 +983,7 @@ function renderBoard(){
   const max=data[0]?data[0].wagered:1;
 
   // ── Podium ──
+  document.querySelector('.lb-podium-wrap').style.display='';
   const podium=document.getElementById('lb-podium');
   const _pt=_prizeTable();
   jmPodium(podium,data.slice(0,3).map((p,i)=>({name:maskUser(p.user,p.initial),wagered:p.wagered,prize:typeof _pt[i]==='object'?_pt[i].cash:_pt[i]})),{tap:true,free:true});
@@ -1113,6 +1114,7 @@ function _toPlayers(rows,all){
 }
 function _monthName(ms){ return new Date(ms).toLocaleString('en-US',{month:'long',timeZone:'UTC'}); }
 function _lbNotice(m){
+  document.querySelector('.lb-podium-wrap').style.display='none'; /* no numbers yet: no empty podium space */
   document.getElementById('lb-body').innerHTML='<tr><td colspan="4" style="text-align:center;color:#cfd6e4;padding:2.5rem 1rem;">'+m+'</td></tr>';
 }
 
